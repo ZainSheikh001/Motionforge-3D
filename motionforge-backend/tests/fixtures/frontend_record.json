@@ -1,0 +1,154 @@
+{
+ "client_session_id": "3f0b6a2e-9c1d-4b7e-8f2a-5d6c7e8f9a01",
+ "started_at": "2026-10-12T19:30:00.000Z",
+ "ended_at": "2026-10-12T19:30:40.000Z",
+ "timezone": "Asia/Karachi",
+ "duration_seconds": 40,
+ "active_seconds": 32,
+ "mode": "gym",
+ "exercise_type": "dumbbell_bicep_curl",
+ "camera_view": "front",
+ "plan": null,
+ "reps_valid": 6,
+ "reps_rejected": 2,
+ "rejected_reasons": {
+  "body_swing": 2
+ },
+ "accuracy_avg": 87.5,
+ "outcome": "completed",
+ "outcome_reason": null,
+ "accuracy_best_rep": 100,
+ "reps": [
+  {
+   "rep_number": 1,
+   "valid": true,
+   "rejected_reason": null,
+   "accuracy_score": 100,
+   "duration_ms": 1233,
+   "key_metric": 80.9,
+   "side": "left",
+   "errors": []
+  },
+  {
+   "rep_number": 2,
+   "valid": true,
+   "rejected_reason": null,
+   "accuracy_score": 100,
+   "duration_ms": 1233,
+   "key_metric": 80.9,
+   "side": "right",
+   "errors": []
+  },
+  {
+   "rep_number": 3,
+   "valid": true,
+   "rejected_reason": null,
+   "accuracy_score": 100,
+   "duration_ms": 1233,
+   "key_metric": 80.9,
+   "side": "left",
+   "errors": []
+  },
+  {
+   "rep_number": 4,
+   "valid": true,
+   "rejected_reason": null,
+   "accuracy_score": 100,
+   "duration_ms": 1233,
+   "key_metric": 80.9,
+   "side": "right",
+   "errors": []
+  },
+  {
+   "rep_number": 5,
+   "valid": true,
+   "rejected_reason": null,
+   "accuracy_score": 100,
+   "duration_ms": 1233,
+   "key_metric": 80.9,
+   "side": "left",
+   "errors": []
+  },
+  {
+   "rep_number": 6,
+   "valid": true,
+   "rejected_reason": null,
+   "accuracy_score": 100,
+   "duration_ms": 1233,
+   "key_metric": 80.9,
+   "side": "right",
+   "errors": []
+  },
+  {
+   "rep_number": null,
+   "valid": false,
+   "rejected_reason": "body_swing",
+   "accuracy_score": 50,
+   "duration_ms": 1233,
+   "key_metric": 80.9,
+   "side": "both",
+   "errors": [
+    {
+     "key": "body_swing",
+     "first_ms": 267,
+     "peak_severity": 1.4,
+     "duration_ms": 700
+    },
+    {
+     "key": "body_swing",
+     "first_ms": 267,
+     "peak_severity": 1.4,
+     "duration_ms": 700
+    }
+   ]
+  },
+  {
+   "rep_number": null,
+   "valid": false,
+   "rejected_reason": "body_swing",
+   "accuracy_score": 50,
+   "duration_ms": 1233,
+   "key_metric": 80.9,
+   "side": "both",
+   "errors": [
+    {
+     "key": "body_swing",
+     "first_ms": 267,
+     "peak_severity": 1.4,
+     "duration_ms": 700
+    },
+    {
+     "key": "body_swing",
+     "first_ms": 267,
+     "peak_severity": 1.4,
+     "duration_ms": 700
+    }
+   ]
+  }
+ ],
+ "error_counts": {
+  "body_swing": 2
+ },
+ "mismatch_episodes": [
+  {
+   "detected_as": null,
+   "start_ms": 16533,
+   "duration_ms": 300
+  }
+ ],
+ "injury": {
+  "overall_score": 72,
+  "overall_level": "HIGH",
+  "regions": {
+   "lower_back": 3
+  },
+  "flags": [
+   {
+    "risk_level": "high",
+    "body_part": "lower_back",
+    "description": "Repeated body swing (3×) — injury risk reached HIGH"
+   }
+  ]
+ },
+ "app_version": "0.4.0"
+}

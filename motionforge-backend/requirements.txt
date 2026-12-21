@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+# psycopg 3: SQLAlchemy 2.1's default driver for postgresql:// URLs
+psycopg[binary]
+python-dotenv
+pydantic[email]
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt
+alembic
+httpx
+openai
+# IANA timezones for zoneinfo on Windows (local days in Asia/Karachi)
+tzdata

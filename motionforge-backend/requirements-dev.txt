@@ -1,0 +1,4 @@
+pytest
+pgserver   # embedded local PostgreSQL for tests (never the Supabase database)
+tzdata     # IANA zones for that embedded server (conftest.py copies them in)
+pytest-cov==5.0.0   # line coverage for the QA report (docs/testing)

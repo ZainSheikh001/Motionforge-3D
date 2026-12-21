@@ -1,0 +1,4007 @@
+{
+ "now": "2026-11-29T12:00:00Z",
+ "today": "2026-11-29",
+ "cases": [
+  {
+   "name": "one session = not enough data",
+   "sessions": [
+    {
+     "id": "s1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "history": [],
+   "expected": {
+    "status": "not_enough_data",
+    "window_days": 14,
+    "sessions_used": 1,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": null,
+     "level": null,
+     "region": null,
+     "trend": null,
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": true,
+      "level_source": null,
+      "trend": null,
+      "flags": 1,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     },
+     "spine": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": true,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "s1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 27.5,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "Low",
+     "top_error": {
+      "key": "knee_valgus",
+      "exercise": "squat",
+      "reps": 3,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "s1",
+      "started_at": "2026-11-28T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "valgus streak flag + weighting + skips",
+   "history": [],
+   "sessions": [
+    {
+     "id": "s1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "started_at": "2026-11-24T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "forward_lean",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 600
+        },
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 500
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "heel_lift_left",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2500
+        }
+       ]
+      },
+      {
+       "valid": false,
+       "rejected_reason": "different_movement",
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "arm_raise",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 900
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": null
+        }
+       ]
+      },
+      {
+       "valid": false,
+       "rejected_reason": "partial_range",
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "partial_range",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 800
+        },
+        {
+         "key": "range",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000000000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "short",
+     "started_at": "2026-11-27T10:00:00.000Z",
+     "active_seconds": 15,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "posture",
+     "started_at": "2026-11-27T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "posture_analysis",
+     "reps": []
+    },
+    {
+     "id": "old",
+     "started_at": "2026-11-09T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 2,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 2,
+    "overall": {
+     "score": 18.3,
+     "level": "Low",
+     "region": "knee",
+     "trend": {
+      "dir": "worse",
+      "change": 22.9
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": 18.3,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "worse",
+       "change": 22.9
+      },
+      "flags": 1,
+      "top_error": {
+       "key": "knee_valgus",
+       "exercise": "squat",
+       "reps": 5,
+       "of": 7,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "spine": {
+      "score": 0.6,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": -1.5
+      },
+      "flags": 0,
+      "top_error": {
+       "key": "forward_lean",
+       "exercise": "squat",
+       "reps": 1,
+       "of": 7,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "s1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 27.5,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "Low",
+     "top_error": {
+      "key": "knee_valgus",
+      "exercise": "squat",
+      "reps": 3,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "s1",
+      "started_at": "2026-11-28T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 1
+   }
+  },
+  {
+   "name": "injury history: 2 in a row flags (shoulder)",
+   "history": [
+    "shoulder"
+   ],
+   "sessions": [
+    {
+     "id": "c1",
+     "started_at": "2026-11-27T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "dumbbell_bicep_curl",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "started_at": "2026-11-26T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "dumbbell_bicep_curl",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 2,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 22,
+     "level": "Low",
+     "region": "shoulder",
+     "trend": {
+      "dir": "steady",
+      "change": 0
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-27T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": 22,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 2,
+      "top_error": {
+       "key": "upper_arm_swing",
+       "exercise": "dumbbell_bicep_curl",
+       "reps": 6,
+       "of": 8,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-27T10:00:00.000Z",
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "c1",
+     "started_at": "2026-11-27T10:00:00.000Z",
+     "exercise": "dumbbell_bicep_curl",
+     "regions": {
+      "knee": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": 22,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      }
+     },
+     "region": "shoulder",
+     "covered": [
+      "spine",
+      "shoulder"
+     ],
+     "level": "Low",
+     "top_error": {
+      "key": "upper_arm_swing",
+      "exercise": "dumbbell_bicep_curl",
+      "reps": 3,
+      "of": 4,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "shoulder",
+      "key": "upper_arm_swing",
+      "session_id": "c2",
+      "started_at": "2026-11-26T10:00:00.000Z"
+     },
+     {
+      "region": "shoulder",
+      "key": "upper_arm_swing",
+      "session_id": "c1",
+      "started_at": "2026-11-27T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "trend worse (newer half higher)",
+   "history": [],
+   "sessions": [
+    {
+     "id": "t1",
+     "started_at": "2026-11-17T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "started_at": "2026-11-19T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "started_at": "2026-11-26T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 4,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 19.5,
+     "level": "Low",
+     "region": "knee",
+     "trend": {
+      "dir": "worse",
+      "change": 27.5
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": 19.5,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "worse",
+       "change": 27.5
+      },
+      "flags": 2,
+      "top_error": {
+       "key": "knee_valgus",
+       "exercise": "squat",
+       "reps": 6,
+       "of": 6,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "t4",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 27.5,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "Low",
+     "top_error": {
+      "key": "knee_valgus",
+      "exercise": "squat",
+      "reps": 3,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "t3",
+      "started_at": "2026-11-26T10:00:00.000Z"
+     },
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "t4",
+      "started_at": "2026-11-28T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "trend better",
+   "history": [],
+   "sessions": [
+    {
+     "id": "b1",
+     "started_at": "2026-11-17T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "started_at": "2026-11-19T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "started_at": "2026-11-26T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 4,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 8,
+     "level": "Low",
+     "region": "knee",
+     "trend": {
+      "dir": "better",
+      "change": -27.5
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": 8,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "better",
+       "change": -27.5
+      },
+      "flags": 2,
+      "top_error": {
+       "key": "knee_valgus",
+       "exercise": "squat",
+       "reps": 6,
+       "of": 8,
+       "period": "window"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "b4",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "Low",
+     "top_error": null
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "b1",
+      "started_at": "2026-11-17T10:00:00.000Z"
+     },
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "b2",
+      "started_at": "2026-11-19T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "B3: squats filmed from the side → knee not checked (front view needed); spine still scored",
+   "history": [],
+   "sessions": [
+    {
+     "id": "v1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ],
+     "camera_view": "side"
+    },
+    {
+     "id": "v2",
+     "started_at": "2026-11-26T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ],
+     "camera_view": "diagonal"
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 2,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 0,
+     "level": "Low",
+     "region": "spine",
+     "trend": {
+      "dir": "steady",
+      "change": 0
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": {
+       "sessions": 2,
+       "views": [
+        "front"
+       ],
+       "all": true
+      },
+      "last_counted": null,
+      "reset": null
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "v1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": null,
+       "checked": false,
+       "loads": true,
+       "covered": false,
+       "level": null
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "spine",
+     "covered": [
+      "spine"
+     ],
+     "level": "Low",
+     "top_error": null
+    },
+    "flags": [],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "B3: one front-view session counts for the knee, the side one does not",
+   "history": [],
+   "sessions": [
+    {
+     "id": "f1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ],
+     "camera_view": "front"
+    },
+    {
+     "id": "f2",
+     "started_at": "2026-11-26T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ],
+     "camera_view": "side"
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 2,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 27.5,
+     "level": "Low",
+     "region": "knee",
+     "trend": {
+      "dir": "worse",
+      "change": 27.5
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": 27.5,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": null,
+      "flags": 1,
+      "top_error": {
+       "key": "knee_valgus",
+       "exercise": "squat",
+       "reps": 3,
+       "of": 3,
+       "period": "week"
+      },
+      "not_checked": {
+       "sessions": 1,
+       "views": [
+        "front"
+       ],
+       "all": false
+      },
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "f1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 27.5,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "Low",
+     "top_error": {
+      "key": "knee_valgus",
+      "exercise": "squat",
+      "reps": 3,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "f1",
+      "started_at": "2026-11-28T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "B6: one session → its own summary before the 14-day level",
+   "history": [],
+   "sessions": [
+    {
+     "id": "one",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "not_enough_data",
+    "window_days": 14,
+    "sessions_used": 1,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": null,
+     "level": null,
+     "region": null,
+     "trend": null,
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": true,
+      "level_source": null,
+      "trend": null,
+      "flags": 1,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     },
+     "spine": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": true,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "one",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 27.5,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "Low",
+     "top_error": {
+      "key": "knee_valgus",
+      "exercise": "squat",
+      "reps": 3,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "one",
+      "started_at": "2026-11-28T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "A1: rejected for a joint fault with no recorded error → inferred fault (push-up elbow flare, body swing)",
+   "history": [],
+   "sessions": [
+    {
+     "id": "r1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 25,
+     "exercise_type": "pushup",
+     "reps": [
+      {
+       "valid": false,
+       "rejected_reason": "elbow_flare",
+       "accuracy_score": 85,
+       "duration_ms": 1200,
+       "errors": []
+      },
+      {
+       "valid": false,
+       "rejected_reason": "elbow_flare",
+       "accuracy_score": 85,
+       "duration_ms": 1200,
+       "errors": []
+      },
+      {
+       "valid": false,
+       "rejected_reason": "elbow_flare",
+       "accuracy_score": 85,
+       "duration_ms": 1200,
+       "errors": []
+      },
+      {
+       "valid": false,
+       "rejected_reason": "elbow_flare",
+       "accuracy_score": 85,
+       "duration_ms": 1200,
+       "errors": []
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "started_at": "2026-11-27T10:00:00.000Z",
+     "active_seconds": 30,
+     "exercise_type": "dumbbell_bicep_curl",
+     "reps": [
+      {
+       "valid": false,
+       "rejected_reason": "body_swing",
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      },
+      {
+       "valid": false,
+       "rejected_reason": "arm_swing",
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "elbow_drift",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 300
+        }
+       ]
+      },
+      {
+       "valid": false,
+       "rejected_reason": "partial_range",
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 2,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 16,
+     "level": "Low",
+     "region": "shoulder",
+     "trend": {
+      "dir": "worse",
+      "change": 24.6
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     },
+     "spine": {
+      "score": 2.4,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "better",
+       "change": -5
+      },
+      "flags": 0,
+      "top_error": {
+       "key": "body_swing",
+       "exercise": "dumbbell_bicep_curl",
+       "reps": 1,
+       "of": 3,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": 16,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "worse",
+       "change": 28.6
+      },
+      "flags": 1,
+      "top_error": {
+       "key": "elbow_flare",
+       "exercise": "pushup",
+       "reps": 4,
+       "of": 4,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "r1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "pushup",
+     "regions": {
+      "knee": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": 29.6,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      }
+     },
+     "region": "shoulder",
+     "covered": [
+      "spine",
+      "shoulder"
+     ],
+     "level": "Low",
+     "top_error": {
+      "key": "elbow_flare",
+      "exercise": "pushup",
+      "reps": 4,
+      "of": 4,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "shoulder",
+      "key": "elbow_flare",
+      "session_id": "r1",
+      "started_at": "2026-11-28T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "A1: side-view squats count the knee when heel lift was recorded (valgus there still ignored)",
+   "history": [],
+   "sessions": [
+    {
+     "id": "h1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "heel_lift_left",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 800
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 900
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "heel_lift_left",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 800
+        }
+       ]
+      }
+     ],
+     "camera_view": "side"
+    },
+    {
+     "id": "h2",
+     "started_at": "2026-11-26T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      }
+     ],
+     "camera_view": "side"
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 2,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 2.7,
+     "level": "Low",
+     "region": "knee",
+     "trend": {
+      "dir": "steady",
+      "change": 2.7
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": 2.7,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": null,
+      "flags": 0,
+      "top_error": {
+       "key": "heel_lift",
+       "exercise": "squat",
+       "reps": 2,
+       "of": 3,
+       "period": "week"
+      },
+      "not_checked": {
+       "sessions": 1,
+       "views": [
+        "front"
+       ],
+       "all": false
+      },
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "h1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 2.7,
+       "checked": false,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "Low",
+     "top_error": {
+      "key": "heel_lift",
+      "exercise": "squat",
+      "reps": 2,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "A4: a curl session with an 18 s squat episode scores like the same session without it",
+   "history": [],
+   "sessions": [
+    {
+     "id": "m1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 47,
+     "exercise_type": "dumbbell_bicep_curl",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      }
+     ],
+     "mismatch_episodes": [
+      {
+       "detected_as": "squat",
+       "start_ms": 9000,
+       "duration_ms": 18000
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "started_at": "2026-11-27T10:00:00.000Z",
+     "active_seconds": 29,
+     "exercise_type": "dumbbell_bicep_curl",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "upper_arm_swing",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 400
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "started_at": "2026-11-26T10:00:00.000Z",
+     "active_seconds": 30,
+     "exercise_type": "dumbbell_bicep_curl",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      }
+     ],
+     "mismatch_episodes": [
+      {
+       "detected_as": "squat",
+       "start_ms": 0,
+       "duration_ms": 25000
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 2,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 1,
+    "overall": {
+     "score": 4.1,
+     "level": "Low",
+     "region": "shoulder",
+     "trend": {
+      "dir": "steady",
+      "change": 0
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": 4.1,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": {
+       "key": "upper_arm_swing",
+       "exercise": "dumbbell_bicep_curl",
+       "reps": 6,
+       "of": 8,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "m1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "dumbbell_bicep_curl",
+     "regions": {
+      "knee": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": 4.1,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      }
+     },
+     "region": "shoulder",
+     "covered": [
+      "spine",
+      "shoulder"
+     ],
+     "level": "Low",
+     "top_error": {
+      "key": "upper_arm_swing",
+      "exercise": "dumbbell_bicep_curl",
+      "reps": 3,
+      "of": 4,
+      "period": null
+     }
+    },
+    "flags": [],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "#5: overall from the form score (knee, Medium)",
+   "history": [],
+   "sessions": [
+    {
+     "id": "o1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "o2",
+     "started_at": "2026-11-27T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 2,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 35,
+     "level": "Medium",
+     "region": "knee",
+     "trend": {
+      "dir": "steady",
+      "change": 0
+     },
+     "source": {
+      "region": "knee",
+      "kind": "form",
+      "score": 35
+     }
+    },
+    "regions": {
+     "knee": {
+      "score": 35,
+      "tracker_level": "Medium",
+      "level": "Medium",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 2,
+      "top_error": {
+       "key": "knee_valgus",
+       "exercise": "squat",
+       "reps": 6,
+       "of": 6,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "o1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 35,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Medium"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "Medium",
+     "top_error": {
+      "key": "knee_valgus",
+      "exercise": "squat",
+      "reps": 3,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "o2",
+      "started_at": "2026-11-27T10:00:00.000Z"
+     },
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "o1",
+      "started_at": "2026-11-28T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "#8: a session with no attempt of the exercise says nothing about its joints",
+   "history": [],
+   "sessions": [
+    {
+     "id": "a1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 20,
+     "exercise_type": "dumbbell_side_bend",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "forward_lean",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1800
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "forward_lean",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1800
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "forward_lean",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1800
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "started_at": "2026-11-27T10:00:00.000Z",
+     "active_seconds": 109,
+     "exercise_type": "dumbbell_side_bend",
+     "reps": []
+    },
+    {
+     "id": "a3",
+     "started_at": "2026-11-26T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "dumbbell_side_bend",
+     "reps": [
+      {
+       "valid": false,
+       "rejected_reason": "different_movement",
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "forward_lean",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 900
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 1,
+    "sessions_no_joint": 2,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 60.5,
+     "level": "High",
+     "region": "spine",
+     "trend": null,
+     "source": {
+      "region": "spine",
+      "kind": "form",
+      "score": 60.5
+     }
+    },
+    "regions": {
+     "knee": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     },
+     "spine": {
+      "score": 60.5,
+      "tracker_level": "High",
+      "level": "High",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": null,
+      "flags": 1,
+      "top_error": {
+       "key": "forward_lean",
+       "exercise": "dumbbell_side_bend",
+       "reps": 3,
+       "of": 3,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "a1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "dumbbell_side_bend",
+     "regions": {
+      "knee": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      },
+      "spine": {
+       "score": 60.5,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "High"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "spine",
+     "covered": [
+      "spine"
+     ],
+     "level": "High",
+     "top_error": {
+      "key": "forward_lean",
+      "exercise": "dumbbell_side_bend",
+      "reps": 3,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "spine",
+      "key": "forward_lean",
+      "session_id": "a1",
+      "started_at": "2026-11-28T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "simple Joint Health: the newest session behind each score is named (last_counted)",
+   "history": [],
+   "sessions": [
+    {
+     "id": "l1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "l2",
+     "started_at": "2026-11-26T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "dumbbell_bicep_curl",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      }
+     ]
+    },
+    {
+     "id": "l3",
+     "started_at": "2026-11-24T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 1000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 3,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 27.5,
+     "level": "Low",
+     "region": "knee",
+     "trend": {
+      "dir": "better",
+      "change": -13.7
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": 27.5,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 2,
+      "top_error": {
+       "key": "knee_valgus",
+       "exercise": "squat",
+       "reps": 6,
+       "of": 6,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-26T10:00:00.000Z",
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "l1",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 27.5,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "Low",
+     "top_error": {
+      "key": "knee_valgus",
+      "exercise": "squat",
+      "reps": 3,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "l3",
+      "started_at": "2026-11-24T10:00:00.000Z"
+     },
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "l1",
+      "started_at": "2026-11-28T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "reset: knee High, answered Medium → 31, then a clean squat lowers it",
+   "history": [],
+   "sessions": [
+    {
+     "id": "x1",
+     "started_at": "2026-11-24T10:00:00.000Z",
+     "active_seconds": 20,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "x2",
+     "started_at": "2026-11-25T10:00:00.000Z",
+     "active_seconds": 20,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "x3",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "active_seconds": 60,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": []
+      }
+     ]
+    }
+   ],
+   "resets": [
+    {
+     "region": "knee",
+     "at": "2026-11-27T10:00:00.000Z",
+     "feel": "Medium"
+    },
+    {
+     "region": "spine",
+     "at": "2026-11-27T10:00:00.000Z",
+     "feel": "Low"
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 3,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 14.7,
+     "level": "Low",
+     "region": "knee",
+     "trend": {
+      "dir": "better",
+      "change": -32.5
+     },
+     "source": null
+    },
+    "regions": {
+     "knee": {
+      "score": 14.7,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": {
+       "at": "2026-11-27T10:00:00.000Z",
+       "feel": "Medium",
+       "score": 31,
+       "from_score": 65
+      }
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "x3",
+     "started_at": "2026-11-28T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "Low",
+     "top_error": null
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "x1",
+      "started_at": "2026-11-24T10:00:00.000Z"
+     },
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "x2",
+      "started_at": "2026-11-25T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "reset: an answer at the same level keeps the score",
+   "history": [],
+   "sessions": [
+    {
+     "id": "y1",
+     "started_at": "2026-11-24T10:00:00.000Z",
+     "active_seconds": 20,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "y2",
+     "started_at": "2026-11-25T10:00:00.000Z",
+     "active_seconds": 20,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "resets": [
+    {
+     "region": "knee",
+     "at": "2026-11-27T10:00:00.000Z",
+     "feel": "High"
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 2,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 65,
+     "level": "High",
+     "region": "knee",
+     "trend": {
+      "dir": "steady",
+      "change": 0
+     },
+     "source": {
+      "region": "knee",
+      "kind": "form",
+      "score": 65
+     }
+    },
+    "regions": {
+     "knee": {
+      "score": 65,
+      "tracker_level": "High",
+      "level": "High",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 2,
+      "top_error": {
+       "key": "knee_valgus",
+       "exercise": "squat",
+       "reps": 6,
+       "of": 6,
+       "period": "week"
+      },
+      "not_checked": null,
+      "last_counted": "2026-11-25T10:00:00.000Z",
+      "reset": null
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-25T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "y2",
+     "started_at": "2026-11-25T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 65,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "High"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "High",
+     "top_error": {
+      "key": "knee_valgus",
+      "exercise": "squat",
+      "reps": 3,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "y1",
+      "started_at": "2026-11-24T10:00:00.000Z"
+     },
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "y2",
+      "started_at": "2026-11-25T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  },
+  {
+   "name": "reset: two answers — Low (from High), then High (from Low) → 61; an answer before every session is ignored",
+   "history": [],
+   "sessions": [
+    {
+     "id": "z1",
+     "started_at": "2026-11-23T10:00:00.000Z",
+     "active_seconds": 20,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "z2",
+     "started_at": "2026-11-24T10:00:00.000Z",
+     "active_seconds": 20,
+     "exercise_type": "squat",
+     "reps": [
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      },
+      {
+       "valid": true,
+       "rejected_reason": null,
+       "accuracy_score": 85,
+       "duration_ms": 2000,
+       "errors": [
+        {
+         "key": "knee_valgus",
+         "first_ms": 100,
+         "peak_severity": 1.3,
+         "duration_ms": 2000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "resets": [
+    {
+     "region": "knee",
+     "at": "2026-11-20T10:00:00.000Z",
+     "feel": "Low"
+    },
+    {
+     "region": "knee",
+     "at": "2026-11-26T10:00:00.000Z",
+     "feel": "Low"
+    },
+    {
+     "region": "knee",
+     "at": "2026-11-28T10:00:00.000Z",
+     "feel": "High"
+    }
+   ],
+   "expected": {
+    "status": "ok",
+    "window_days": 14,
+    "sessions_used": 2,
+    "sessions_no_joint": 0,
+    "sessions_skipped": 0,
+    "overall": {
+     "score": 61,
+     "level": "High",
+     "region": "knee",
+     "trend": {
+      "dir": "steady",
+      "change": 0
+     },
+     "source": {
+      "region": "knee",
+      "kind": "form",
+      "score": 61
+     }
+    },
+    "regions": {
+     "knee": {
+      "score": 61,
+      "tracker_level": "High",
+      "level": "High",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-28T10:00:00.000Z",
+      "reset": {
+       "at": "2026-11-28T10:00:00.000Z",
+       "feel": "High",
+       "score": 61,
+       "from_score": 0
+      }
+     },
+     "spine": {
+      "score": 0,
+      "tracker_level": "Low",
+      "level": "Low",
+      "covered": true,
+      "level_source": "tracker",
+      "trend": {
+       "dir": "steady",
+       "change": 0
+      },
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": "2026-11-24T10:00:00.000Z",
+      "reset": null
+     },
+     "shoulder": {
+      "score": null,
+      "tracker_level": null,
+      "level": null,
+      "covered": false,
+      "level_source": null,
+      "trend": null,
+      "flags": 0,
+      "top_error": null,
+      "not_checked": null,
+      "last_counted": null,
+      "reset": null
+     }
+    },
+    "latest_session": {
+     "session_id": "z2",
+     "started_at": "2026-11-24T10:00:00.000Z",
+     "exercise": "squat",
+     "regions": {
+      "knee": {
+       "score": 65,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "High"
+      },
+      "spine": {
+       "score": 0,
+       "checked": true,
+       "loads": true,
+       "covered": true,
+       "level": "Low"
+      },
+      "shoulder": {
+       "score": null,
+       "checked": true,
+       "loads": false,
+       "covered": false,
+       "level": null
+      }
+     },
+     "region": "knee",
+     "covered": [
+      "knee",
+      "spine"
+     ],
+     "level": "High",
+     "top_error": {
+      "key": "knee_valgus",
+      "exercise": "squat",
+      "reps": 3,
+      "of": 3,
+      "period": null
+     }
+    },
+    "flags": [
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "z1",
+      "started_at": "2026-11-23T10:00:00.000Z"
+     },
+     {
+      "region": "knee",
+      "key": "knee_valgus",
+      "session_id": "z2",
+      "started_at": "2026-11-24T10:00:00.000Z"
+     }
+    ],
+    "untimed_errors": 0
+   }
+  }
+ ]
+}
