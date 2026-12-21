@@ -1,0 +1,93 @@
+{
+ "what": "Nutrition5k overhead, app plate detector (plateDetect.js) on the food detector masks; test split scores",
+ "detection_rate": {
+  "train": 84.1,
+  "test": 84.8
+ },
+ "failures_test_top": {
+  "no_food": 31,
+  "band_not_plate/weak_ring": 40,
+  "ring_is_food/weak_ring": 5,
+  "leak_border/weak_ring": 1
+ },
+ "plate_cm_measured_train_median": 34.2,
+ "plate_cm_histogram_test": {
+  "32-36 cm": 265,
+  "24-28 cm": 43,
+  "28-32 cm": 69,
+  "20-24 cm": 19,
+  "36-40 cm": 20,
+  "44-48 cm": 5,
+  "40-44 cm": 1,
+  "16-20 cm": 4,
+  "12-16 cm": 3,
+  "48-52 cm": 1
+ },
+ "scale_error_26cm_pct_median": 23.8,
+ "scale_error_right_size_pct_median": 3.6,
+ "all_test": {
+  "true_scale": {
+   "n": 507,
+   "mae_g": 79.4,
+   "median_err_pct": 37,
+   "within_25pct": 35.9,
+   "mae_kcal": 105.8
+  },
+  "plate_26cm": {
+   "n": 507,
+   "mae_g": 97,
+   "median_err_pct": 44.1,
+   "within_25pct": 24.9,
+   "mae_kcal": 125.3
+  },
+  "plate_right_size": {
+   "n": 507,
+   "mae_g": 91.7,
+   "median_err_pct": 42.1,
+   "within_25pct": 33.3,
+   "mae_kcal": 134.2
+  },
+  "typical_serving": {
+   "n": 507,
+   "mae_g": 115.5,
+   "median_err_pct": 50.4,
+   "within_25pct": 21.9,
+   "mae_kcal": 158.9
+  }
+ },
+ "found_by_method_shape_test": {
+  "region/square": 418,
+  "region/round": 4,
+  "ring/round": 8
+ },
+ "plate_found_test": {
+  "true_scale": {
+   "n": 430,
+   "mae_g": 80.2,
+   "median_err_pct": 34.8,
+   "within_25pct": 38.6,
+   "mae_kcal": 106.5
+  },
+  "plate_26cm": {
+   "n": 430,
+   "mae_g": 94.1,
+   "median_err_pct": 42.7,
+   "within_25pct": 26.3,
+   "mae_kcal": 112.5
+  },
+  "plate_right_size": {
+   "n": 430,
+   "mae_g": 87.9,
+   "median_err_pct": 38.9,
+   "within_25pct": 36.3,
+   "mae_kcal": 123
+  },
+  "typical_serving": {
+   "n": 430,
+   "mae_g": 115.9,
+   "median_err_pct": 48.3,
+   "within_25pct": 22.8,
+   "mae_kcal": 152.1
+  }
+ }
+}

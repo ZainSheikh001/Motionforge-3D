@@ -1,0 +1,64 @@
+id,source_ref,stated_kcal,stated_kind,atwater_est,diff_pct,carb_convention,flag,kcal_used
+chicken_biryani,pkt:13,197.0,gross (bomb calorimeter),193.5,-1.8,excl_fibre,,194.0
+pulao,pkt:6,179.0,gross (bomb calorimeter),175.8,-1.8,excl_fibre,,176.0
+plain_rice,pk:9,163.0,gross (bomb calorimeter),130.9,-19.7,excl_fibre,ENERGY>15%,131.0
+zarda,pkt:15,246.0,gross (bomb calorimeter),241.0,-2.0,excl_fibre,,241.0
+nihari,recipe:nihari,169.6,metabolisable,168.7,-0.5,incl_fibre,,169.6
+haleem,pkt:10,156.0,gross (bomb calorimeter),153.6,-1.5,excl_fibre,,154.0
+chicken_karahi,recipe:chicken_karahi,205.5,metabolisable,203.4,-1.0,incl_fibre,,205.5
+qorma,recipe:qorma,250.4,metabolisable,251.9,0.6,incl_fibre,,250.4
+paya,usda:2706388,113.0,metabolisable,112.7,-0.2,incl_fibre,,113.0
+alu_gosht,pkt:3,120.0,gross (bomb calorimeter),120.0,0.0,excl_fibre,,120.0
+kofta,pkt:5,152.0,gross (bomb calorimeter),148.0,-2.6,excl_fibre,,148.0
+daal_chana,recipe:daal_chana,119.4,metabolisable,117.7,-1.4,incl_fibre,,119.4
+daal_mash,recipe:daal_mash,127.3,metabolisable,123.7,-2.8,incl_fibre,,127.3
+daal_masoor,pkt:2,96.0,gross (bomb calorimeter),95.7,-0.3,excl_fibre,,96.0
+kalool,pkt:4,162.0,gross (bomb calorimeter),162.5,0.3,excl_fibre,,162.0
+chana_masala,usda:2707415,211.0,metabolisable,200.8,-4.8,incl_fibre,,211.0
+aloo_gobi,recipe:aloo_gobi,88.3,metabolisable,88.9,0.7,incl_fibre,,88.3
+saag,recipe:saag,70.6,metabolisable,72.6,2.8,incl_fibre,,70.6
+palak_paneer,usda:2709631,101.0,metabolisable,100.2,-0.8,incl_fibre,,101.0
+roti,pkt:1,282.0,gross (bomb calorimeter),277.6,-1.6,excl_fibre,,278.0
+naan,usda:2707613,311.0,metabolisable,300.4,-3.4,incl_fibre,,311.0
+paratha,pk:20,364.0,gross (bomb calorimeter),390.0,7.1,excl_fibre,,390.0
+puri,pk:21,293.0,gross (bomb calorimeter),293.5,0.2,excl_fibre,,294.0
+halwa_suji,pkt:14,337.0,gross (bomb calorimeter),352.0,4.5,excl_fibre,,352.0
+white_bread,pk:22,263.0,gross (bomb calorimeter),267.5,1.7,excl_fibre,,268.0
+chapli_kabab,usda:2705855,272.0,metabolisable,265.4,-2.4,incl_fibre,,272.0
+seekh_kabab,pkt:5,152.0,gross (bomb calorimeter),148.0,-2.6,excl_fibre,,148.0
+shami_kabab,pkt:7,137.0,gross (bomb calorimeter),133.0,-2.9,excl_fibre,,133.0
+grilled_chicken,usda:2705956,161.0,metabolisable,152.6,-5.2,incl_fibre,,161.0
+sajji,pkt:12,157.0,gross (bomb calorimeter),134.2,-14.5,excl_fibre,,134.0
+fried_fish,pkt:11,237.0,gross (bomb calorimeter),230.4,-2.8,excl_fibre,,230.0
+samosa,usda:2708730,310.0,metabolisable,306.8,-1.0,incl_fibre,,310.0
+pakora,usda:2710066,125.0,metabolisable,121.2,-3.1,incl_fibre,,125.0
+chana_chaat,recipe:chana_chaat,94.2,metabolisable,93.5,-0.7,incl_fibre,,94.2
+kheer,pkt:16,125.0,gross (bomb calorimeter),111.9,-10.5,excl_fibre,,112.0
+gulab_jamun,recipe:gulab_jamun,321.7,metabolisable,332.1,3.2,incl_fibre,,321.7
+jalebi,pk:190,395.0,gross (bomb calorimeter),404.2,2.3,excl_fibre,,404.0
+halwa_gajar,pkt:17,410.0,gross (bomb calorimeter),410.4,0.1,excl_fibre,,410.0
+fried_egg,usda:2707158,192.0,metabolisable,192.1,0.1,incl_fibre,,192.0
+boiled_egg,pk:167,163.0,gross (bomb calorimeter),159.7,-2.0,excl_fibre,,160.0
+omelette,usda:2707200,192.0,metabolisable,192.1,0.1,incl_fibre,,192.0
+salad,recipe:salad,20.8,metabolisable,23.2,11.5,incl_fibre,,20.8
+yogurt_raita,pk:139,71.0,gross (bomb calorimeter),46.0,-35.2,excl_fibre,ENERGY>15%,46.0
+banana,pk:85,96.0,gross (bomb calorimeter),104.2,8.5,excl_fibre,,104.0
+apple,pk:83,57.0,gross (bomb calorimeter),61.5,7.9,excl_fibre,,62.0
+mango,pk:99,64.0,gross (bomb calorimeter),68.9,7.7,excl_fibre,,69.0
+guava,pk:92,73.0,gross (bomb calorimeter),80.0,9.6,excl_fibre,,80.0
+dates,pk:87,293.0,gross (bomb calorimeter),331.9,13.3,excl_fibre,,332.0
+orange,pk:105,43.0,gross (bomb calorimeter),46.6,8.4,excl_fibre,,47.0
+lassi,recipe:lassi,76.2,metabolisable,77.8,2.1,incl_fibre,,76.2
+tea,recipe:tea,78.7,metabolisable,79.1,0.5,incl_fibre,,78.7
+peshawari_kahwa,usda:2710490,1.0,metabolisable,0.9,-12.0,incl_fibre,,1.0
+milk,pk:134,66.0,gross (bomb calorimeter),66.7,1.1,excl_fibre,,67.0
+cola,pk:193,39.0,gross (bomb calorimeter),39.2,0.5,excl_fibre,,39.0
+burger,usda:2706920,288.0,metabolisable,280.8,-2.5,incl_fibre,,288.0
+pizza,usda:2708614,266.0,metabolisable,261.5,-1.7,incl_fibre,,266.0
+sandwich,usda:2706993,222.0,metabolisable,218.0,-1.8,incl_fibre,,222.0
+fries,usda:169836,289.0,metabolisable,281.3,-2.7,incl_fibre,,289.0
+sugar,pk:185,390.0,gross (bomb calorimeter),398.0,2.1,excl_fibre,,398.0
+ghee,pk:173,874.0,gross (bomb calorimeter),893.1,2.2,excl_fibre,,893.0
+cooking_oil,pk:179,900.0,gross (bomb calorimeter),900.0,0.0,excl_fibre,,900.0
+butter,pk:172,721.0,gross (bomb calorimeter),733.0,1.7,excl_fibre,,733.0
+green_peas,usda:2709797,81.0,metabolisable,71.7,-11.5,incl_fibre,,81.0

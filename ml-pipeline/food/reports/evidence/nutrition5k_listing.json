@@ -1,0 +1,11 @@
+{
+  "objects": 6991,
+  "bytes": 2134692124,
+  "human": "2.0 GB",
+  "filter": "(metadata/|dish_ids/|/rgb\\.png$|/depth_raw\\.png$)",
+  "prefixes": [
+    "nutrition5k_dataset/metadata/",
+    "nutrition5k_dataset/dish_ids/",
+    "nutrition5k_dataset/imagery/realsense_overhead/"
+  ]
+}

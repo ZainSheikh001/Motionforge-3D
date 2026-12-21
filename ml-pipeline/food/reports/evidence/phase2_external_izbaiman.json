@@ -1,0 +1,284 @@
+{
+ "label": "external test (unseen sources): izbaiman",
+ "holdout": "izbaiman",
+ "dedup": {
+  "candidates": 788,
+  "removed_duplicate_of_training_pool": 501,
+  "removed_duplicate_within_test": 12,
+  "test_images": 275
+ },
+ "n": 275,
+ "classes_tested": [
+  "burger",
+  "chicken_biryani",
+  "grilled_chicken",
+  "pizza",
+  "plain_rice",
+  "salad",
+  "sandwich"
+ ],
+ "classifier_trained_without": [
+  "kaggle_izbaiman"
+ ],
+ "classifier_classes": 40,
+ "encoders": {
+  "clip": {
+   "model": "\\models--Xenova--clip-vit-base-patch32\\snapshots\\6b7c523703ae26e39be4b03774966f8571c7f523\\onnx\\vision_model_q4.onnx",
+   "variant": "q4",
+   "best_C": 30,
+   "top1": 0.7236,
+   "top1_ci95": [
+    0.668,
+    0.7731
+   ],
+   "top3": 0.8873,
+   "top3_ci95": [
+    0.8444,
+    0.9194
+   ],
+   "group_top1": 0.7927,
+   "group_top1_ci95": [
+    0.7409,
+    0.8364
+   ],
+   "per_dish": {
+    "burger": {
+     "n": 47,
+     "top1": 0.702,
+     "top3": 0.936
+    },
+    "chicken_biryani": {
+     "n": 25,
+     "top1": 0.6,
+     "top3": 0.92
+    },
+    "grilled_chicken": {
+     "n": 24,
+     "top1": 0.667,
+     "top3": 0.958
+    },
+    "pizza": {
+     "n": 47,
+     "top1": 1.0,
+     "top3": 1.0
+    },
+    "plain_rice": {
+     "n": 8,
+     "top1": 0.25,
+     "top3": 0.25
+    },
+    "salad": {
+     "n": 75,
+     "top1": 0.573,
+     "top3": 0.773
+    },
+    "sandwich": {
+     "n": 49,
+     "top1": 0.878,
+     "top3": 0.959
+    }
+   },
+   "worst_mistakes": [
+    {
+     "image": "kaggle_izbaiman/dataset/ceasar salad/image_49.jpg",
+     "true": "salad",
+     "predicted": "grilled_chicken",
+     "confidence": 0.931,
+     "true_in_top3": false
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/mix_salad/image_43.jpg",
+     "true": "salad",
+     "predicted": "daal_chana",
+     "confidence": 0.906,
+     "true_in_top3": false
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/mix_salad/image_47.jpg",
+     "true": "salad",
+     "predicted": "grilled_chicken",
+     "confidence": 0.905,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/Greek_Salad/image_7.jpg",
+     "true": "salad",
+     "predicted": "grilled_chicken",
+     "confidence": 0.876,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/mix_salad/image_29.jpg",
+     "true": "salad",
+     "predicted": "chana_chaat",
+     "confidence": 0.852,
+     "true_in_top3": false
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/chicken_Tandory/image_5.jpg",
+     "true": "grilled_chicken",
+     "predicted": "seekh_kabab",
+     "confidence": 0.815,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/mix_salad/image_17.jpg",
+     "true": "salad",
+     "predicted": "chana_chaat",
+     "confidence": 0.815,
+     "true_in_top3": false
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/Egg_Sandwich/image_35.jpg",
+     "true": "sandwich",
+     "predicted": "chapli_kabab",
+     "confidence": 0.787,
+     "true_in_top3": false
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/Chicken_Biryani/image_24.jpg",
+     "true": "chicken_biryani",
+     "predicted": "grilled_chicken",
+     "confidence": 0.786,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/mix_salad/image_35.jpg",
+     "true": "salad",
+     "predicted": "chana_chaat",
+     "confidence": 0.768,
+     "true_in_top3": false
+    }
+   ]
+  },
+  "siglip": {
+   "model": "\\models--Xenova--siglip-base-patch16-224\\snapshots\\4649052661e53c7000355844105f8a1792088239\\onnx\\vision_model_q4.onnx",
+   "variant": "q4",
+   "best_C": 30,
+   "top1": 0.7891,
+   "top1_ci95": [
+    0.7371,
+    0.8332
+   ],
+   "top3": 0.9527,
+   "top3_ci95": [
+    0.9208,
+    0.9722
+   ],
+   "group_top1": 0.8436,
+   "group_top1_ci95": [
+    0.796,
+    0.8818
+   ],
+   "per_dish": {
+    "burger": {
+     "n": 47,
+     "top1": 0.66,
+     "top3": 0.979
+    },
+    "chicken_biryani": {
+     "n": 25,
+     "top1": 0.48,
+     "top3": 0.88
+    },
+    "grilled_chicken": {
+     "n": 24,
+     "top1": 0.708,
+     "top3": 1.0
+    },
+    "pizza": {
+     "n": 47,
+     "top1": 1.0,
+     "top3": 1.0
+    },
+    "plain_rice": {
+     "n": 8,
+     "top1": 0.25,
+     "top3": 0.25
+    },
+    "salad": {
+     "n": 75,
+     "top1": 0.8,
+     "top3": 0.96
+    },
+    "sandwich": {
+     "n": 49,
+     "top1": 0.98,
+     "top3": 1.0
+    }
+   },
+   "worst_mistakes": [
+    {
+     "image": "kaggle_izbaiman/dataset/mix_salad/image_25.jpg",
+     "true": "salad",
+     "predicted": "chana_chaat",
+     "confidence": 0.875,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/chicken burger/image_8.jpg",
+     "true": "burger",
+     "predicted": "sandwich",
+     "confidence": 0.807,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/chicken_Tandory/image_45.jpg",
+     "true": "grilled_chicken",
+     "predicted": "seekh_kabab",
+     "confidence": 0.795,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/Chicken_Biryani/image_38.jpg",
+     "true": "chicken_biryani",
+     "predicted": "grilled_chicken",
+     "confidence": 0.767,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/Chicken_Biryani/image_34.jpg",
+     "true": "chicken_biryani",
+     "predicted": "grilled_chicken",
+     "confidence": 0.766,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/Chicken_Biryani/image_4.jpg",
+     "true": "chicken_biryani",
+     "predicted": "grilled_chicken",
+     "confidence": 0.754,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/white_boiled_rice/image_1740310859.png",
+     "true": "plain_rice",
+     "predicted": "tea",
+     "confidence": 0.724,
+     "true_in_top3": false
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/Chicken_Biryani/image_2.jpg",
+     "true": "chicken_biryani",
+     "predicted": "plain_rice",
+     "confidence": 0.677,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/chicken burger/image_20.jpg",
+     "true": "burger",
+     "predicted": "chapli_kabab",
+     "confidence": 0.676,
+     "true_in_top3": true
+    },
+    {
+     "image": "kaggle_izbaiman/dataset/chicken burger/image_50.jpg",
+     "true": "burger",
+     "predicted": "sandwich",
+     "confidence": 0.651,
+     "true_in_top3": true
+    }
+   ]
+  }
+ }
+}

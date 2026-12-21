@@ -1,0 +1,5 @@
+food_id,field,method,arg,note
+halwa_suji,fiber,recipe_fat_balance,pkfct_appendix14,"Printed crude fibre 12.0 g is implausible for semolina halwa. Recomputed: recipe dietary fibre (USDA) / cooked weight, where cooked weight = recipe fat / measured fat (12.0 g per 100 g). UNCERTAIN."
+yogurt_raita,kcal,mark_uncertain,,Local dahi may be lower-fat than USDA whole-milk yogurt (PK fat 1.2 g vs USDA 3.3-4.5 g): kcal uncertain (decision 2026-11-22)
+gulab_jamun,kcal,mark_uncertain,,"Recipe method: oil and syrup uptake from published studies of other formulations; frying water loss not modelled; kcal range 298-369 over 3 recipes"
+gulab_jamun,fat,mark_uncertain,,"Recipe method: oil uptake 18.8-32.5 % published; fat range 15.7-19.6 g"

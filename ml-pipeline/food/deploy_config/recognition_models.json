@@ -1,0 +1,28 @@
+{
+  "decision": "2026-11-25 (replaces the 2026-11-24 1.5x rule, which was too strict)",
+  "rule": "At first load: WebGPU available -> SigLIP 4-bit; no WebGPU (WASM) -> CLIP 4-bit. Each user downloads only the chosen model; it is cached as before (browser cache). The choice is stored so later loads use the same model.",
+  "detect_webgpu": "navigator.gpu exists AND (await navigator.gpu.requestAdapter()) is not null; any error -> WASM",
+  "models": {
+    "webgpu": {
+      "encoder": "siglip",
+      "repo": "Xenova/siglip-base-patch16-224",
+      "class": "SiglipVisionModel",
+      "dtype": "q4",
+      "device": "webgpu",
+      "classifier": "classifier_siglip.json",
+      "measured_ms_per_item": {"median": 181.9, "p90": 189.1}
+    },
+    "wasm": {
+      "encoder": "clip",
+      "repo": "Xenova/clip-vit-base-patch32",
+      "class": "CLIPVisionModelWithProjection",
+      "dtype": "q4",
+      "device": "wasm",
+      "classifier": "classifier_clip.json",
+      "measured_ms_per_item": {"median": 174.4, "p90": 192.8}
+    }
+  },
+  "other_timings_ms_per_item": {"clip_q4_webgpu": 59.1, "siglip_q4_wasm": 453.0},
+  "timing_evidence": "reports/evidence/browser_encoder_timing.json (laptop, 12 cores, RTX 2050, headless Chrome, 30 crops, 3 warm-ups, median of 3 rounds). No phone measured.",
+  "classifier_files": "data/processed/phase2/outputs/classifier_{clip,siglip}.json (not committed; copied into the app in Phase 4)"
+}

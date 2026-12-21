@@ -1,0 +1,19 @@
+food_id,old_default,new_default,change,sources,status
+chicken_biryani,cup 196 g,plate 375 g,+91 %,https://www.foodpanda.pk/restaurant/qt4k/karachi-biryani-and-haleem; https://www.foodpanda.pk/restaurant/lyw6/biryanik; https://www.foodpanda.pk/restaurant/d9ay/karachi-al-jannat-biryani-and-catering-center; https://www.foodpanda.pk/restaurant/mo5y/mamoo-biryani-mo5y,from indexed page text (foodpanda blocks automated reading); confirm in a browser; from indexed page text; confirm in a browser
+zarda,cup 206 g,cup 206 g,"kept, FLAGGED: no real-portion source found","USDA FNDDS 2709077 (rice pilaf) ""1 cup"" used for a rice dish",
+pulao,cup 206 g,plate 289 g,+40 %,https://www.safefood.net/getmedia/bca7a58e-5818-4aa0-8dae-a53beb75ac07/whats-in-your-Indian-takeaway_1.aspx?ext=.pdf,from indexed page text; confirm in a browser
+plain_rice,cup 158 g,plate 391.1 g,+148 %,https://pmc.ncbi.nlm.nih.gov/articles/PMC10271048; https://www.safefood.net/getmedia/bca7a58e-5818-4aa0-8dae-a53beb75ac07/whats-in-your-Indian-takeaway_1.aspx?ext=.pdf,from indexed page text (site blocks automated reading); confirm in a browser; verified (page read)
+daal_chana,cup 240 g,bowl 218.6 g,-9 %,https://pmc.ncbi.nlm.nih.gov/articles/PMC10271048,verified (page read)
+daal_mash,cup 240 g,bowl 218.6 g,-9 %,https://pmc.ncbi.nlm.nih.gov/articles/PMC10271048,verified (page read)
+daal_masoor,cup 240 g,bowl 218.6 g,-9 %,https://pmc.ncbi.nlm.nih.gov/articles/PMC10271048,verified (page read)
+kalool,cup 240 g,bowl 218.6 g,-9 %,https://pmc.ncbi.nlm.nih.gov/articles/PMC10271048,verified (page read)
+nihari,cup 240 g,bowl 411.5 g,+71 %,https://www.safefood.net/getmedia/bca7a58e-5818-4aa0-8dae-a53beb75ac07/whats-in-your-Indian-takeaway_1.aspx?ext=.pdf,derived from indexed page text; confirm in a browser; from indexed page text; confirm in a browser
+haleem,cup 240 g,bowl 411.5 g,+71 %,https://www.safefood.net/getmedia/bca7a58e-5818-4aa0-8dae-a53beb75ac07/whats-in-your-Indian-takeaway_1.aspx?ext=.pdf,derived from indexed page text; confirm in a browser; from indexed page text; confirm in a browser
+chicken_karahi,cup 240 g,bowl 411.5 g,+71 %,https://www.safefood.net/getmedia/bca7a58e-5818-4aa0-8dae-a53beb75ac07/whats-in-your-Indian-takeaway_1.aspx?ext=.pdf,derived from indexed page text; confirm in a browser; from indexed page text; confirm in a browser
+qorma,cup 240 g,bowl 411.5 g,+71 %,https://www.safefood.net/getmedia/bca7a58e-5818-4aa0-8dae-a53beb75ac07/whats-in-your-Indian-takeaway_1.aspx?ext=.pdf,derived from indexed page text; confirm in a browser; from indexed page text; confirm in a browser
+paya,cup 240 g,bowl 411.5 g,+71 %,https://www.safefood.net/getmedia/bca7a58e-5818-4aa0-8dae-a53beb75ac07/whats-in-your-Indian-takeaway_1.aspx?ext=.pdf,derived from indexed page text; confirm in a browser; from indexed page text; confirm in a browser
+alu_gosht,cup 240 g,bowl 411.5 g,+71 %,https://www.safefood.net/getmedia/bca7a58e-5818-4aa0-8dae-a53beb75ac07/whats-in-your-Indian-takeaway_1.aspx?ext=.pdf,derived from indexed page text; confirm in a browser; from indexed page text; confirm in a browser
+kofta,cup 240 g,bowl 411.5 g,+71 %,https://www.safefood.net/getmedia/bca7a58e-5818-4aa0-8dae-a53beb75ac07/whats-in-your-Indian-takeaway_1.aspx?ext=.pdf,derived from indexed page text; confirm in a browser; from indexed page text; confirm in a browser
+chana_masala,cup 185 g,cup 185 g,"kept, FLAGGED: no real-portion source found","USDA FNDDS 2707415 portion ""1 cup""",
+aloo_gobi,cup 240 g,bowl 145.6 g,-39 %,https://pmc.ncbi.nlm.nih.gov/articles/PMC10271048,verified (page read)
+saag,cup 240 g,bowl 145.6 g,-39 %,https://pmc.ncbi.nlm.nih.gov/articles/PMC10271048,verified (page read)

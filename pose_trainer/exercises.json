@@ -1,0 +1,460 @@
+[
+  {
+    "id": "jumping_jacks",
+    "name": "Jumping Jacks",
+    "goalTag": ["weight_loss", "general_fitness"],
+    "defaultDurationSec": 60,
+    "defaultReps": 20,
+    "caloriesPerMinute": 8.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftElbow":     { "target": 175, "tolerance": 25 },
+            "rightElbow":    { "target": 175, "tolerance": 25 },
+            "leftShoulder":  { "target": 170, "tolerance": 25 },
+            "rightShoulder": { "target": 170, "tolerance": 25 },
+            "leftHip":       { "target": 170, "tolerance": 25 },
+            "rightHip":      { "target": 170, "tolerance": 25 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftElbow":     { "target": 90,  "tolerance": 30 },
+            "rightElbow":    { "target": 90,  "tolerance": 30 },
+            "leftShoulder":  { "target": 80,  "tolerance": 30 },
+            "rightShoulder": { "target": 80,  "tolerance": 30 },
+            "leftHip":       { "target": 160, "tolerance": 25 },
+            "rightHip":      { "target": 160, "tolerance": 25 }
+          }
+        }
+      }
+    },
+    "cues": ["Keep your back straight", "Land softly", "Raise arms fully above your head"]
+  },
+  {
+    "id": "high_knees",
+    "name": "High Knees",
+    "goalTag": ["weight_loss", "general_fitness"],
+    "defaultDurationSec": 60,
+    "defaultReps": 30,
+    "caloriesPerMinute": 9.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":       { "target": 178, "tolerance": 10 },
+            "rightHip":      { "target": 178, "tolerance": 10 },
+            "leftElbow":     { "target": 178, "tolerance": 8  },
+            "rightElbow":    { "target": 178, "tolerance": 8  },
+            "leftShoulder":  { "target": 175, "tolerance": 10 },
+            "rightShoulder": { "target": 175, "tolerance": 10 },
+            "leftKnee":      { "target": 178, "tolerance": 10 },
+            "rightKnee":     { "target": 178, "tolerance": 10 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":       { "target": 65,  "tolerance": 12 },
+            "rightHip":      { "target": 65,  "tolerance": 12 },
+            "leftElbow":     { "target": 178, "tolerance": 8  },
+            "rightElbow":    { "target": 178, "tolerance": 8  },
+            "leftShoulder":  { "target": 175, "tolerance": 10 },
+            "rightShoulder": { "target": 175, "tolerance": 10 },
+            "leftKnee":      { "target": 90,  "tolerance": 15 },
+            "rightKnee":     { "target": 90,  "tolerance": 15 }
+          }
+        }
+      }
+    },
+    "cues": ["Lift knees to hip level", "Pump arms", "Keep core engaged"]
+  },
+  {
+    "id": "squats",
+    "name": "Squats",
+    "goalTag": ["strength", "general_fitness"],
+    "defaultDurationSec": 60,
+    "defaultReps": 15,
+    "caloriesPerMinute": 6.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftKnee":  { "target": 175, "tolerance": 20 },
+            "rightKnee": { "target": 175, "tolerance": 20 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":   { "target": 70, "tolerance": 60 },
+            "rightHip":  { "target": 70, "tolerance": 60 },
+            "leftKnee":  { "target": 90, "tolerance": 15 },
+            "rightKnee": { "target": 90, "tolerance": 15 }
+          }
+        }
+      }
+    },
+    "cues": ["Keep knees behind toes", "Lower to parallel", "Keep chest up"]
+  },
+  {
+    "id": "lunges",
+    "name": "Lunges",
+    "goalTag": ["strength", "general_fitness"],
+    "defaultDurationSec": 60,
+    "defaultReps": 16,
+    "caloriesPerMinute": 5.5,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 170, "tolerance": 20 },
+            "rightHip": { "target": 170, "tolerance": 20 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 90, "tolerance": 25 },
+            "rightHip": { "target": 90, "tolerance": 25 }
+          }
+        }
+      }
+    },
+    "cues": ["Step forward", "Lower back knee", "Keep torso upright"]
+  },
+  {
+    "id": "wall_pushups",
+    "name": "Wall Push-ups",
+    "goalTag": ["strength"],
+    "defaultDurationSec": 45,
+    "defaultReps": 12,
+    "caloriesPerMinute": 3.5,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftElbow":  { "target": 175, "tolerance": 20 },
+            "rightElbow": { "target": 175, "tolerance": 20 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftElbow":  { "target": 90, "tolerance": 25 },
+            "rightElbow": { "target": 90, "tolerance": 25 }
+          }
+        }
+      }
+    },
+    "cues": ["Hands shoulder-width apart", "Lean toward wall", "Push back straight"]
+  },
+  {
+    "id": "plank",
+    "name": "Plank Hold",
+    "goalTag": ["strength", "general_fitness"],
+    "defaultDurationSec": 30,
+    "defaultReps": 1,
+    "caloriesPerMinute": 4.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftShoulder":  { "target": 90,  "tolerance": 20 },
+            "rightShoulder": { "target": 90,  "tolerance": 20 },
+            "leftHip":       { "target": 170, "tolerance": 15 },
+            "rightHip":      { "target": 170, "tolerance": 15 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftShoulder":  { "target": 90,  "tolerance": 20 },
+            "rightShoulder": { "target": 90,  "tolerance": 20 },
+            "leftHip":       { "target": 170, "tolerance": 15 },
+            "rightHip":      { "target": 170, "tolerance": 15 }
+          }
+        }
+      }
+    },
+    "cues": ["Keep body straight", "Don't let hips sag", "Engage core"]
+  },
+  {
+    "id": "arm_circles",
+    "name": "Arm Circles",
+    "goalTag": ["flexibility", "general_fitness"],
+    "defaultDurationSec": 45,
+    "defaultReps": 20,
+    "caloriesPerMinute": 2.5,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftShoulder":  { "target": 170, "tolerance": 30 },
+            "rightShoulder": { "target": 170, "tolerance": 30 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftShoulder":  { "target": 90, "tolerance": 30 },
+            "rightShoulder": { "target": 90, "tolerance": 30 }
+          }
+        }
+      }
+    },
+    "cues": ["Arms straight out", "Make large circles", "Control the movement"]
+  },
+  {
+    "id": "calf_raises",
+    "name": "Calf Raises",
+    "goalTag": ["strength", "flexibility", "general_fitness"],
+    "defaultDurationSec": 45,
+    "defaultReps": 20,
+    "caloriesPerMinute": 3.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 170, "tolerance": 20 },
+            "rightHip": { "target": 170, "tolerance": 20 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 165, "tolerance": 20 },
+            "rightHip": { "target": 165, "tolerance": 20 }
+          }
+        }
+      }
+    },
+    "cues": ["Rise on toes", "Hold at top", "Lower slowly"]
+  },
+  {
+    "id": "marching_in_place",
+    "name": "Marching in Place",
+    "goalTag": ["weight_loss", "general_fitness"],
+    "defaultDurationSec": 90,
+    "defaultReps": 40,
+    "caloriesPerMinute": 4.5,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 170, "tolerance": 20 },
+            "rightHip": { "target": 170, "tolerance": 20 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 100, "tolerance": 25 },
+            "rightHip": { "target": 100, "tolerance": 25 }
+          }
+        }
+      }
+    },
+    "cues": ["Lift knees", "Swing arms", "Maintain rhythm"]
+  },
+  {
+    "id": "side_steps",
+    "name": "Side Steps",
+    "goalTag": ["weight_loss", "general_fitness"],
+    "defaultDurationSec": 60,
+    "defaultReps": 30,
+    "caloriesPerMinute": 5.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 160, "tolerance": 25 },
+            "rightHip": { "target": 160, "tolerance": 25 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 170, "tolerance": 20 },
+            "rightHip": { "target": 170, "tolerance": 20 }
+          }
+        }
+      }
+    },
+    "cues": ["Step side to side", "Keep knees soft", "Stay light on feet"]
+  },
+  {
+    "id": "light_squats",
+    "name": "Light Squats",
+    "goalTag": ["strength", "general_fitness"],
+    "defaultDurationSec": 45,
+    "defaultReps": 12,
+    "caloriesPerMinute": 4.5,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 170, "tolerance": 20 },
+            "rightHip": { "target": 170, "tolerance": 20 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 110, "tolerance": 25 },
+            "rightHip": { "target": 110, "tolerance": 25 }
+          }
+        }
+      }
+    },
+    "cues": ["Quarter squat depth", "Control movement", "Keep weight in heels"]
+  },
+  {
+    "id": "hamstring_stretch",
+    "name": "Hamstring Stretch",
+    "goalTag": ["flexibility"],
+    "defaultDurationSec": 30,
+    "defaultReps": 1,
+    "caloriesPerMinute": 2.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 170, "tolerance": 20 },
+            "rightHip": { "target": 170, "tolerance": 20 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 90, "tolerance": 30 },
+            "rightHip": { "target": 90, "tolerance": 30 }
+          }
+        }
+      }
+    },
+    "cues": ["Reach toward toes", "Keep legs straight", "Hold the stretch"]
+  },
+  {
+    "id": "quad_stretch",
+    "name": "Quad Stretch",
+    "goalTag": ["flexibility"],
+    "defaultDurationSec": 30,
+    "defaultReps": 1,
+    "caloriesPerMinute": 2.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 170, "tolerance": 20 },
+            "rightHip": { "target": 170, "tolerance": 20 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftHip":  { "target": 165, "tolerance": 20 },
+            "rightHip": { "target": 165, "tolerance": 20 }
+          }
+        }
+      }
+    },
+    "cues": ["Pull heel to glutes", "Keep knees together", "Hold steady"]
+  },
+  {
+    "id": "chest_opener",
+    "name": "Chest Opener Stretch",
+    "goalTag": ["flexibility", "general_fitness"],
+    "defaultDurationSec": 30,
+    "defaultReps": 1,
+    "caloriesPerMinute": 2.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftShoulder":  { "target": 120, "tolerance": 30 },
+            "rightShoulder": { "target": 120, "tolerance": 30 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftShoulder":  { "target": 140, "tolerance": 30 },
+            "rightShoulder": { "target": 140, "tolerance": 30 }
+          }
+        }
+      }
+    },
+    "cues": ["Clasp hands behind back", "Pull shoulders back", "Lift chest"]
+  },
+  {
+    "id": "side_bend_stretch",
+    "name": "Side Bend Stretch",
+    "goalTag": ["flexibility"],
+    "defaultDurationSec": 30,
+    "defaultReps": 1,
+    "caloriesPerMinute": 2.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftShoulder":  { "target": 170, "tolerance": 25 },
+            "rightShoulder": { "target": 90,  "tolerance": 25 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftShoulder":  { "target": 90,  "tolerance": 25 },
+            "rightShoulder": { "target": 170, "tolerance": 25 }
+          }
+        }
+      }
+    },
+    "cues": ["Reach overhead", "Bend to side", "Feel the stretch"]
+  },
+  {
+    "id": "torso_twists",
+    "name": "Torso Twists",
+    "goalTag": ["flexibility", "general_fitness"],
+    "defaultDurationSec": 45,
+    "defaultReps": 20,
+    "caloriesPerMinute": 3.0,
+    "referenceAngles": {
+      "phases": {
+        "open": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftShoulder":  { "target": 90, "tolerance": 30 },
+            "rightShoulder": { "target": 90, "tolerance": 30 }
+          }
+        },
+        "closed": {
+          "minConfidence": 0.6,
+          "jointAngles": {
+            "leftShoulder":  { "target": 120, "tolerance": 30 },
+            "rightShoulder": { "target": 60,  "tolerance": 30 }
+          }
+        }
+      }
+    },
+    "cues": ["Rotate torso", "Keep hips forward", "Controlled movement"]
+  }
+]

@@ -1,0 +1,53 @@
+in-rep frames: {'deadlift': 3194, 'dumbbell_bent_over_row': 34927, 'dumbbell_bicep_curl': 33331, 'dumbbell_shoulder_press': 24671, 'dumbbell_side_bend': 10095, 'hip_thrust': 1338, 'pushup': 23996, 'squat': 32819}
+groups: {'deadlift': 129, 'dumbbell_bent_over_row': 24, 'dumbbell_bicep_curl': 25, 'dumbbell_shoulder_press': 25, 'dumbbell_side_bend': 25, 'hip_thrust': 55, 'pushup': 24, 'squat': 25}
+
+base19     depth  8  min class 0.835  mean 0.922  deadlift=0.89  dumbbell_bent_over_row=0.84  dumbbell_bicep_curl=0.99  dumbbell_shoulder_press=0.93  dumbbell_side_bend=0.91  hip_thrust=0.93  pushup=0.97  squat=0.91
+base19     depth 10  min class 0.862  mean 0.930  deadlift=0.90  dumbbell_bent_over_row=0.86  dumbbell_bicep_curl=0.99  dumbbell_shoulder_press=0.93  dumbbell_side_bend=0.94  hip_thrust=0.92  pushup=0.98  squat=0.92
+base19     depth 12  min class 0.872  mean 0.935  deadlift=0.90  dumbbell_bent_over_row=0.87  dumbbell_bicep_curl=0.99  dumbbell_shoulder_press=0.94  dumbbell_side_bend=0.94  hip_thrust=0.93  pushup=0.98  squat=0.93
+base+body  depth  8  min class 0.904  mean 0.945  deadlift=0.90  dumbbell_bent_over_row=0.90  dumbbell_bicep_curl=0.99  dumbbell_shoulder_press=0.93  dumbbell_side_bend=0.95  hip_thrust=0.98  pushup=0.99  squat=0.91
+base+body  depth 10  min class 0.914  mean 0.955  deadlift=0.92  dumbbell_bent_over_row=0.91  dumbbell_bicep_curl=0.99  dumbbell_shoulder_press=0.94  dumbbell_side_bend=0.97  hip_thrust=0.98  pushup=0.99  squat=0.93
+base+body  depth 12  min class 0.921  mean 0.958  deadlift=0.93  dumbbell_bent_over_row=0.92  dumbbell_bicep_curl=0.99  dumbbell_shoulder_press=0.95  dumbbell_side_bend=0.98  hip_thrust=0.98  pushup=0.99  squat=0.93
+
+chosen: base+body, depth 12
+
+Held-out accuracy by class and view (subject-grouped 5-fold CV, in-rep frames)
+| Class | View | Frames | Accuracy | Most common wrong label |
+|---|---|---|---|---|
+| deadlift | kaggle | 3194 | 93.0% | dumbbell_bent_over_row (5%) |
+| dumbbell_bent_over_row | diagonal | 13130 | 90.6% | deadlift (6%) |
+| dumbbell_bent_over_row | front | 8887 | 94.4% | dumbbell_bicep_curl (3%) |
+| dumbbell_bent_over_row | side | 12910 | 92.0% | squat (4%) |
+| dumbbell_bicep_curl | diagonal | 11815 | 99.4% | dumbbell_bent_over_row (0%) |
+| dumbbell_bicep_curl | front | 10753 | 99.2% | dumbbell_shoulder_press (1%) |
+| dumbbell_bicep_curl | side | 10763 | 98.4% | squat (1%) |
+| dumbbell_shoulder_press | diagonal | 13387 | 95.7% | dumbbell_bicep_curl (2%) |
+| dumbbell_shoulder_press | front | 11284 | 93.9% | deadlift (4%) |
+| dumbbell_side_bend | front | 10095 | 97.8% | dumbbell_bent_over_row (1%) |
+| hip_thrust | kaggle | 1338 | 98.1% | pushup (1%) |
+| pushup | diagonal | 8310 | 99.3% | dumbbell_bent_over_row (0%) |
+| pushup | front | 8616 | 99.1% | deadlift (1%) |
+| pushup | side | 7070 | 98.3% | hip_thrust (1%) |
+| squat | diagonal | 11218 | 91.5% | deadlift (5%) |
+| squat | front | 10500 | 94.2% | deadlift (4%) |
+| squat | side | 11101 | 93.1% | deadlift (6%) |
+
+Held-out per-class metrics (chosen config)
+| Class | Frames | Accuracy (recall) | Precision | F1 |
+|---|---|---|---|---|
+| deadlift | 3194 | 93.0% | 44.4% | 0.601 |
+| dumbbell_bent_over_row | 34927 | 92.1% | 96.6% | 0.943 |
+| dumbbell_bicep_curl | 33331 | 99.0% | 97.6% | 0.983 |
+| dumbbell_shoulder_press | 24671 | 94.8% | 98.8% | 0.968 |
+| dumbbell_side_bend | 10095 | 97.8% | 97.8% | 0.978 |
+| hip_thrust | 1338 | 98.1% | 95.0% | 0.965 |
+| pushup | 23996 | 98.9% | 99.6% | 0.993 |
+| squat | 32819 | 92.9% | 96.5% | 0.947 |
+
+Domain check (held-out predictions)
+  video dumbbell_bent_over_row   → deadlift 3.6%  hip_thrust 0.0%
+  video dumbbell_bicep_curl      → deadlift 0.0%  hip_thrust 0.0%
+  video squat                    → deadlift 5.2%  hip_thrust 0.0%
+  kaggle deadlift                → any video class 7.0%  ({'dumbbell_bent_over_row': 167, 'squat': 36, 'pushup': 12})
+  kaggle hip_thrust              → any video class 1.9%  ({'pushup': 14, 'squat': 3, 'dumbbell_shoulder_press': 3})
+
+classes: ['deadlift', 'dumbbell_bent_over_row', 'dumbbell_bicep_curl', 'dumbbell_shoulder_press', 'dumbbell_side_bend', 'hip_thrust', 'pushup', 'squat']

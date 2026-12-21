@@ -1,0 +1,64 @@
+id,name,name_urdu,aliases,group,category,model_class,primary,crosscheck,quality,note
+chicken_biryani,Chicken biryani,چکن بریانی,biryani|biriyani|mutton biryani|beef biryani,rice dish,heaped,chicken_biryani,pkt:13,usda:2706538|usda:2706490,measured,"PK FCT analysed ""Biryani (rice with meat)"""
+pulao,Pulao,پلاؤ,pilaf|yakhni pulao|chicken pulao|beef pulao,rice dish,heaped,pulao,pkt:6,usda:2709077,measured,"PK FCT analysed ""Pulao gosht (rice with beef)"""
+plain_rice,Plain rice (boiled),سادہ چاول,chawal|boiled rice|white rice|steamed rice,rice dish,heaped,plain_rice,pk:9,usda:2708408,measured,
+zarda,Zarda (sweet rice),زردہ,meethay chawal|sweet rice,sweet,heaped,,pkt:15,,measured,extra food for text / search logging
+nihari,Nihari,نہاری,nahari|beef nihari,meat curry,heaped,nihari,recipe:nihari,usda:2706388|pkt:9,recipe,"Recipe method (2026-11-25), 2 published recipes (nutrition/recipes.csv); previous proxy usda:2706388 kept as a cross-check. PROXY: USDA beef curry; nihari is usually oilier. Replace with team recipe (A4)"
+haleem,Haleem,حلیم,daleem,meat curry,heaped,haleem,pkt:10,,measured,PK FCT analysed
+chicken_karahi,Chicken karahi,چکن کڑاہی,karahi|kadai chicken|karahi chicken|mutton karahi,meat curry,heaped,chicken_karahi,recipe:chicken_karahi,pkt:9|usda:2706437,recipe,"Recipe method (2026-11-25), 3 published recipes (nutrition/recipes.csv); previous proxy pkt:9 kept as a cross-check. PROXY: PK FCT analysed ""chicken curry"". Replace with team recipe (A4)"
+qorma,Qorma,قورمہ,korma|chicken qorma|chicken korma,meat curry,heaped,qorma,recipe:qorma,pkt:9|usda:2706437,recipe,"Recipe method (2026-11-25), 2 published recipes (nutrition/recipes.csv); previous proxy pkt:9 kept as a cross-check. PROXY: PK FCT analysed ""chicken curry""; qorma is usually richer. Replace with team recipe (A4)"
+paya,Paya,پائے,paye|siri paye|trotters,meat curry,heaped,paya,usda:2706388,,proxy,WEAK PROXY: USDA beef curry; no source has paya. Team recipe (A4) needed
+alu_gosht,Aloo gosht,آلو گوشت,alu gosht|potato meat curry,meat curry,heaped,,pkt:3,usda:2706388,measured,extra food for text / search logging
+kofta,Kofta curry,کوفتہ,kofte|meat balls,meat curry,heaped,,pkt:5,,measured,extra food for text / search logging
+daal_chana,Daal chana,دال چنا,chana dal|chane ki daal,lentils,heaped,daal_chana,recipe:daal_chana,pkt:2|usda:2707427|usda:2707431,recipe,"Recipe method (2026-11-25), 2 published recipes (nutrition/recipes.csv); previous proxy pkt:2 kept as a cross-check. PROXY: PK FCT analysed ""daal masoor curry"" (a cooked lentil curry). Replace with team recipe (A4)"
+daal_mash,Daal mash,دال ماش,urad dal|maash ki daal,lentils,heaped,daal_mash,recipe:daal_mash,pkt:2|usda:2707427,recipe,"Recipe method (2026-11-25), 2 published recipes (nutrition/recipes.csv); previous proxy pkt:2 kept as a cross-check. PROXY: PK FCT analysed ""daal masoor curry"". Replace with team recipe (A4)"
+daal_masoor,Daal masoor,دال مسور,masoor dal|lentil curry,lentils,heaped,daal_chana,pkt:2,usda:2707431,measured,extra food; recognition shares the daal_chana class (yellow dal)
+kalool,Lobia / kidney bean curry,لوبیا,kalool|rajma|lobia,lentils,heaped,,pkt:4,,measured,extra food for text / search logging
+chana_masala,Chana masala,چنے,chana curry|cholay|chole,lentils,heaped,chana_chaat,usda:2707415,pk:27,measured,separate food; recognition shares the chana_chaat class (decision 2026-11-22)
+aloo_gobi,Aloo gobi,آلو گوبھی,aloo gobhi|gobi aloo,vegetable curry,heaped,aloo_gobi,recipe:aloo_gobi,usda:2710067,recipe,"Recipe method (2026-11-25), 2 published recipes (nutrition/recipes.csv); previous proxy usda:2710067 kept as a cross-check. PROXY: USDA ""vegetable curry"". Replace with team recipe (A4)"
+saag,Saag,ساگ,sarson ka saag|palak,vegetable curry,heaped,saag,recipe:saag,usda:2709632,recipe,"Recipe method (2026-11-25), 2 published recipes (nutrition/recipes.csv); previous proxy usda:2709632 kept as a cross-check. PROXY: USDA ""channa saag"" (greens + chickpeas). Replace with team recipe (A4)"
+palak_paneer,Palak paneer,پالک پنیر,palak paneer,vegetable curry,heaped,saag,usda:2709631,,measured,separate food; recognition shares the saag class (decision 2026-11-22)
+roti,Roti / chapati,روٹی,chapati|phulka|chapatti,bread,countable,roti,pkt:1,pk:19|usda:171844,measured,PK FCT analysed traditional chapati
+naan,Naan,نان,garlic naan|roghni naan,bread,countable,naan,usda:2707613,pk:18|usda:171845,measured,"PK FCT ""Nan"" row has 10.9 % moisture (dry-bread values); USDA used"
+paratha,Paratha,پراٹھا,parantha|aloo paratha,bread,countable,paratha,pk:20,usda:2707715,measured,
+puri,Puri,پوری,poori,bread,countable,halwa_puri,pk:21,usda:2707714,measured,part of the halwa_puri recognition class
+halwa_suji,Suji halwa,سوجی کا حلوہ,halwa|sooji halwa,sweet,heaped,halwa_puri,pkt:14,,measured,part of the halwa_puri recognition class
+white_bread,Bread (double roti),ڈبل روٹی,bread|double roti|bread slice,bread,countable,,pk:22,usda:2707598,measured,extra food for text / search logging
+chapli_kabab,Chapli kabab,چپلی کباب,chapli kebab|peshawari kabab,kabab,countable,chapli_kabab,usda:2705855,pkt:8,proxy,"PROXY: USDA FNDDS beef patty (ground beef, cooked). PK FCT printed chapal kabab (134 kcal, protein 5.0 g, 74 % moisture) is implausible for a fried mince patty; kept in the report only. Replace with team recipe (A4)"
+seekh_kabab,Seekh kabab,سیخ کباب,seekh kebab|sheekh kabab,kabab,countable,seekh_kabab,pkt:5,,proxy,"PROXY: PK FCT analysed ""kofta"" (minced meat). Replace with team recipe (A4)"
+shami_kabab,Shami kabab,شامی کباب,shami kebab,kabab,countable,,pkt:7,,measured,extra food for text / search logging
+grilled_chicken,Grilled chicken (tikka / tandoori),گرلڈ چکن,tandoori chicken|chicken tikka|bbq chicken|chicken breast,kabab,countable,grilled_chicken,usda:2705956,,measured,cooking-method variants in variants.csv
+sajji,Sajji,سجی,chicken sajji|balochi sajji,kabab,countable,sajji,pkt:12,,measured,"PK FCT analysed ""Sajji (roasted meat)"""
+fried_fish,Fried fish,فرائی مچھلی,machli|fish fry,kabab,countable,,pkt:11,usda:2706227,measured,extra food for text / search logging
+samosa,Samosa,سموسہ,samosay|aloo samosa,snack,countable,samosa,usda:2708730,,measured,
+pakora,Pakora,پکوڑا,pakoda|pakoray,snack,countable,pakora,usda:2710066,,measured,
+chana_chaat,Chana chaat,چنا چاٹ,chaat|chole chaat,snack,heaped,chana_chaat,recipe:chana_chaat,pk:27|usda:2707416,recipe,"Recipe method (2026-11-25), 2 published recipes (nutrition/recipes.csv); previous proxy pk:27 kept as a cross-check. PROXY: PK FCT ""chickpea cooked""; chaat adds onion / tomato / chutney"
+kheer,Kheer,کھیر,rice pudding|phirni,sweet,heaped,kheer,pkt:16,,measured,phirni merged (same food in a photo and in nutrition)
+gulab_jamun,Gulab jamun,گلاب جامن,gulab jaman,sweet,countable,gulab_jamun,recipe:gulab_jamun,,recipe,"Recipe method (2026-11-25): 3 published recipes, published oil / syrup uptake (nutrition/recipes.csv, recipe_params.csv). Not in PK FCT or USDA."
+jalebi,Jalebi,جلیبی,jaleebi,sweet,countable,,pk:190,,measured,extra food for text / search logging
+halwa_gajar,Gajar halwa,گاجر کا حلوہ,gajar ka halwa|carrot halwa,sweet,heaped,,pkt:17,,measured,extra food for text / search logging
+fried_egg,Fried egg,فرائی انڈا,anda fry|egg fry,egg,countable,fried_egg,usda:2707158,,measured,"USDA ""egg, whole, fried with oil"""
+boiled_egg,Boiled egg,ابلا انڈا,anda|ubla anda|hard boiled egg,egg,countable,boiled_egg,pk:167,usda:2707154,measured,
+omelette,Omelette,آملیٹ,omelet|anda omelette,egg,countable,omelette,usda:2707200,,measured,
+salad,Salad (lettuce),سلاد,green salad|kachumber,side,heaped,salad,recipe:salad,pk:53|usda:2709789,recipe,"Recipe method (2026-11-25), 3 published recipes (nutrition/recipes.csv); previous proxy pk:53 kept as a cross-check. PROXY: PK FCT ""Lettuce (salad)""; kachumber is cucumber / tomato / onion"
+yogurt_raita,Yogurt / raita,دہی / رائتہ,dahi|raita|yogurt|curd,side,heaped,yogurt_raita,pk:139,usda:171284,measured,PK FCT yogurt (measured). Local dahi may be lower-fat than USDA whole-milk yogurt (fat 1.2 vs 3.3-4.5 g); kcal marked uncertain
+banana,Banana,کیلا,kela,fruit,countable,banana,pk:85,usda:2709224|ifct:E012,measured,
+apple,Apple,سیب,saib|seb,fruit,countable,apple,pk:83,usda:2709215|ifct:E001,measured,
+mango,Mango,آم,aam,fruit,countable,mango,pk:99,usda:2709242|ifct:E036,measured,
+guava,Guava,امرود,amrood|amrud,fruit,countable,,pk:92,usda:2709238|ifct:E028,measured,extra food for text / search logging
+dates,Dates,کھجور,khajoor|khajur,fruit,countable,,pk:87,usda:171726|ifct:E018,measured,extra food (dried dates)
+orange,Orange (malta),مالٹا,malta|kinno|orange,fruit,countable,,pk:105,ifct:E047,measured,extra food for text / search logging
+lassi,Lassi,لسی,chaas|namkeen lassi|sweet lassi,drink,drink,lassi,recipe:lassi,usda:2705393|pk:129,recipe,"Recipe method (2026-11-25), 2 published recipes (nutrition/recipes.csv); previous proxy usda:2705393 kept as a cross-check. PROXY: USDA FNDDS buttermilk (plain, salty lassi / chaas). PK FCT 'Butter milk (lassi)' row has 0.6 g carbohydrate, implausible for a milk drink; documented only. Sweet lassi to be added from a team recipe"
+tea,Tea (doodh patti),چائے,chai|doodh patti|milk tea,drink,drink,tea,recipe:tea,usda:2710506,recipe,"Recipe method (2026-11-25), 2 published recipes (nutrition/recipes.csv); previous proxy usda:2710506 kept as a cross-check. PROXY: USDA ""tea, hot, with milk"" (no sugar). Desi chai has more milk + sugar"
+peshawari_kahwa,Peshawari kahwa,پشاوری قہوہ,kahwa|qehwa|green tea,drink,drink,peshawari_kahwa,usda:2710490,,measured,plain green tea; sugar logged separately
+milk,Milk,دودھ,doodh|cow milk,drink,drink,,pk:134,usda:2705385,measured,extra food for text / search logging
+cola,Cola / soft drink,کولڈ ڈرنک,coke|pepsi|cold drink|7up,drink,drink,,pk:193,usda:2710541,measured,extra food for text / search logging
+burger,Burger,برگر,hamburger|zinger burger|beef burger,fast food,countable,burger,usda:2706920,,measured,
+pizza,Pizza,پیزا,margherita pizza|pepperoni pizza|chicken pizza,fast food,countable,pizza,usda:2708614,,measured,
+sandwich,Sandwich,سینڈوچ,club sandwich|grilled sandwich,fast food,countable,sandwich,usda:2706993,,measured,
+fries,French fries,فرائز,french fries|chips,fast food,heaped,fries,usda:169836,,measured,"USDA SR ""restaurant, family style, french fries"""
+sugar,Sugar,چینی,cheeni|shakar,basic,heaped,,pk:185,usda:169655,measured,extra food (for tea etc.)
+ghee,Ghee,گھی,desi ghee,basic,heaped,,pk:173,usda:2710168,measured,extra food
+cooking_oil,Cooking oil,تیل,oil|sunflower oil|canola oil,basic,heaped,,pk:179,usda:2710180,measured,extra food (PK FCT sunflower oil)
+butter,Butter,مکھن,makhan,basic,heaped,,pk:172,usda:2710155,measured,extra food
+green_peas,Green peas (raw),مٹر,matar|peas|green peas,vegetable,heaped,,usda:2709797,pk:40,measured,"USDA raw green peas. PK FCT row 40 'Pea garden raw' prints dry-pea values (336 kcal, 12 % moisture): documented, not used"

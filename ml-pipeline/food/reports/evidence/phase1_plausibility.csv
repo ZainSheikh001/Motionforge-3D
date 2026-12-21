@@ -1,0 +1,6 @@
+id,stage,failures
+naan,source as printed (pk:18),carbs 75.5 outside 30.0-65.0
+halwa_suji,source as printed (pkt:14),fiber 12.0 > 5.0
+chapli_kabab,source as printed (pkt:8),protein 5.0 outside 10.0-35.0
+chana_chaat,food_items (final),kcal 94.2 outside 100.0-450.0
+green_peas,source as printed (pk:40),protein 23.1 outside 0.0-8.0; carbs 58.2 outside 0.0-20.0; kcal 336.0 outside 5.0-120.0

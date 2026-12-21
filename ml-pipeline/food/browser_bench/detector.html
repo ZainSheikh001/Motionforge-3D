@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>detector bench</title></head><body>
+<script type="module">
+// Times the food detector (YOLOv8n-seg ONNX, 640 px) in the browser: letterbox preprocessing + inference
+// per image, after 3 untimed warm-up runs. ?model=<onnx>&device=wasm|webgpu&n=30 ; images img/img_XX.jpg
+import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.min.mjs";
+ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+const q = new URLSearchParams(location.search);
+const device = q.get("device") || "wasm", N = +q.get("n") || 30, WARM = 3, S = 640;
+function load(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
+const cv = new OffscreenCanvas(S, S), cx = cv.getContext("2d", { willReadFrequently: true });
+function prep(img) {
+  const r = Math.min(S / img.width, S / img.height), w = Math.round(img.width * r), h = Math.round(img.height * r);
+  cx.fillStyle = "rgb(114,114,114)"; cx.fillRect(0, 0, S, S);
+  cx.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+  const d = cx.getImageData(0, 0, S, S).data, a = new Float32Array(3 * S * S);
+  for (let p = 0, n = S * S; p < n; p++) { a[p] = d[4 * p] / 255; a[n + p] = d[4 * p + 1] / 255; a[2 * n + p] = d[4 * p + 2] / 255; }
+  return new ort.Tensor("float32", a, [1, 3, S, S]);
+}
+try {
+  if (device === "wasm") ort.env.wasm.numThreads = navigator.hardwareConcurrency;
+  const t0 = performance.now();
+  const sess = await ort.InferenceSession.create(q.get("model"), { executionProviders: [device] });
+  const loadMs = performance.now() - t0;
+  const imgs = [];
+  for (let i = 0; i < N; i++) imgs.push(await load(`img/img_${String(i).padStart(2, "0")}.jpg`));
+  const feed = (img) => ({ [sess.inputNames[0]]: prep(img) });
+  for (let w = 0; w < WARM; w++) { const o = await sess.run(feed(imgs[w % N])); await o[sess.outputNames[0]].getData?.(); }
+  const times = [], pre = [];
+  for (const img of imgs) {
+    const t = performance.now();
+    const f = feed(img); const tp = performance.now();
+    const o = await sess.run(f);
+    for (const k of sess.outputNames) { const x = o[k]; if (x.getData) await x.getData(); else x.data; }   // results on the CPU
+    times.push(performance.now() - t); pre.push(tp - t);
+  }
+  window.RESULT = { device, loadMs, times, pre, outputs: sess.outputNames, cores: navigator.hardwareConcurrency, ua: navigator.userAgent };
+} catch (e) { window.RESULT = { error: String(e && e.message || e) }; }
+</script></body></html>

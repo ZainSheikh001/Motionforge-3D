@@ -1,0 +1,41 @@
+dish,group,khana,food101,kaggle_indian_food,kaggle_izbaiman,web_images,public_total,total,candidate_images,needs_crawl,crawl_reason
+chicken_biryani,rice dish,6361,0,45,25,137,6431,6568,0,no,
+pulao,rice dish,0,0,0,0,131,0,131,1049,yes,Pakistani-only list; < 20 public images
+plain_rice,rice dish,0,0,0,8,129,8,137,1893,yes,< 20 public images
+nihari,meat curry,0,0,0,0,156,0,156,0,yes,Pakistani-only list; < 20 public images
+haleem,meat curry,0,0,0,0,111,0,111,0,yes,Pakistani-only list; < 20 public images
+chicken_karahi,meat curry,0,0,0,0,143,0,143,46,yes,Pakistani-only list; < 20 public images
+qorma,meat curry,0,0,0,0,99,0,99,1069,yes,< 20 public images
+paya,meat curry,0,0,0,0,97,0,97,0,yes,Pakistani-only list; < 20 public images
+daal_chana,lentils,0,0,0,0,111,0,111,45,yes,< 20 public images
+daal_mash,lentils,0,0,0,0,65,0,65,48,yes,< 20 public images
+aloo_gobi,vegetable curry,968,0,43,0,82,1011,1093,0,no,
+saag,vegetable curry,0,0,0,0,117,0,117,2920,yes,< 20 public images
+roti,bread,2193,0,40,0,125,2233,2358,0,no,
+naan,bread,5684,0,42,0,123,5726,5849,0,no,
+paratha,bread,3129,0,0,0,129,3129,3258,0,no,
+halwa_puri,bread,0,0,0,0,123,0,123,1693,yes,Pakistani-only list; < 20 public images
+chapli_kabab,kabab,0,0,0,0,134,0,134,0,yes,Pakistani-only list; < 20 public images
+seekh_kabab,kabab,3920,0,0,0,75,3920,3995,25,no,
+grilled_chicken,kabab,0,0,46,25,0,71,71,25,no,
+sajji,kabab,0,0,0,0,89,0,89,0,yes,Pakistani-only list; < 20 public images
+samosa,snack,4028,1000,0,0,0,5028,5028,0,no,
+pakora,snack,289,0,0,0,0,289,289,0,no,
+chana_chaat,snack,0,0,0,0,135,0,135,3443,yes,< 20 public images
+kheer,sweet,1014,0,46,0,0,1060,1060,0,no,
+gulab_jamun,sweet,2932,0,49,0,0,2981,2981,0,no,
+fried_egg,egg,0,0,0,0,57,0,57,0,yes,< 20 public images
+boiled_egg,egg,0,0,0,0,65,0,65,3837,yes,< 20 public images
+omelette,egg,0,998,0,0,0,998,998,25,no,
+salad,side,0,1998,0,75,0,2073,2073,0,no,
+yogurt_raita,side,0,0,0,0,114,0,114,0,yes,< 20 public images
+banana,fruit,0,0,0,0,73,0,73,0,yes,< 20 public images
+apple,fruit,0,0,0,0,71,0,71,0,yes,< 20 public images
+mango,fruit,0,0,0,0,91,0,91,0,yes,< 20 public images
+lassi,drink,894,0,43,0,0,937,937,0,no,
+tea,drink,0,0,0,0,124,0,124,0,yes,< 20 public images
+peshawari_kahwa,drink,0,0,0,0,103,0,103,0,yes,Pakistani-only list; < 20 public images
+burger,fast food,0,999,0,47,0,1046,1046,0,no,
+pizza,fast food,5275,999,0,47,0,6321,6321,0,no,
+sandwich,fast food,5210,2000,0,50,0,7260,7260,0,no,
+fries,fast food,0,1000,0,0,0,1000,1000,0,no,

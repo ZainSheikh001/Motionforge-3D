@@ -1,0 +1,251 @@
+{
+ "label": "external test (unseen sources): roboflow (preliminary, small)",
+ "holdout": "roboflow",
+ "dedup": {
+  "candidates": 278,
+  "removed_duplicate_of_training_pool": 169,
+  "removed_duplicate_within_test": 0,
+  "test_images": 109
+ },
+ "n": 109,
+ "classes_tested": [
+  "chana_chaat",
+  "chicken_biryani",
+  "qorma",
+  "samosa"
+ ],
+ "classifier_trained_without": [
+  "(roboflow images were never in training)"
+ ],
+ "classifier_classes": 40,
+ "encoders": {
+  "clip": {
+   "model": "\\models--Xenova--clip-vit-base-patch32\\snapshots\\6b7c523703ae26e39be4b03774966f8571c7f523\\onnx\\vision_model_q4.onnx",
+   "variant": "q4",
+   "best_C": 30,
+   "top1": 0.5688,
+   "top1_ci95": [
+    0.4751,
+    0.6579
+   ],
+   "top3": 0.9083,
+   "top3_ci95": [
+    0.8393,
+    0.9494
+   ],
+   "group_top1": 0.8624,
+   "group_top1_ci95": [
+    0.7853,
+    0.9148
+   ],
+   "per_dish": {
+    "chana_chaat": {
+     "n": 20,
+     "top1": 0.75,
+     "top3": 0.95
+    },
+    "chicken_biryani": {
+     "n": 62,
+     "top1": 0.484,
+     "top3": 0.919
+    },
+    "qorma": {
+     "n": 14,
+     "top1": 0.786,
+     "top3": 0.929
+    },
+    "samosa": {
+     "n": 13,
+     "top1": 0.462,
+     "top3": 0.769
+    }
+   },
+   "worst_mistakes": [
+    {
+     "image": "train/Chicken-Pulao-Recipe-Piping-Pot-Curry-500x375_jpg.rf.00b1fae0eb09cdf54d3a6ce090553d3e.jpg#667",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.994,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/Biryani_top_005_jpg.rf.379abec26e8fbb1da6217e35c69fc022.jpg#988",
+     "true": "chicken_biryani",
+     "predicted": "plain_rice",
+     "confidence": 0.981,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/chettinadu-chicken-biriyani-1-3_jpg.rf.78ce0f18baa040ea17446dfc78c09509.jpg#960",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.979,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/IMG_20240902_110049_jpg.rf.bbf347836bb98d377b7e91af80c46c4e.jpg#118",
+     "true": "chicken_biryani",
+     "predicted": "plain_rice",
+     "confidence": 0.965,
+     "true_in_top3": false
+    },
+    {
+     "image": "test/Hyderabadi-Chicken-Biryani-Recipe_jpg.rf.6e8b46a3bdf54e799e68db8d92ad6144.jpg#93",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.955,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/Mutton-Yakhni-Pulao-13-500x500_jpg.rf.a123c83a7f78eade0dc80d3217cea1d3.jpg#494",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.944,
+     "true_in_top3": false
+    },
+    {
+     "image": "train/dce43d2fd4dac8add3a4a8c0cdcb20d4_jpg.rf.c6b8dc1e3b6c3d258d9d600e02716f65.jpg#1095",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.942,
+     "true_in_top3": false
+    },
+    {
+     "image": "train/images_jpeg.rf.607a00e21f80a80de4d96e319b18acc1.jpg#180",
+     "true": "chana_chaat",
+     "predicted": "boiled_egg",
+     "confidence": 0.893,
+     "true_in_top3": false
+    },
+    {
+     "image": "train/hyderabadi-dum-chicken-biryanii_jpg.rf.fc50a0003d42a9925495e2723dedc8ef.jpg#146",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.889,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/7221f7a89efb6c6e6424f54b6227bd66_jpg.rf.6ab080fe8b84653010830b04d0ebb6b9.jpg#420",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.887,
+     "true_in_top3": true
+    }
+   ]
+  },
+  "siglip": {
+   "model": "\\models--Xenova--siglip-base-patch16-224\\snapshots\\4649052661e53c7000355844105f8a1792088239\\onnx\\vision_model_q4.onnx",
+   "variant": "q4",
+   "best_C": 30,
+   "top1": 0.6606,
+   "top1_ci95": [
+    0.5675,
+    0.7426
+   ],
+   "top3": 0.9541,
+   "top3_ci95": [
+    0.8971,
+    0.9802
+   ],
+   "group_top1": 0.945,
+   "group_top1_ci95": [
+    0.8851,
+    0.9745
+   ],
+   "per_dish": {
+    "chana_chaat": {
+     "n": 20,
+     "top1": 0.7,
+     "top3": 1.0
+    },
+    "chicken_biryani": {
+     "n": 62,
+     "top1": 0.548,
+     "top3": 0.935
+    },
+    "qorma": {
+     "n": 14,
+     "top1": 0.786,
+     "top3": 0.929
+    },
+    "samosa": {
+     "n": 13,
+     "top1": 1.0,
+     "top3": 1.0
+    }
+   },
+   "worst_mistakes": [
+    {
+     "image": "train/dce43d2fd4dac8add3a4a8c0cdcb20d4_jpg.rf.c6b8dc1e3b6c3d258d9d600e02716f65.jpg#1095",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.968,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/WhatsApp-Image-2024-09-16-at-12-05-14_jpeg.rf.1e17a93595156eefd06fa4eba25c6560.jpg#634",
+     "true": "chicken_biryani",
+     "predicted": "plain_rice",
+     "confidence": 0.911,
+     "true_in_top3": false
+    },
+    {
+     "image": "valid/Biryani_top_004_jpg.rf.abf238ade5d945e64cd7739d4c93498d.jpg#5",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.898,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/Chicken-Pulao-Recipe-Piping-Pot-Curry-500x375_jpg.rf.00b1fae0eb09cdf54d3a6ce090553d3e.jpg#667",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.888,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/One-Pot-Chicken-Pulao_jpg.rf.3dbc5036b648a17068e03b2860f3e811.jpg#84",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.88,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/Biryani_side_004_jpg.rf.00ab7932a42d989bac784fed35a45c89.jpg#842",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.879,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/IMG_0297_jpg.rf.87e9ca72bfbe856aa3ab65e81b3bf4e2.jpg#258",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.863,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/Mutton-Yakhni-Pulao-13-500x500_jpg.rf.a123c83a7f78eade0dc80d3217cea1d3.jpg#494",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.857,
+     "true_in_top3": true
+    },
+    {
+     "image": "train/7221f7a89efb6c6e6424f54b6227bd66_jpg.rf.6ab080fe8b84653010830b04d0ebb6b9.jpg#420",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.856,
+     "true_in_top3": true
+    },
+    {
+     "image": "valid/Biryani_top_007_jpg.rf.c2988cc9c34ea04c3fae3db244ba0c64.jpg#21",
+     "true": "chicken_biryani",
+     "predicted": "pulao",
+     "confidence": 0.853,
+     "true_in_top3": false
+    }
+   ]
+  }
+ }
+}

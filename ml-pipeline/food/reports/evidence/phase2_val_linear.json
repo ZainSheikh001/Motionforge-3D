@@ -1,0 +1,106 @@
+{
+ "label": "validation (internet images, optimistic)",
+ "checked_dishes": [
+  "__auto__"
+ ],
+ "n_classes": 40,
+ "classes_missing": [],
+ "n_train": 16882,
+ "n_val": 3071,
+ "encoders": {
+  "clip": {
+   "best_C": 30,
+   "logreg": {
+    "top1": 0.9299902311950504,
+    "top3": 0.9895799413871703,
+    "macro_f1": 0.9210174748050406,
+    "group_top1": 0.9599478997069358
+   },
+   "nearest_class_mean": {
+    "top1": 0.8528166720937805,
+    "top3": 0.9732985998046239,
+    "macro_f1": 0.8209677451211764
+   },
+   "weak_classes": {},
+   "fewshot": {
+    "targets": [
+     "nihari",
+     "haleem",
+     "chicken_karahi",
+     "chapli_kabab",
+     "halwa_puri",
+     "pulao",
+     "sajji",
+     "paya",
+     "peshawari_kahwa"
+    ],
+    "val_images": 152,
+    "top1_by_shots": {
+     "5": {
+      "mean": 0.4526315789473684,
+      "std": 0.032068572649878814
+     },
+     "10": {
+      "mean": 0.6249999999999999,
+      "std": 0.02760023284658296
+     },
+     "20": {
+      "mean": 0.7723684210526315,
+      "std": 0.007894736842105251
+     },
+     "50": {
+      "mean": 0.8657894736842104,
+      "std": 0.012202129599336437
+     }
+    }
+   }
+  },
+  "siglip": {
+   "best_C": 30,
+   "logreg": {
+    "top1": 0.9612504070335396,
+    "top3": 0.9938130901986324,
+    "macro_f1": 0.9585256198660177,
+    "group_top1": 0.9794855096059916
+   },
+   "nearest_class_mean": {
+    "top1": 0.9358515141647672,
+    "top3": 0.9886030608922175,
+    "macro_f1": 0.9207513548369146
+   },
+   "weak_classes": {},
+   "fewshot": {
+    "targets": [
+     "nihari",
+     "haleem",
+     "chicken_karahi",
+     "chapli_kabab",
+     "halwa_puri",
+     "pulao",
+     "sajji",
+     "paya",
+     "peshawari_kahwa"
+    ],
+    "val_images": 152,
+    "top1_by_shots": {
+     "5": {
+      "mean": 0.5789473684210525,
+      "std": 0.03555067391080602
+     },
+     "10": {
+      "mean": 0.7289473684210526,
+      "std": 0.014652011481131629
+     },
+     "20": {
+      "mean": 0.8473684210526315,
+      "std": 0.018793232706691722
+     },
+     "50": {
+      "mean": 0.9210526315789475,
+      "std": 0.013157894736842125
+     }
+    }
+   }
+  }
+ }
+}

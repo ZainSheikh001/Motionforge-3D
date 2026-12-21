@@ -1,0 +1,26 @@
+dish,param,arg,value,unit,source,url,status,note
+gulab_jamun,oil_uptake,,32.46,% of fried ball weight,"Optimization of process variables ... vacuum fried gulab jamun, Asian J Dairy Food Res (DR-1908): atmospheric frying 160 C, 4 min",https://arccjournals.com/journal/asian-journal-of-dairy-and-food-research/DR-1908,from indexed page text (abstract); confirm the full paper,conventional (atmospheric) deep frying
+gulab_jamun,oil_uptake,,18.8,% of fried ball weight,"Optimizing the formulation and processing conditions of gulab jamun: a statistical design, Int J Food Properties (2009)",https://www.tandfonline.com/doi/full/10.1080/10942910802312249,from indexed page text (abstract); confirm the full paper,"minimum oil uptake of the optimised formulation (18-18.8 %), upper end used"
+gulab_jamun,syrup_uptake,,1.18,g syrup per g fried ball,"Process optimisation of gulab jamun using sugar substitutes (sugar syrup, 3 h soak)",https://www.researchgate.net/publication/227190080_Process_optimisation_of_Gulab_jamun_an_Indian_traditional_sweet_using_sugar_substitutes,from indexed page text; confirm the full paper,sugar syrup at the higher temperature / concentration
+gulab_jamun,syrup_uptake,,1.83,g syrup per g fried ball,"Process optimisation of gulab jamun using sugar substitutes (sugar syrup, 3 h soak)",https://www.researchgate.net/publication/227190080_Process_optimisation_of_Gulab_jamun_an_Indian_traditional_sweet_using_sugar_substitutes,from indexed page text; confirm the full paper,sugar syrup at the lower temperature
+gulab_jamun,syrup_uptake,,0.934,g syrup per g fried ball,Development of gluten-free Faraali gulabjamun (93.37-123.17 g / 100 g),https://www.researchgate.net/publication/326010279_Development_of_gluten-free_Faraali_gulabjamun,from indexed page text; confirm the full paper,low end of the reported range
+gulab_jamun,syrup_uptake,,1.232,g syrup per g fried ball,Development of gluten-free Faraali gulabjamun (93.37-123.17 g / 100 g),https://www.researchgate.net/publication/326010279_Development_of_gluten-free_Faraali_gulabjamun,from indexed page text; confirm the full paper,high end of the reported range
+gulab_jamun,method,fried_in_syrup,,,,,,
+daal_chana,method,moisture_balance,,,,,,
+daal_chana,ref_moisture,pkt:2,,,"Pakistan FCT 2001 analysed traditional dish 2 (Daal Masoor Curry), moisture 75.1 %",,"analysed composition (PK FCT, hand-transcribed) or USDA bulk file",
+daal_mash,method,moisture_balance,,,,,,
+daal_mash,ref_moisture,pkt:2,,,"Pakistan FCT 2001 analysed traditional dish 2 (Daal Masoor Curry), moisture 75.1 %",,"analysed composition (PK FCT, hand-transcribed) or USDA bulk file",
+aloo_gobi,method,moisture_balance,,,,,,
+aloo_gobi,ref_moisture,usda:2710067,,,USDA FNDDS 2710067 Vegetable curry,,"analysed composition (PK FCT, hand-transcribed) or USDA bulk file",
+saag,method,moisture_balance,,,,,,
+saag,ref_moisture,usda:2709610,,,"USDA FNDDS 2709610 Mustard greens, fresh, cooked, fat added",,"analysed composition (PK FCT, hand-transcribed) or USDA bulk file",
+chicken_karahi,method,moisture_balance,,,,,,
+chicken_karahi,ref_moisture,pkt:9,,,"Pakistan FCT 2001 analysed traditional dish 9 (Chicken Curry), moisture 68.0 %",,"analysed composition (PK FCT, hand-transcribed) or USDA bulk file",
+qorma,method,moisture_balance,,,,,,
+qorma,ref_moisture,pkt:9,,,"Pakistan FCT 2001 analysed traditional dish 9 (Chicken Curry), moisture 68.0 %",,"analysed composition (PK FCT, hand-transcribed) or USDA bulk file",
+nihari,method,moisture_balance,,,,,,
+nihari,ref_moisture,pkt:3,,,"Pakistan FCT 2001 analysed traditional dish 3 (Alu Gosht, potato meat curry), moisture 73.0 %",,"analysed composition (PK FCT, hand-transcribed) or USDA bulk file",
+chana_chaat,method,assembly,,,,,,
+tea,method,assembly,,,,,,
+lassi,method,assembly,,,,,,
+salad,method,assembly,,,,,,

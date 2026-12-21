@@ -1,0 +1,9 @@
+page,sr,column,value,ocr_text,checked_on,note
+29,94,fat,0.7,2'0,2026-11-22,Lemon: page prints 0.7 (OCR misread; apostrophe-as-decimal rule wrong here)
+45,196,ash,9.7,4'6,2026-11-22,Coffee instant: page prints 9.7
+21,50,fat,0.2,.0.2,2026-11-22,confirmed against page image
+25,71,ash,0.8,"0.8'""",2026-11-22,confirmed against page image
+35,139,protein,3.5,·3.5,2026-11-22,confirmed against page image
+37,149,fat,8.3,:8.3,2026-11-22,confirmed against page image
+37,152,fibre,0,0:,2026-11-22,confirmed against page image
+43,184,kcal,886,.886,2026-11-22,confirmed against page image

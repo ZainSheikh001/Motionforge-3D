@@ -1,0 +1,3 @@
+file,items,typed_text,true_grams_per_item
+EXAMPLE_meal_001.jpg,roti|daal_chana,2 roti and 1 bowl daal,roti:0|daal_chana:0
+EXAMPLE_meal_002.jpg,chicken_biryani|yogurt_raita,1 plate biryani with raita,chicken_biryani:0|yogurt_raita:0

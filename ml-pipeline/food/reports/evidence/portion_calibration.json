@@ -1,0 +1,205 @@
+{
+ "model": "data/processed/phase3/outputs/stageB_kaggle/outputs/food_detector_yolov8n_seg.pt",
+ "conf": 0.25,
+ "nutrition5k": {
+  "n_train": 2635,
+  "n_test": 507,
+  "test_no_food_found": 33,
+  "grams_per_cm2_by_type": {
+   "legume": 0.497,
+   "mixed": 0.648,
+   "rice": 0.597
+  },
+  "grams_per_cm2_all": 0.646,
+  "type_counts_train": {
+   "mixed": 2591,
+   "rice": 26,
+   "legume": 18
+  },
+  "pred_type": {
+   "mae_g": 81.0,
+   "mae_pct": 77.6,
+   "mae_kcal": 107.0
+  },
+  "pred_all": {
+   "mae_g": 81.6,
+   "mae_pct": 77.9,
+   "mae_kcal": 107.5
+  },
+  "pred_base": {
+   "mae_g": 116.2,
+   "mae_pct": 186.2,
+   "mae_kcal": 161.2
+  },
+  "by_type": {
+   "legume": {
+    "n": 6,
+    "mae_g": 53.1,
+    "mae_pct": 43.8
+   },
+   "mixed": {
+    "n": 490,
+    "mae_g": 81.7,
+    "mae_pct": 78.8
+   },
+   "rice": {
+    "n": 11,
+    "mae_g": 67.7,
+    "mae_pct": 43.1
+   }
+  }
+ },
+ "ecustfd": {
+  "n_images": 1348,
+  "n_items": 143,
+  "grams_per_cm2_by_type": {
+   "apple": 3.705,
+   "banana": 2.316,
+   "bread": 0.259,
+   "bun": 1.268,
+   "doughnut": 0.768,
+   "egg": 2.828,
+   "fired_dough_twist": 1.318,
+   "grape": 2.383,
+   "lemon": 2.92,
+   "litchi": 2.36,
+   "mango": 2.626,
+   "mooncake": 2.293,
+   "orange": 3.502,
+   "peach": 3.305,
+   "pear": 4.317,
+   "plum": 3.415,
+   "qiwi": 3.478,
+   "sachima": 0.64,
+   "tomato": 3.579
+  },
+  "area_method": {
+   "mae_g": 12.9,
+   "mae_pct": 10.1
+  },
+  "baseline_median_weight": {
+   "mae_g": 22.5,
+   "mae_pct": 16.0
+  },
+  "by_type": {
+   "apple": {
+    "n": 145,
+    "mae_g": 20.3,
+    "mae_pct": 7.9,
+    "base_mae_pct": 7.0
+   },
+   "banana": {
+    "n": 89,
+    "mae_g": 14.1,
+    "mae_pct": 9.1,
+    "base_mae_pct": 9.6
+   },
+   "bread": {
+    "n": 30,
+    "mae_g": 2.8,
+    "mae_pct": 9.8,
+    "base_mae_pct": 9.9
+   },
+   "bun": {
+    "n": 45,
+    "mae_g": 15.3,
+    "mae_pct": 18.7,
+    "base_mae_pct": 10.1
+   },
+   "doughnut": {
+    "n": 105,
+    "mae_g": 9.4,
+    "mae_pct": 16.4,
+    "base_mae_pct": 16.3
+   },
+   "egg": {
+    "n": 52,
+    "mae_g": 3.9,
+    "mae_pct": 6.5,
+    "base_mae_pct": 5.7
+   },
+   "fired_dough_twist": {
+    "n": 62,
+    "mae_g": 3.6,
+    "mae_pct": 8.6,
+    "base_mae_pct": 8.1
+   },
+   "grape": {
+    "n": 26,
+    "mae_g": 20.5,
+    "mae_pct": 7.6,
+    "base_mae_pct": 83.7
+   },
+   "lemon": {
+    "n": 74,
+    "mae_g": 6.0,
+    "mae_pct": 6.4,
+    "base_mae_pct": 3.6
+   },
+   "litchi": {
+    "n": 39,
+    "mae_g": 3.0,
+    "mae_pct": 7.0,
+    "base_mae_pct": 7.7
+   },
+   "mango": {
+    "n": 110,
+    "mae_g": 21.0,
+    "mae_pct": 16.7,
+    "base_mae_pct": 28.1
+   },
+   "mooncake": {
+    "n": 19,
+    "mae_g": 15.8,
+    "mae_pct": 19.1,
+    "base_mae_pct": 130.5
+   },
+   "orange": {
+    "n": 127,
+    "mae_g": 16.5,
+    "mae_pct": 8.3,
+    "base_mae_pct": 13.4
+   },
+   "peach": {
+    "n": 63,
+    "mae_g": 8.9,
+    "mae_pct": 8.2,
+    "base_mae_pct": 9.9
+   },
+   "pear": {
+    "n": 82,
+    "mae_g": 18.9,
+    "mae_pct": 8.2,
+    "base_mae_pct": 21.1
+   },
+   "plum": {
+    "n": 67,
+    "mae_g": 10.3,
+    "mae_pct": 8.8,
+    "base_mae_pct": 14.9
+   },
+   "qiwi": {
+    "n": 56,
+    "mae_g": 20.3,
+    "mae_pct": 14.6,
+    "base_mae_pct": 31.7
+   },
+   "sachima": {
+    "n": 75,
+    "mae_g": 2.2,
+    "mae_pct": 6.6,
+    "base_mae_pct": 5.1
+   },
+   "tomato": {
+    "n": 82,
+    "mae_g": 14.4,
+    "mae_pct": 8.0,
+    "base_mae_pct": 11.2
+   }
+  },
+  "detector_coin": {
+   "found_in": "1182 of 1348 images",
+   "diameter_error_pct_median": 6.4
+  }
+ }
+}

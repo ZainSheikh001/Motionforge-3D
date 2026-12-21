@@ -1,0 +1,1035 @@
+{
+ "app": "HEAD",
+ "synth": {
+  "squat|front": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    129.8,
+    122.9,
+    116.2
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 0
+  },
+  "squat|diagonal": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    129.8,
+    122.8,
+    116.9
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 0
+  },
+  "squat|side": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    129.7,
+    122.9,
+    117
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 0
+  },
+  "dumbbell_bicep_curl|front|both": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    126,
+    121.1,
+    117.3
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 0
+  },
+  "dumbbell_bicep_curl|front|alternate": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    126,
+    120,
+    117.3
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 0
+  },
+  "dumbbell_bicep_curl|diagonal|both": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    126.8,
+    121.6,
+    116.6
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 0
+  },
+  "dumbbell_bicep_curl|diagonal|alternate": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    126.8,
+    120.6,
+    116.6
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 0
+  },
+  "dumbbell_bicep_curl|side|both": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    127.2,
+    121.5,
+    115.3
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 0
+  },
+  "dumbbell_bicep_curl|side|alternate": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    127.2,
+    120.8,
+    115.3
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 0
+  },
+  "pushup|front": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    131.4,
+    127.2,
+    122.1
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 2200
+  },
+  "pushup|diagonal": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    131.4,
+    126.9,
+    121.7
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 2200
+  },
+  "pushup|side": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    131.1,
+    127.4,
+    121.7
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 2200
+  },
+  "dumbbell_bent_over_row|front|both": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    141.2,
+    134.1,
+    129.2
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 2300
+  },
+  "dumbbell_bent_over_row|front|alternate": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    141.2,
+    134.1,
+    129.2
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 2300
+  },
+  "dumbbell_bent_over_row|diagonal|both": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    140.6,
+    133.1,
+    128.4
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 2300
+  },
+  "dumbbell_bent_over_row|diagonal|alternate": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    140.6,
+    132.3,
+    128.4
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 2300
+  },
+  "dumbbell_bent_over_row|side|both": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    139.2,
+    133.2,
+    128.5
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 2300
+  },
+  "dumbbell_bent_over_row|side|alternate": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 3,
+   "partialLogged": 3,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    139.2,
+    131,
+    128.5
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 2300
+  },
+  "dumbbell_side_bend|front": {
+   "test": "full_partial",
+   "valid": 6,
+   "fullValid": 6,
+   "partialValid": 0,
+   "partialRejected": 2,
+   "partialLogged": 2,
+   "otherRejected": [],
+   "diffMovement": 0,
+   "fullFlagged": 0,
+   "flags": [],
+   "partialPeaks": [
+    10.1,
+    11.3
+   ],
+   "mismatchS": 0,
+   "names": [],
+   "carryMs": 0,
+   "carryKeys": {},
+   "startCueMs": 0
+  },
+  "pushup|front|plank_hold": {
+   "test": "plank_hold",
+   "valid": 7,
+   "mismatchS": 0,
+   "names": [],
+   "rowNamed": false
+  },
+  "pushup|diagonal|plank_hold": {
+   "test": "plank_hold",
+   "valid": 7,
+   "mismatchS": 0,
+   "names": [],
+   "rowNamed": false
+  },
+  "pushup|side|plank_hold": {
+   "test": "plank_hold",
+   "valid": 7,
+   "mismatchS": 0,
+   "names": [],
+   "rowNamed": false
+  },
+  "dumbbell_bicep_curl|front|curl_squats": {
+   "test": "curl_squats",
+   "detected": true,
+   "mismatchS": 10.8,
+   "names": [
+    "squat"
+   ],
+   "validDuringSquats": 0
+  },
+  "dumbbell_bicep_curl|diagonal|curl_squats": {
+   "test": "curl_squats",
+   "detected": true,
+   "mismatchS": 10.8,
+   "names": [
+    "squat"
+   ],
+   "validDuringSquats": 0
+  },
+  "dumbbell_bicep_curl|side|curl_squats": {
+   "test": "curl_squats",
+   "detected": true,
+   "mismatchS": 10.8,
+   "names": [
+    "squat"
+   ],
+   "validDuringSquats": 0
+  }
+ },
+ "real": {
+  "dumbbell_side_bend|front|bad": {
+   "clips": 25,
+   "gtReps": 352,
+   "gtPartial": 5,
+   "gtPartialValid": 0,
+   "attempts": 305,
+   "valid": 229,
+   "partial": 14,
+   "flaggedValid": 6,
+   "mismatchS": 3.3,
+   "minutes": 12.1,
+   "flagKeys": {
+    "forward_lean": 6
+   },
+   "carryKeys": {
+    "forward_lean": 617,
+    "forward_lean_abs": 441,
+    "exercise_mismatch": 83,
+    "arm_drift": 77
+   },
+   "carryPerMin": 700
+  },
+  "dumbbell_side_bend|front|good": {
+   "clips": 25,
+   "gtReps": 351,
+   "gtPartial": 11,
+   "gtPartialValid": 4,
+   "attempts": 317,
+   "valid": 292,
+   "partial": 9,
+   "flaggedValid": 0,
+   "mismatchS": 0,
+   "minutes": 12.4,
+   "flagKeys": {},
+   "carryKeys": {
+    "forward_lean": 16,
+    "forward_lean_abs": 11,
+    "arm_drift": 5
+   },
+   "carryPerMin": 16
+  },
+  "dumbbell_bent_over_row|diagonal|bad": {
+   "clips": 24,
+   "gtReps": 344,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 342,
+   "valid": 241,
+   "partial": 7,
+   "flaggedValid": 2,
+   "mismatchS": 52.2,
+   "minutes": 11.6,
+   "flagKeys": {
+    "torso_swing": 2
+   },
+   "carryKeys": {
+    "too_low": 1218,
+    "exercise_mismatch": 638,
+    "torso_swing": 287,
+    "too_upright": 63
+   },
+   "carryPerMin": 2251
+  },
+  "dumbbell_bent_over_row|front|bad": {
+   "clips": 24,
+   "gtReps": 261,
+   "gtPartial": 1,
+   "gtPartialValid": 0,
+   "attempts": 307,
+   "valid": 196,
+   "partial": 50,
+   "flaggedValid": 7,
+   "mismatchS": 18.2,
+   "minutes": 11.4,
+   "flagKeys": {
+    "elbow_wide": 7
+   },
+   "carryKeys": {
+    "too_low": 994,
+    "too_upright": 152,
+    "exercise_mismatch": 146,
+    "torso_swing": 76
+   },
+   "carryPerMin": 1313
+  },
+  "dumbbell_bent_over_row|side|bad": {
+   "clips": 24,
+   "gtReps": 345,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 337,
+   "valid": 244,
+   "partial": 8,
+   "flaggedValid": 2,
+   "mismatchS": 13.4,
+   "minutes": 11.4,
+   "flagKeys": {
+    "knees_moving": 2
+   },
+   "carryKeys": {
+    "too_low": 1614,
+    "too_upright": 339,
+    "torso_swing": 304,
+    "exercise_mismatch": 135
+   },
+   "carryPerMin": 2226
+  },
+  "dumbbell_bent_over_row|diagonal|good": {
+   "clips": 24,
+   "gtReps": 340,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 352,
+   "valid": 327,
+   "partial": 11,
+   "flaggedValid": 2,
+   "mismatchS": 0,
+   "minutes": 12,
+   "flagKeys": {
+    "knees_moving": 2
+   },
+   "carryKeys": {
+    "too_low": 67
+   },
+   "carryPerMin": 67
+  },
+  "dumbbell_bent_over_row|front|good": {
+   "clips": 24,
+   "gtReps": 246,
+   "gtPartial": 1,
+   "gtPartialValid": 0,
+   "attempts": 298,
+   "valid": 233,
+   "partial": 43,
+   "flaggedValid": 14,
+   "mismatchS": 0,
+   "minutes": 12,
+   "flagKeys": {
+    "forearm_path": 10,
+    "elbow_wide": 5
+   },
+   "carryKeys": {
+    "too_low": 139,
+    "forearm_path": 22,
+    "elbow_wide": 6
+   },
+   "carryPerMin": 166
+  },
+  "dumbbell_bent_over_row|side|good": {
+   "clips": 24,
+   "gtReps": 339,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 335,
+   "valid": 328,
+   "partial": 4,
+   "flaggedValid": 0,
+   "mismatchS": 1.9,
+   "minutes": 11.6,
+   "flagKeys": {},
+   "carryKeys": {},
+   "carryPerMin": 0
+  },
+  "dumbbell_bicep_curl|diagonal|bad": {
+   "clips": 25,
+   "gtReps": 419,
+   "gtPartial": 6,
+   "gtPartialValid": 1,
+   "attempts": 308,
+   "valid": 288,
+   "partial": 10,
+   "flaggedValid": 7,
+   "mismatchS": 0,
+   "minutes": 12.7,
+   "flagKeys": {
+    "body_swing": 3,
+    "upper_arm_swing": 2,
+    "elbow_flare": 1,
+    "shrug": 1
+   },
+   "carryKeys": {
+    "body_swing": 26,
+    "shrug": 5
+   },
+   "carryPerMin": 32
+  },
+  "dumbbell_bicep_curl|front|bad": {
+   "clips": 25,
+   "gtReps": 440,
+   "gtPartial": 15,
+   "gtPartialValid": 3,
+   "attempts": 439,
+   "valid": 402,
+   "partial": 34,
+   "flaggedValid": 14,
+   "mismatchS": 0,
+   "minutes": 12.8,
+   "flagKeys": {
+    "body_swing": 5,
+    "shrug": 6,
+    "upper_arm_swing": 3
+   },
+   "carryKeys": {
+    "shrug": 354,
+    "knees_moving": 187,
+    "body_swing": 130,
+    "upper_arm_swing": 36
+   },
+   "carryPerMin": 710
+  },
+  "dumbbell_bicep_curl|side|bad": {
+   "clips": 25,
+   "gtReps": 317,
+   "gtPartial": 7,
+   "gtPartialValid": 0,
+   "attempts": 239,
+   "valid": 229,
+   "partial": 3,
+   "flaggedValid": 5,
+   "mismatchS": 0,
+   "minutes": 13.1,
+   "flagKeys": {
+    "hips_moving": 2,
+    "body_swing": 2,
+    "elbow_drift": 1,
+    "upper_arm_swing": 1
+   },
+   "carryKeys": {
+    "hips_moving": 178,
+    "knees_moving": 31,
+    "elbow_drift": 25,
+    "body_swing": 15
+   },
+   "carryPerMin": 218
+  },
+  "dumbbell_bicep_curl|diagonal|good": {
+   "clips": 25,
+   "gtReps": 344,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 223,
+   "valid": 219,
+   "partial": 3,
+   "flaggedValid": 3,
+   "mismatchS": 0,
+   "minutes": 13.2,
+   "flagKeys": {
+    "body_swing": 2,
+    "shrug": 1
+   },
+   "carryKeys": {},
+   "carryPerMin": 0
+  },
+  "dumbbell_bicep_curl|front|good": {
+   "clips": 25,
+   "gtReps": 358,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 351,
+   "valid": 340,
+   "partial": 5,
+   "flaggedValid": 7,
+   "mismatchS": 0,
+   "minutes": 13,
+   "flagKeys": {
+    "body_swing": 7,
+    "hips_moving": 1
+   },
+   "carryKeys": {},
+   "carryPerMin": 0
+  },
+  "dumbbell_bicep_curl|side|good": {
+   "clips": 24,
+   "gtReps": 273,
+   "gtPartial": 1,
+   "gtPartialValid": 0,
+   "attempts": 186,
+   "valid": 185,
+   "partial": 1,
+   "flaggedValid": 0,
+   "mismatchS": 0,
+   "minutes": 12.8,
+   "flagKeys": {},
+   "carryKeys": {},
+   "carryPerMin": 0
+  },
+  "pushup|diagonal|bad": {
+   "clips": 24,
+   "gtReps": 197,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 196,
+   "valid": 182,
+   "partial": 11,
+   "flaggedValid": 0,
+   "mismatchS": 0,
+   "minutes": 8,
+   "flagKeys": {},
+   "carryKeys": {
+    "knees_down": 217,
+    "hip_pike": 42,
+    "deep_pike": 17
+   },
+   "carryPerMin": 242
+  },
+  "pushup|front|bad": {
+   "clips": 24,
+   "gtReps": 230,
+   "gtPartial": 1,
+   "gtPartialValid": 0,
+   "attempts": 195,
+   "valid": 174,
+   "partial": 3,
+   "flaggedValid": 0,
+   "mismatchS": 2,
+   "minutes": 8.2,
+   "flagKeys": {},
+   "carryKeys": {
+    "hip_pike": 276,
+    "elbow_flare": 114,
+    "deep_pike": 49,
+    "head_drop": 8
+   },
+   "carryPerMin": 332
+  },
+  "pushup|side|bad": {
+   "clips": 24,
+   "gtReps": 151,
+   "gtPartial": 1,
+   "gtPartialValid": 0,
+   "attempts": 147,
+   "valid": 131,
+   "partial": 10,
+   "flaggedValid": 0,
+   "mismatchS": 21.3,
+   "minutes": 8,
+   "flagKeys": {},
+   "carryKeys": {
+    "exercise_mismatch": 567,
+    "knees_down": 75,
+    "elbow_flare": 50
+   },
+   "carryPerMin": 693
+  },
+  "pushup|diagonal|good": {
+   "clips": 24,
+   "gtReps": 278,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 296,
+   "valid": 291,
+   "partial": 0,
+   "flaggedValid": 0,
+   "mismatchS": 0,
+   "minutes": 8.5,
+   "flagKeys": {},
+   "carryKeys": {
+    "knees_down": 125,
+    "hip_pike": 16
+   },
+   "carryPerMin": 142
+  },
+  "pushup|front|good": {
+   "clips": 24,
+   "gtReps": 327,
+   "gtPartial": 1,
+   "gtPartialValid": 0,
+   "attempts": 281,
+   "valid": 266,
+   "partial": 2,
+   "flaggedValid": 0,
+   "mismatchS": 0,
+   "minutes": 8.7,
+   "flagKeys": {},
+   "carryKeys": {
+    "knees_down": 835,
+    "hip_pike": 130
+   },
+   "carryPerMin": 970
+  },
+  "pushup|side|good": {
+   "clips": 24,
+   "gtReps": 301,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 285,
+   "valid": 278,
+   "partial": 5,
+   "flaggedValid": 0,
+   "mismatchS": 0.1,
+   "minutes": 8.5,
+   "flagKeys": {},
+   "carryKeys": {
+    "elbow_flare": 149
+   },
+   "carryPerMin": 149
+  },
+  "squat|diagonal|bad": {
+   "clips": 25,
+   "gtReps": 359,
+   "gtPartial": 48,
+   "gtPartialValid": 0,
+   "attempts": 317,
+   "valid": 200,
+   "partial": 117,
+   "flaggedValid": 14,
+   "mismatchS": 0,
+   "minutes": 12.3,
+   "flagKeys": {
+    "forward_lean": 11,
+    "heel_lift_right": 2,
+    "heel_lift_left": 1
+   },
+   "carryKeys": {
+    "knee_valgus": 81,
+    "forward_lean": 38,
+    "heel_lift": 16
+   },
+   "carryPerMin": 135
+  },
+  "squat|front|bad": {
+   "clips": 25,
+   "gtReps": 332,
+   "gtPartial": 45,
+   "gtPartialValid": 0,
+   "attempts": 299,
+   "valid": 209,
+   "partial": 76,
+   "flaggedValid": 9,
+   "mismatchS": 38.6,
+   "minutes": 12.2,
+   "flagKeys": {
+    "forward_lean": 6,
+    "knee_valgus": 3,
+    "heel_lift_left": 1,
+    "heel_lift_right": 1
+   },
+   "carryKeys": {
+    "exercise_mismatch": 1301,
+    "knee_valgus": 574,
+    "forward_lean": 82,
+    "heel_lift": 44
+   },
+   "carryPerMin": 1935
+  },
+  "squat|side|bad": {
+   "clips": 25,
+   "gtReps": 358,
+   "gtPartial": 21,
+   "gtPartialValid": 0,
+   "attempts": 323,
+   "valid": 269,
+   "partial": 49,
+   "flaggedValid": 2,
+   "mismatchS": 0,
+   "minutes": 12.3,
+   "flagKeys": {
+    "heel_lift_left": 2
+   },
+   "carryKeys": {
+    "heel_lift": 11,
+    "forward_lean": 5,
+    "knee_asymmetry": 5
+   },
+   "carryPerMin": 22
+  },
+  "squat|diagonal|good": {
+   "clips": 25,
+   "gtReps": 337,
+   "gtPartial": 13,
+   "gtPartialValid": 0,
+   "attempts": 308,
+   "valid": 296,
+   "partial": 11,
+   "flaggedValid": 1,
+   "mismatchS": 0,
+   "minutes": 12.4,
+   "flagKeys": {
+    "forward_lean": 1
+   },
+   "carryKeys": {
+    "side_lean": 65,
+    "knee_asymmetry": 5,
+    "forward_lean": 5
+   },
+   "carryPerMin": 75
+  },
+  "squat|front|good": {
+   "clips": 25,
+   "gtReps": 340,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 331,
+   "valid": 319,
+   "partial": 12,
+   "flaggedValid": 9,
+   "mismatchS": 0,
+   "minutes": 12.4,
+   "flagKeys": {
+    "forward_lean": 9
+   },
+   "carryKeys": {
+    "knee_valgus": 38,
+    "forward_lean": 5,
+    "heel_lift": 5
+   },
+   "carryPerMin": 38
+  },
+  "squat|side|good": {
+   "clips": 25,
+   "gtReps": 337,
+   "gtPartial": 1,
+   "gtPartialValid": 1,
+   "attempts": 326,
+   "valid": 313,
+   "partial": 13,
+   "flaggedValid": 6,
+   "mismatchS": 0,
+   "minutes": 12.3,
+   "flagKeys": {
+    "heel_lift_left": 1,
+    "knee_asymmetry": 5
+   },
+   "carryKeys": {},
+   "carryPerMin": 0
+  },
+  "dumbbell_bicep_curl|user|good": {
+   "clips": 5,
+   "gtReps": 9,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 8,
+   "valid": 8,
+   "partial": 0,
+   "flaggedValid": 3,
+   "mismatchS": 0,
+   "minutes": 0.3,
+   "flagKeys": {
+    "shrug": 1,
+    "hips_moving": 1,
+    "knees_moving": 1
+   },
+   "carryKeys": {
+    "shrug": 1643,
+    "knees_moving": 299
+   },
+   "carryPerMin": 1506
+  },
+  "squat|user|good": {
+   "clips": 2,
+   "gtReps": 3,
+   "gtPartial": 0,
+   "gtPartialValid": 0,
+   "attempts": 3,
+   "valid": 3,
+   "partial": 0,
+   "flaggedValid": 0,
+   "mismatchS": 0,
+   "minutes": 0.1,
+   "flagKeys": {},
+   "carryKeys": {},
+   "carryPerMin": 0
+  }
+ }
+}

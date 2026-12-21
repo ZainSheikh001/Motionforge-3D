@@ -1,0 +1,6 @@
+recipe_id,dish,ingredient,grams,ref,source
+pkfct_appendix14,halwa_suji,Semolina (suji),150,usda:168933,"Pakistan FCT 2001 Appendix-14, PDF p.65"
+pkfct_appendix14,halwa_suji,Ghee,100,usda:2710168,"Pakistan FCT 2001 Appendix-14, PDF p.65"
+pkfct_appendix14,halwa_suji,Sugar,120,usda:169655,"Pakistan FCT 2001 Appendix-14, PDF p.65"
+pkfct_appendix14,halwa_suji,Cardamom,4,usda:170919,"Pakistan FCT 2001 Appendix-14, PDF p.65"
+pkfct_appendix14,halwa_suji,Water,500,water,"Pakistan FCT 2001 Appendix-14, PDF p.65"

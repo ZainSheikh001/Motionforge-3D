@@ -1,0 +1,5 @@
+food_id,variant,kind,default,primary,note
+grilled_chicken,grilled,cooking_method,1,usda:2705956,"USDA FNDDS chicken breast, baked / broiled / roasted, skin not eaten"
+grilled_chicken,fried,cooking_method,0,usda:2705973,"USDA FNDDS chicken breast, fried, coated, skin / coating eaten"
+fried_egg,fried_with_oil,cooking_method,1,usda:2707158,USDA FNDDS egg fried with oil
+fried_egg,fried_no_fat,cooking_method,0,usda:2707156,USDA FNDDS egg fried with no added fat

@@ -1,0 +1,17 @@
+== search: indian cooked food
+  sonalshinde123/food-nutrition-dataset-150-everyday-foods | Food Nutrition Dataset | licence: CC0: Public Domain | size: 5566
+  richave/tortilla-prices-in-mexico | Tortilla prices in Mexico | licence: CC0: Public Domain | size: 1263352
+  ps2004/food-dataset | Indian Cooked Food Images Dataset | licence: Unknown | size: 1766284113
+  cristeaioan/ffml-dataset | Food For Machine Learning | licence: CC BY-SA 4.0 | size: 67271210
+  ankitsen910/indian-food | Indian food | licence: Unknown | size: 6951
+  thebarbellcrew/5000-indian-foods-nutrition-and-macro-dataset | 5000 Indian Foods Nutrition and Macro Dataset | licence: MIT | size: 443638
+== search: foodsight
+  maestros231/foodsight-100-dataset | FoodSight-100-Dataset | licence: Attribution 4.0 International (CC BY 4.0) | size: 6459758729
+== search: indian food image dataset datacluster
+  dataclusterlabs/indian-food-image-dataset | Indian Food Image Dataset | licence: Data files © Original Authors | size: 1462497209
+== ps2004/food-dataset: 11372 files listed; 37 folders
+    Aloo Puri(217), Bhakarwadi(203), Bhindi Masala(373), Biryani(393), Chhole Bhature(476), Dal Bati Churma(407), Dal Makhni(254), Dhokla(402), Dosa(209), Dum Aloo(297), Ghevar(289), Gulab Jamun(343), Idli Sambhar(398), Jalebi(334), Kachori(323), Khakhra(129), Khandvi(271), Kheer(334), Medu Vada(284), Modak(370), Mushroom(366), Nan Khatai(246), Paneer(391), Pani Puri(264), Pav Bhaji(344), Poha(344), Rajma Chawal(370), Rasgulla(304), Rasmalai(342), Samosa(273), Sarson ka Saag Makki ki Roti(375), Shrikhand(198), Siddu(163), Thepla(364), Thukpa(194), Uttapam(258), Vada Pav(270)
+== maestros231/foodsight-100-dataset: 12000 files listed (partial); 100 folders
+    Aloo Gobi(480), Aloo Mutter(400), Aloo Paratha(480), Amritsari Kulcha(400), Appam(400), Aviyal(400), Balushahi(400), Bhindi Masala(479), Biryani(480), Bisi Bele Bath(400), Burger(400), Butter Naan(400), Chaas(480), Chai(400), Chana Masala(480), Chapati(480), Chicken 65(400), Chicken Chettinad(69), Chicken Wings(60), Chilli Chicken(50), Chivda(50), Chole Bhature(60), Curd Rice(50), Dabeli(60), Dal Khichdi(60), Dal Makhani(50), Dhokla(60), Egg Curry(60), Falooda(60), Fish Curry(60), Fish Fry(50), Fried Rice(50), Gajar Ka Halwa(60), Garlic Bread(60), Garlic Naan(60), Ghevar(50), Grilled Sandwich(60), Gujhia(50), Gulab Jamun(60), Hara Bhara Kebab(60), Idiyappam(50), Idli(60), Jalebi(60), Kaathi Rolls(50), Kadai Paneer(50), Kaju Katli(60), Karimeen Pollichathu(50), Kerala Fish Curry(50), Kheer(60), Kothu Parotta(50), Kulfi(60), Laddu(60), Lemon Rice(50), Litti Chokha(50), Macher Jhol(50), Manchurian(50), Masala Dosa(60), Masala Papad(60), Medu Vada(60), Methi Thepla(50), Misal Pav(60), Modak(60), Momos(60), Moong Dal Halwa(60), Mysore Pak(50), Navratan Korma(50), Paani Puri(60), Pakora(60), Palak Paneer(60), Paneer Masala(60), Paniyaram(50), Papdi Chaat(60), Pav Bhaji(60), Payasam(50), Phirni(50), Pizza(60), Poha(60), Pongal(53), Puran Poli(50), Puri Bhaji(57), Puttu(50), Rajma Chawal(60), Rasam(50), Rasgulla(60), Rava Dosa(60), Sabudana Khichdi(50), Sabudana Vada(50), Sambar Rice(50), Samosa(60), Sandesh(50), Seekh Kebab(60), Set Dosa(60), Sev Puri(61), Tamarind Rice(50), Thali(60), Thukpa(60), Unni Appam(50), Upma(50), Uttapam(60), Vada Pav(60)
+== dataclusterlabs/indian-food-image-dataset: 1000 files listed; 2 folders
+    annotation(500), food_dataset(500)

@@ -1,0 +1,12 @@
+2026-11-25 17:21:25 == run start {'platform': 'Kaggle', 'gpu': 'Tesla T4', 'gpu_count': 2, 'torch': '2.11.0+cu130', 'ultralytics': '8.3.40', 'numpy': '2.1.3', 'python': '3.13.16', 'started': '2026-11-25 17:21:25'}
+2026-11-25 17:23:51 roboflow train 619 images
+2026-11-25 17:23:51 roboflow val 108 images
+2026-11-25 17:23:51 roboflow desi_test 49 images
+2026-11-25 17:23:53 stage A checkpoint: /kaggle/input/datasets/hamza23904/motionforge-phase3/stageA_best.pt 3d0479c47bb279b13a48d3ae11e73504
+2026-11-25 17:35:41 stageB done: /kaggle/working/outputs/stageB/run/weights/best.pt
+2026-11-25 17:35:41 stage B minutes: 11.8
+2026-11-25 17:35:51 stageB roboflow_val {"mask_map50": 0.9599, "mask_map50_95": 0.8328, "box_map50": 0.961, "box_map50_95": 0.8502, "food_count": {"images": 108, "exact_count_accuracy": 0.9444444444444444, "within_one": 0.9814814814814815, "count_mae": 0.07407407407407407, "true_total": 137, "predicted_total": 141}}
+2026-11-25 17:35:59 stageB desi_test {"mask_map50": 0.9939, "mask_map50_95": 0.7694, "box_map50": 0.9939, "box_map50_95": 0.8279, "food_count": {"images": 49, "exact_count_accuracy": 0.8571428571428571, "within_one": 0.9183673469387755, "count_mae": 0.24489795918367346, "true_total": 52, "predicted_total": 64}}
+2026-11-25 17:35:59 FINISH_STAGE_A is False: Stage A stays at the Colab epoch-14 checkpoint
+2026-11-25 17:36:00 chosen by Roboflow val mask mAP50-95: stageB_from_stageA_epoch14
+2026-11-25 17:36:12 == run end

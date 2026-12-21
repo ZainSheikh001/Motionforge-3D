@@ -1,0 +1,11 @@
+source,classes,images,corrupt,dup_within,dup_cross,labels,size_bytes,size,status
+ecustfd,40,2978,0,22,0,"box (food + coin reference), weight, volume",134344510,128.1 MB,present
+food101,13,13000,0,11,0,class,682663169,651.0 MB,present
+kaggle_indian_food,80,4000,0,0,455,class,376716415,359.3 MB,present
+kaggle_izbaiman,211,7298,0,98,4002,class,409523425,390.6 MB,present
+khana,29,65257,0,3824,129,class (no masks in the Drive archive),3508463907,3.3 GB,present
+nutrition5k,,3490,0,17,0,"weight, nutrients (per dish + ingredient), depth",2134692134,2.0 GB,present
+own_photos,,0,0,0,0,class (labels.csv),0,0 B,empty
+own_weighed,,0,0,0,0,weight (portions.csv),0,0 B,empty
+web_images,28,3009,0,0,0,"class (crawler search term, CLIP-cleaned)",848724095,809.4 MB,present
+web_images_rejected,28,1286,0,21,120,none (rejected by CLIP),282036240,269.0 MB,present

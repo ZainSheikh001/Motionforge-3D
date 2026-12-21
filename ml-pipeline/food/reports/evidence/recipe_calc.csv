@@ -1,0 +1,34 @@
+dish,recipe_id,method,setting,url,kcal_100g,protein_100g,fat_100g,carbs_100g,fiber_100g,atwater_kcal,energy_diff_pct,energy_flag,raw_g,cooked_g,note
+gulab_jamun,gj_butteroverbae,fried_in_syrup,default,https://butteroverbae.com/wprm_print/gulab-jamun-with-milk-powder,321.7,6.1,19.6,31.6,0.1,326.9,1.6,,196.3,582.3,"oil 68 g, syrup 318 g at 0.425 sugar"
+gulab_jamun,gj_butteroverbae,fried_in_syrup,least_oil_syrup,https://butteroverbae.com/wprm_print/gulab-jamun-with-milk-powder,326.2,7.5,19.6,31.0,0.1,330.8,1.4,,196.3,467.5,"oil 45 g, syrup 226 g at 0.425 sugar"
+gulab_jamun,gj_butteroverbae,fried_in_syrup,most_oil_syrup,https://butteroverbae.com/wprm_print/gulab-jamun-with-milk-powder,299.1,4.3,17.1,33.4,0.1,304.7,1.9,,196.3,822.5,"oil 94 g, syrup 532 g at 0.425 sugar"
+gulab_jamun,gj_indianhealthy,fried_in_syrup,default,https://indianhealthyrecipes.com/gulab-jamun-recipe-using-milk-powder/,319.2,5.8,17.6,35.7,0.2,324.1,1.5,,232.1,688.5,"oil 80 g, syrup 376 g at 0.436 sugar"
+gulab_jamun,gj_indianhealthy,fried_in_syrup,least_oil_syrup,https://indianhealthyrecipes.com/gulab-jamun-recipe-using-milk-powder/,322.1,7.2,17.2,35.9,0.2,326.4,1.3,,232.1,552.8,"oil 54 g, syrup 267 g at 0.436 sugar"
+gulab_jamun,gj_indianhealthy,fried_in_syrup,most_oil_syrup,https://indianhealthyrecipes.com/gulab-jamun-recipe-using-milk-powder/,298.5,4.1,15.7,36.6,0.1,303.9,1.8,,232.1,972.5,"oil 112 g, syrup 629 g at 0.436 sugar"
+gulab_jamun,gj_arynews,fried_in_syrup,default,https://arynews.tv/follow-steps-make-gulab-jamuns,369.1,4.8,18.5,47.5,0.2,375.6,1.8,,605.1,1794.9,"oil 209 g, syrup 981 g at 0.667 sugar"
+gulab_jamun,gj_arynews,fried_in_syrup,least_oil_syrup,https://arynews.tv/follow-steps-make-gulab-jamuns,366.6,6.0,18.3,45.9,0.3,372.3,1.6,,605.1,1441.2,"oil 140 g, syrup 696 g at 0.667 sugar"
+gulab_jamun,gj_arynews,fried_in_syrup,most_oil_syrup,https://arynews.tv/follow-steps-make-gulab-jamuns,356.9,3.4,16.4,50.9,0.2,364.3,2.1,,605.1,2535.4,"oil 291 g, syrup 1640 g at 0.667 sugar"
+daal_chana,dc_bbcgf,moisture_balance,default,https://www.bbcgoodfoodme.com/recipes/lahori-chanay-ki-daal/,120.1,4.5,5.3,14.4,2.8,118.0,-1.7,,2791.9,1682.9,"dry matter 419 g, reference moisture 75.1 %"
+daal_chana,dc_flourspice,moisture_balance,default,https://www.flourandspiceblog.com/wprm_print/chanay-ki-daal-instant-pot-stovetop-pakistani-recipe,118.7,4.4,5.2,14.5,2.9,117.1,-1.4,,1540.8,1025.4,"dry matter 255 g, reference moisture 75.1 %"
+daal_mash,dm_jcooking,moisture_balance,default,https://www.jcookingodyssey.com/?p=435,119.3,5.2,5.4,13.6,3.9,115.7,-3.1,,525.2,1089.0,"water amount not stated; dry matter 271 g, reference moisture 75.1 %"
+daal_mash,dm_cupofyum,moisture_balance,default,https://cupofyum.com/recipes/daal-mash-recipe-pakistani-style/print,135.3,4.3,8.5,11.4,3.3,133.0,-1.7,,680.7,1329.6,"water amount not stated; dry matter 331 g, reference moisture 75.1 %"
+aloo_gobi,ag_fatimacooks,moisture_balance,default,https://fatimacooks.net/wprm_print/aloo-gobi-delicious-pakistani-recipe,98.7,1.6,7.4,7.7,1.6,100.5,1.8,,1037.7,1022.9,"dry matter 177 g, reference moisture 82.65 %"
+aloo_gobi,ag_sbs,moisture_balance,default,https://www.sbs.com.au/food/recipe/potato-and-cauliflower-curry-aloo-gobi/6whcef4hu,77.9,2.1,3.7,10.5,2.6,78.2,0.4,,1590.3,1095.3,"dry matter 190 g, reference moisture 82.65 %"
+saag,sg_gulfnews,moisture_balance,default,https://gulfnews.com/amp/food/a-winter-gift--sarso-ka-saag-makke-ki-roti-1.1642394282846,83.4,1.0,7.6,3.7,0.9,85.3,2.2,,1058.4,2687.6,"water amount not stated; dry matter 343 g, reference moisture 87.24 %"
+saag,sg_manali,moisture_balance,default,https://www.cookwithmanali.com/wprm_print/sarson-ka-saag,57.8,2.0,3.2,6.7,2.0,59.2,2.5,,1545.6,1215.3,"dry matter 155 g, reference moisture 87.24 %"
+chicken_karahi,ck_sbs,moisture_balance,default,https://www.sbs.com.au/food/recipe/chicken-karahi/vndjbwzjv,215.3,11.4,17.9,2.3,0.6,215.3,-0.0,,989.9,854.1,"dry matter 273 g, reference moisture 68 %"
+chicken_karahi,ck_gulfnews,moisture_balance,default,https://gulfnews.com/food/cooking-cuisines/recipe-for-pakistani-style-chicken-karahi-1.1614591652727,205.5,12.8,15.8,2.8,0.6,203.6,-0.9,,1282.3,953.8,"dry matter 305 g, reference moisture 68 %"
+chicken_karahi,ck_cinnamonjar,moisture_balance,default,https://thecinnamonjar.com/quick-chicken-karahi/,157.9,20.5,5.8,5.3,0.9,153.8,-2.6,,1598.1,989.6,"dry matter 317 g, reference moisture 68 %"
+qorma,qo_gulfnews,moisture_balance,default,https://gulfnews.com/food/cooking-cuisines/one-pot-murgh-or-chicken-qorma-recipe-from-the-mughal-era-1.1648720349745,287.7,10.2,26.6,2.0,0.1,288.4,0.3,,1247.1,1247.1,"CAPPED at the raw weight: the recipe has less water than the reference dish; dry matter 489 g, reference moisture 68 %"
+qorma,qo_fatimacooks,moisture_balance,default,https://fatimacooks.net/chicken-korma-authentic-pakistani-recipe/,213.1,9.4,17.9,4.3,0.6,214.3,0.5,,1509.0,1347.9,"dry matter 431 g, reference moisture 68 %"
+nihari,nh_sbs,moisture_balance,default,https://www.sbs.com.au/food/recipe/nihari/bz0ite45d,173.8,10.7,13.6,1.9,0.3,172.8,-0.6,,2506.4,2091.5,"dry matter 565 g, reference moisture 73 %"
+nihari,nh_gulfnews,moisture_balance,default,https://gulfnews.com/gulfnews/food/chef-feroz-mohammeds-recipe-for-nihari-1.1643706649041,165.4,9.9,12.2,4.2,0.6,165.0,-0.3,,4697.4,2382.3,"dry matter 643 g, reference moisture 73 %"
+chana_chaat,cc_lovefood,assembly,default,https://www.lovefood.com/recipes/95817/channa-chaat-chickpea-salad-recipe,98.2,3.2,1.2,20.2,2.6,99.0,0.9,,1277.6,1277.6,sum of ingredients
+chana_chaat,cc_chefadora,assembly,default,https://chefadora.com/chefspalette/pakistani-chana-chaat-x5hzsbwrkb,90.2,3.7,1.0,17.8,3.5,88.0,-2.4,,1044.6,1044.6,sum of ingredients
+tea,tea_masalatv,assembly,default,https://masala.tv/doodh-patti-chai,76.9,3.0,3.1,9.4,0.0,77.6,0.9,,513.0,513.0,sum of ingredients
+tea,tea_spicemess,assembly,default,https://thespicemess.com/wprm_print/doodh-patti-chai-karak-chai,80.4,3.0,3.1,10.2,0.0,81.3,1.1,,942.4,942.4,sum of ingredients
+lassi,lassi_teaforturmeric,assembly,default,https://www.teaforturmeric.com/2018/10/lassi/,92.8,2.6,4.3,11.3,0.0,94.6,1.9,,800.0,800.0,sum of ingredients
+lassi,lassi_ikneadtoeat,assembly,default,https://ikneadtoeat.com/sweet-lassi,59.6,2.5,2.4,7.1,0.0,60.5,1.5,,705.2,705.2,sum of ingredients
+salad,salad_ihr,assembly,default,https://www.indianhealthyrecipes.com/kachumber/,20.8,0.8,0.2,5.0,0.9,23.0,10.3,,547.0,547.0,sum of ingredients
+salad,salad_cupofyum,assembly,default,https://cupofyum.com/recipes/kachumber-salad-pakistani-salad/print,21.3,0.8,0.2,5.1,1.0,23.3,9.1,,334.0,334.0,sum of ingredients
+salad,salad_butteroverbae,assembly,default,https://butteroverbae.com/wprm_print/kachumber-salad,18.9,0.7,0.1,4.5,0.7,20.7,9.5,,833.5,833.5,sum of ingredients

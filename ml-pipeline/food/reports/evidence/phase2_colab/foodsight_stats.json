@@ -1,0 +1,11 @@
+{
+ "foodsight_mapped": 11000,
+ "removed_duplicate_of_ours": 9020,
+ "removed_duplicate_within": 166,
+ "added": 663,
+ "added_per_class": {
+  "tea": 478,
+  "pakora": 185
+ },
+ "attribution": "Contains images from \"FoodSight-100-Dataset\" by maestros231 (Kaggle), CC BY 4.0"
+}

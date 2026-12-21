@@ -1,0 +1,6 @@
+coin,diameter_mm,metal_colour,source,url,status
+pk_re_1,20.0,"aluminium, white",State Bank of Pakistan coin guide,https://www.sbp.org.pk/our-operations/rupay-ko-pehchano,"from SBP page text via search index (site blocks automated reading); confirm in a browser"
+pk_rs_2,22.5,"aluminium, white",State Bank of Pakistan coin guide,https://www.sbp.org.pk/our-operations/rupay-ko-pehchano,"from SBP page text via search index; confirm in a browser"
+pk_rs_5,18.5,"yellow",State Bank of Pakistan coin guide,https://www.sbp.org.pk/our-operations/rupay-ko-pehchano,"SBP text says ""dimension 18.5 mm"" (not ""diameter""); confirm in a browser"
+pk_rs_10,25.5,"yellow, serrated edge",State Bank of Pakistan coin guide,https://www.sbp.org.pk/our-operations/rupay-ko-pehchano,"from SBP page text via search index; confirm in a browser"
+cn_yuan_1,25.0,"nickel-plated steel",ECUSTFD README (training / calibration only; not offered in the app),https://github.com/Liang-yc/ECUSTFD-resized-,"documented: ""the diameter of the One Yuan Coin is 25.0mm"""

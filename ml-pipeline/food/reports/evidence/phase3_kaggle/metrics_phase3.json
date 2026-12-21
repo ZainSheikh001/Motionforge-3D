@@ -1,0 +1,59 @@
+{
+ "metrics": {
+  "stageB_from_stageA_epoch14": {
+   "roboflow_val": {
+    "mask_map50": 0.95992000473584,
+    "mask_map50_95": 0.8327572322910113,
+    "box_map50": 0.961012851775072,
+    "box_map50_95": 0.8501902317537974,
+    "per_class_mask_map50_95": {
+     "food": 0.8592824617442945,
+     "reference": 0.8062320028377279
+    },
+    "food_count": {
+     "images": 108,
+     "exact_count_accuracy": 0.9444444444444444,
+     "within_one": 0.9814814814814815,
+     "count_mae": 0.07407407407407407,
+     "true_total": 137,
+     "predicted_total": 141
+    }
+   },
+   "desi_test": {
+    "mask_map50": 0.993873341789546,
+    "mask_map50_95": 0.7694213907444514,
+    "box_map50": 0.993873341789546,
+    "box_map50_95": 0.8278997025508117,
+    "per_class_mask_map50_95": {
+     "food": 0.8415804864069358,
+     "reference": 0.6972622950819671
+    },
+    "food_count": {
+     "images": 49,
+     "exact_count_accuracy": 0.8571428571428571,
+     "within_one": 0.9183673469387755,
+     "count_mae": 0.24489795918367346,
+     "true_total": 52,
+     "predicted_total": 64
+    }
+   }
+  }
+ },
+ "platform": {
+  "platform": "Kaggle",
+  "gpu": "Tesla T4",
+  "gpu_count": 2,
+  "torch": "2.11.0+cu130",
+  "ultralytics": "8.3.40",
+  "numpy": "2.1.3",
+  "python": "3.13.16",
+  "started": "2026-11-25 17:21:25",
+  "stageA_checkpoint": {
+   "path": "/kaggle/input/datasets/hamza23904/motionforge-phase3/stageA_best.pt",
+   "md5": "3d0479c47bb279b13a48d3ae11e73504"
+  },
+  "stageB_minutes": 11.8,
+  "chosen": "stageB_from_stageA_epoch14",
+  "finished": "2026-11-25 17:36:12"
+ }
+}

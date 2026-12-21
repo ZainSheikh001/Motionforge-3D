@@ -1,0 +1,13 @@
+dish,method,n_recipes,recipes,kcal_100g,protein_100g,fat_100g,carbs_100g,fiber_100g,kcal_range,fat_range,capped,params
+gulab_jamun,fried_in_syrup,3,gj_butteroverbae|gj_indianhealthy|gj_arynews,321.7,5.8,18.5,35.7,0.2,298-369,15.7-19.6,0,"oil uptake 25.6 % (published 32.46, 18.8); syrup uptake 1.206 g/g (published 1.18, 1.83, 0.934, 1.232)"
+daal_chana,moisture_balance,2,dc_bbcgf|dc_flourspice,119.4,4.4,5.3,14.5,2.8,119-120,5.2-5.3,0,"cooked weight from dry matter at 75.1 % moisture (Pakistan FCT 2001 analysed traditional dish 2 (Daal Masoor Curry), moisture 75.1 %)"
+daal_mash,moisture_balance,2,dm_jcooking|dm_cupofyum,127.3,4.7,6.9,12.5,3.6,119-135,5.4-8.5,0,"cooked weight from dry matter at 75.1 % moisture (Pakistan FCT 2001 analysed traditional dish 2 (Daal Masoor Curry), moisture 75.1 %)"
+aloo_gobi,moisture_balance,2,ag_fatimacooks|ag_sbs,88.3,1.8,5.5,9.1,2.1,78-99,3.7-7.4,0,cooked weight from dry matter at 82.65 % moisture (USDA FNDDS 2710067 Vegetable curry)
+saag,moisture_balance,2,sg_gulfnews|sg_manali,70.6,1.5,5.4,5.2,1.4,58-83,3.2-7.6,0,"cooked weight from dry matter at 87.24 % moisture (USDA FNDDS 2709610 Mustard greens, fresh, cooked, fat added)"
+chicken_karahi,moisture_balance,3,ck_sbs|ck_gulfnews|ck_cinnamonjar,205.5,12.8,15.8,2.8,0.6,158-215,5.8-17.9,0,"cooked weight from dry matter at 68 % moisture (Pakistan FCT 2001 analysed traditional dish 9 (Chicken Curry), moisture 68.0 %)"
+qorma,moisture_balance,2,qo_gulfnews|qo_fatimacooks,250.4,9.8,22.3,3.2,0.4,213-288,17.9-26.6,1,"cooked weight from dry matter at 68 % moisture (Pakistan FCT 2001 analysed traditional dish 9 (Chicken Curry), moisture 68.0 %)"
+nihari,moisture_balance,2,nh_sbs|nh_gulfnews,169.6,10.3,12.9,3.1,0.5,165-174,12.2-13.6,0,"cooked weight from dry matter at 73 % moisture (Pakistan FCT 2001 analysed traditional dish 3 (Alu Gosht, potato meat curry), moisture 73.0 %)"
+chana_chaat,assembly,2,cc_lovefood|cc_chefadora,94.2,3.4,1.1,19.0,3.0,90-98,1.0-1.2,0,weight = sum of the ingredients
+tea,assembly,2,tea_masalatv|tea_spicemess,78.7,3.0,3.1,9.8,0.0,77-80,3.1-3.1,0,weight = sum of the ingredients
+lassi,assembly,2,lassi_teaforturmeric|lassi_ikneadtoeat,76.2,2.6,3.4,9.2,0.0,60-93,2.4-4.3,0,weight = sum of the ingredients
+salad,assembly,3,salad_ihr|salad_cupofyum|salad_butteroverbae,20.8,0.8,0.2,5.0,0.9,19-21,0.1-0.2,0,weight = sum of the ingredients

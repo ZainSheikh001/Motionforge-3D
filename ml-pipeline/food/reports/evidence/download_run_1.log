@@ -1,0 +1,170 @@
+free disk: 10.2 GB
+[pakistan_fct_2001] Food Composition Table for Pakistan (2001)
+  GET https://www.fao.org/fileadmin/templates/food_composition/documents/regional/Book_Food_Composition_Table_for_Pakistan_.pdf
+  -> downloaded 5.4 MB 
+[ifct_2017] Indian Food Composition Tables 2017 (NIN)
+  GET https://www.nin.res.in/ebooks/IFCT2017.pdf
+  -> downloaded 11.8 MB 
+[usda_fdc] USDA FoodData Central: Foundation, SR Legacy, FNDDS (CSV)
+  GET https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip
+    foundation_2026-10-29.zip: 1.0 MB / 4.0 MB
+    foundation_2026-10-29.zip: 3.0 MB / 4.0 MB
+    foundation_2026-10-29.zip: 4.0 MB / 4.0 MB
+  -> failed  AttributeError: 'int' object has no attribute 'suffix'
+[open_food_facts] Open Food Facts: Pakistan coverage check (no import)
+  -> checked  Pakistan products: 1969; nutrition complete: 731
+[nutrition5k] Nutrition5k: metadata + overhead RGB/depth only
+    nutrition5k 0/6991
+    nutrition5k 1000/6991
+    nutrition5k 2000/6991
+    nutrition5k 3000/6991
+    nutrition5k 4000/6991
+    nutrition5k 5000/6991
+    nutrition5k 6000/6991
+  -> downloaded 2.0 GB subset: (metadata/|dish_ids/|/rgb\.png$|/depth_raw\.png$)
+[ecustfd] ECUSTFD (resized)
+  GET https://github.com/liang-yc/ecustfd-resized-/archive/refs/heads/master.zip
+    ecustfd-resized-master.zip: 598.3 KB / 0 B
+    ecustfd-resized-master.zip: 1.0 MB / 0 B
+    ecustfd-resized-master.zip: 1.5 MB / 0 B
+    ecustfd-resized-master.zip: 1.8 MB / 0 B
+    ecustfd-resized-master.zip: 2.5 MB / 0 B
+    ecustfd-resized-master.zip: 3.1 MB / 0 B
+    ecustfd-resized-master.zip: 3.6 MB / 0 B
+    ecustfd-resized-master.zip: 4.0 MB / 0 B
+    ecustfd-resized-master.zip: 4.7 MB / 0 B
+    ecustfd-resized-master.zip: 5.3 MB / 0 B
+    ecustfd-resized-master.zip: 5.9 MB / 0 B
+    ecustfd-resized-master.zip: 6.6 MB / 0 B
+    ecustfd-resized-master.zip: 7.2 MB / 0 B
+    ecustfd-resized-master.zip: 7.7 MB / 0 B
+    ecustfd-resized-master.zip: 9.0 MB / 0 B
+    ecustfd-resized-master.zip: 9.8 MB / 0 B
+    ecustfd-resized-master.zip: 10.4 MB / 0 B
+    ecustfd-resized-master.zip: 11.1 MB / 0 B
+    ecustfd-resized-master.zip: 11.5 MB / 0 B
+    ecustfd-resized-master.zip: 12.1 MB / 0 B
+    ecustfd-resized-master.zip: 12.6 MB / 0 B
+    ecustfd-resized-master.zip: 13.1 MB / 0 B
+    ecustfd-resized-master.zip: 13.9 MB / 0 B
+    ecustfd-resized-master.zip: 14.5 MB / 0 B
+    ecustfd-resized-master.zip: 14.9 MB / 0 B
+    ecustfd-resized-master.zip: 15.3 MB / 0 B
+    ecustfd-resized-master.zip: 15.7 MB / 0 B
+    ecustfd-resized-master.zip: 16.2 MB / 0 B
+    ecustfd-resized-master.zip: 17.8 MB / 0 B
+    ecustfd-resized-master.zip: 18.6 MB / 0 B
+    ecustfd-resized-master.zip: 19.1 MB / 0 B
+    ecustfd-resized-master.zip: 19.5 MB / 0 B
+    ecustfd-resized-master.zip: 20.4 MB / 0 B
+    ecustfd-resized-master.zip: 21.0 MB / 0 B
+    ecustfd-resized-master.zip: 21.7 MB / 0 B
+    ecustfd-resized-master.zip: 22.5 MB / 0 B
+    ecustfd-resized-master.zip: 23.1 MB / 0 B
+    ecustfd-resized-master.zip: 23.8 MB / 0 B
+    ecustfd-resized-master.zip: 24.4 MB / 0 B
+    ecustfd-resized-master.zip: 25.2 MB / 0 B
+    ecustfd-resized-master.zip: 26.5 MB / 0 B
+    ecustfd-resized-master.zip: 27.4 MB / 0 B
+    ecustfd-resized-master.zip: 28.2 MB / 0 B
+    ecustfd-resized-master.zip: 28.7 MB / 0 B
+    ecustfd-resized-master.zip: 29.4 MB / 0 B
+    ecustfd-resized-master.zip: 30.3 MB / 0 B
+    ecustfd-resized-master.zip: 31.4 MB / 0 B
+    ecustfd-resized-master.zip: 32.0 MB / 0 B
+    ecustfd-resized-master.zip: 32.9 MB / 0 B
+    ecustfd-resized-master.zip: 33.8 MB / 0 B
+    ecustfd-resized-master.zip: 35.2 MB / 0 B
+    ecustfd-resized-master.zip: 36.5 MB / 0 B
+    ecustfd-resized-master.zip: 37.5 MB / 0 B
+    ecustfd-resized-master.zip: 38.1 MB / 0 B
+    ecustfd-resized-master.zip: 38.8 MB / 0 B
+    ecustfd-resized-master.zip: 39.8 MB / 0 B
+    ecustfd-resized-master.zip: 40.5 MB / 0 B
+    ecustfd-resized-master.zip: 41.3 MB / 0 B
+    ecustfd-resized-master.zip: 42.1 MB / 0 B
+    ecustfd-resized-master.zip: 42.9 MB / 0 B
+    ecustfd-resized-master.zip: 43.6 MB / 0 B
+    ecustfd-resized-master.zip: 44.2 MB / 0 B
+    ecustfd-resized-master.zip: 44.9 MB / 0 B
+    ecustfd-resized-master.zip: 45.5 MB / 0 B
+    ecustfd-resized-master.zip: 46.3 MB / 0 B
+    ecustfd-resized-master.zip: 47.0 MB / 0 B
+    ecustfd-resized-master.zip: 47.6 MB / 0 B
+    ecustfd-resized-master.zip: 48.5 MB / 0 B
+    ecustfd-resized-master.zip: 49.4 MB / 0 B
+    ecustfd-resized-master.zip: 50.1 MB / 0 B
+    ecustfd-resized-master.zip: 51.1 MB / 0 B
+    ecustfd-resized-master.zip: 52.4 MB / 0 B
+    ecustfd-resized-master.zip: 53.5 MB / 0 B
+    ecustfd-resized-master.zip: 54.7 MB / 0 B
+    ecustfd-resized-master.zip: 55.8 MB / 0 B
+    ecustfd-resized-master.zip: 56.6 MB / 0 B
+    ecustfd-resized-master.zip: 57.2 MB / 0 B
+    ecustfd-resized-master.zip: 58.0 MB / 0 B
+    ecustfd-resized-master.zip: 58.6 MB / 0 B
+    ecustfd-resized-master.zip: 59.7 MB / 0 B
+    ecustfd-resized-master.zip: 60.7 MB / 0 B
+    ecustfd-resized-master.zip: 61.6 MB / 0 B
+    ecustfd-resized-master.zip: 62.2 MB / 0 B
+    ecustfd-resized-master.zip: 63.0 MB / 0 B
+    ecustfd-resized-master.zip: 63.9 MB / 0 B
+    ecustfd-resized-master.zip: 64.8 MB / 0 B
+    ecustfd-resized-master.zip: 65.6 MB / 0 B
+    ecustfd-resized-master.zip: 66.6 MB / 0 B
+    ecustfd-resized-master.zip: 67.4 MB / 0 B
+    ecustfd-resized-master.zip: 68.1 MB / 0 B
+    ecustfd-resized-master.zip: 69.2 MB / 0 B
+    ecustfd-resized-master.zip: 70.2 MB / 0 B
+    ecustfd-resized-master.zip: 70.9 MB / 0 B
+    ecustfd-resized-master.zip: 71.6 MB / 0 B
+    ecustfd-resized-master.zip: 72.2 MB / 0 B
+    ecustfd-resized-master.zip: 73.2 MB / 0 B
+    ecustfd-resized-master.zip: 74.4 MB / 0 B
+    ecustfd-resized-master.zip: 75.4 MB / 0 B
+    ecustfd-resized-master.zip: 76.5 MB / 0 B
+    ecustfd-resized-master.zip: 77.3 MB / 0 B
+    ecustfd-resized-master.zip: 78.1 MB / 0 B
+    ecustfd-resized-master.zip: 79.0 MB / 0 B
+    ecustfd-resized-master.zip: 80.6 MB / 0 B
+    ecustfd-resized-master.zip: 81.8 MB / 0 B
+    ecustfd-resized-master.zip: 82.7 MB / 0 B
+    ecustfd-resized-master.zip: 85.1 MB / 0 B
+    ecustfd-resized-master.zip: 86.7 MB / 0 B
+    ecustfd-resized-master.zip: 87.9 MB / 0 B
+    ecustfd-resized-master.zip: 89.4 MB / 0 B
+    ecustfd-resized-master.zip: 91.0 MB / 0 B
+    ecustfd-resized-master.zip: 92.8 MB / 0 B
+    ecustfd-resized-master.zip: 93.9 MB / 0 B
+    ecustfd-resized-master.zip: 95.1 MB / 0 B
+    ecustfd-resized-master.zip: 96.1 MB / 0 B
+    ecustfd-resized-master.zip: 96.9 MB / 0 B
+    ecustfd-resized-master.zip: 98.0 MB / 0 B
+    ecustfd-resized-master.zip: 99.2 MB / 0 B
+    ecustfd-resized-master.zip: 100.8 MB / 0 B
+    ecustfd-resized-master.zip: 102.5 MB / 0 B
+    ecustfd-resized-master.zip: 103.2 MB / 0 B
+    ecustfd-resized-master.zip: 104.5 MB / 0 B
+    ecustfd-resized-master.zip: 105.6 MB / 0 B
+    ecustfd-resized-master.zip: 106.7 MB / 0 B
+    ecustfd-resized-master.zip: 107.8 MB / 0 B
+    ecustfd-resized-master.zip: 109.0 MB / 0 B
+    ecustfd-resized-master.zip: 110.3 MB / 0 B
+    ecustfd-resized-master.zip: 111.6 MB / 0 B
+    ecustfd-resized-master.zip: 112.5 MB / 0 B
+    ecustfd-resized-master.zip: 113.5 MB / 0 B
+    ecustfd-resized-master.zip: 114.6 MB / 0 B
+    ecustfd-resized-master.zip: 115.8 MB / 0 B
+    ecustfd-resized-master.zip: 117.2 MB / 0 B
+    ecustfd-resized-master.zip: 118.2 MB / 0 B
+    ecustfd-resized-master.zip: 119.7 MB / 0 B
+    ecustfd-resized-master.zip: 120.8 MB / 0 B
+    ecustfd-resized-master.zip: 121.9 MB / 0 B
+    ecustfd-resized-master.zip: 122.5 MB / 0 B
+    ecustfd-resized-master.zip: 123.5 MB / 0 B
+    ecustfd-resized-master.zip: 124.8 MB / 0 B
+    ecustfd-resized-master.zip: 126.0 MB / 0 B
+  -> failed  AttributeError: 'int' object has no attribute 'suffix'
+[food101] Food-101 (subset: 13 classes)
+  shard data/train-00000-of-00008.parquet (466.9 MB)
+    _shard.parquet: 20.0 MB / 466.9 MB

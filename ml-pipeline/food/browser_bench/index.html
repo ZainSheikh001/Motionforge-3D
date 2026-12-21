@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Encoder Bench</title>
+<style>
+  :root { --bg:#050505; --surface:#0e0e0e; --text:#f2f2f2; --muted:#9a9a9a; --lime:#c8ff1a; --border:rgba(255,255,255,.08); --danger:#ff4d4d; }
+  body { background:var(--bg); color:var(--text); font:15px/1.5 system-ui, sans-serif; margin:0; padding:16px; }
+  main { max-width:760px; margin:auto; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p { color:var(--muted); margin:4px 0 16px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:12px; }
+  label { display:block; margin:8px 0 4px; color:var(--muted); }
+  select, input, button { font:inherit; color:var(--text); background:#1a1a1a; border:1px solid var(--border); border-radius:999px; padding:8px 14px; max-width:100%; }
+  button { background:var(--lime); color:#050505; border:0; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.4; cursor:default; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; }
+  td, th { text-align:left; padding:6px 4px; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; }
+  #log { white-space:pre-wrap; font:12px/1.4 ui-monospace, monospace; color:var(--muted); }
+  .err { color:var(--danger); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Food encoder bench</h1>
+  <p>Measures the browser image encoder for the calorie module: model download size, first-load time, and time per photo.
+     Photos are processed on this device only; nothing is uploaded.</p>
+
+  <div class="card">
+    <label for="model">Encoder</label>
+    <select id="model">
+      <option value="clip|q8">CLIP ViT-B/32, 8-bit (vision_model_quantized.onnx)</option>
+      <option value="clip|q4">CLIP ViT-B/32, 4-bit (vision_model_q4.onnx)</option>
+      <option value="siglip|q8">SigLIP base/16, 8-bit (vision_model_quantized.onnx)</option>
+      <option value="siglip|q4">SigLIP base/16, 4-bit (vision_model_q4.onnx)</option>
+    </select>
+    <label for="device">Backend</label>
+    <select id="device"><option value="wasm">WASM (works everywhere)</option><option value="webgpu">WebGPU (if supported)</option></select>
+    <p style="margin-top:12px"><button id="load">1. Load model</button></p>
+    <label for="files">2. Pick 5–10 meal photos</label>
+    <input id="files" type="file" accept="image/*" multiple disabled>
+  </div>
+
+  <div class="card">
+    <table id="results"><thead><tr><th>Device</th><th>Encoder</th><th>Backend</th><th>Load (s)</th><th>Median / photo (ms)</th><th>Photos</th></tr></thead><tbody></tbody></table>
+    <p style="margin-top:12px"><button id="copy" disabled>Copy results</button></p>
+  </div>
+  <div class="card"><div id="log"></div></div>
+</main>
+
+<script type="module">
+import { AutoProcessor, CLIPVisionModelWithProjection, SiglipVisionModel, RawImage, env }
+  from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1";
+
+env.allowLocalModels = false;
+const REPO = { clip: "Xenova/clip-vit-base-patch32", siglip: "Xenova/siglip-base-patch16-224" };
+const $ = (id) => document.getElementById(id);
+const log = (m, cls) => { const d = document.createElement("div"); d.textContent = m; if (cls) d.className = cls; $("log").prepend(d); };
+const rows = [];
+let model, processor, current, loadSec;
+
+$("load").onclick = async () => {
+  const [enc, dtype] = $("model").value.split("|");
+  const device = $("device").value;
+  $("load").disabled = true; $("files").disabled = true;
+  try {
+    const t0 = performance.now();
+    processor = await AutoProcessor.from_pretrained(REPO[enc]);
+    const Cls = enc === "clip" ? CLIPVisionModelWithProjection : SiglipVisionModel;
+    model = await Cls.from_pretrained(REPO[enc], { dtype, device });
+    loadSec = (performance.now() - t0) / 1000;
+    current = { enc, dtype, device };
+    log(`Loaded ${REPO[enc]} (${dtype}, ${device}) in ${loadSec.toFixed(1)} s. A second load uses the browser cache.`);
+    $("files").disabled = false;
+  } catch (e) { log(`Load failed: ${e.message}`, "err"); }
+  $("load").disabled = false;
+};
+
+$("files").onchange = async (ev) => {
+  const files = [...ev.target.files];
+  if (!files.length) return;
+  const times = [];
+  for (const f of files) {
+    const url = URL.createObjectURL(f);
+    const img = await RawImage.read(url);
+    const t0 = performance.now();
+    const inputs = await processor(img);
+    const out = await model(inputs);
+    const emb = out.image_embeds ?? out.pooler_output;
+    times.push(performance.now() - t0);
+    URL.revokeObjectURL(url);
+    log(`${f.name}: ${times.at(-1).toFixed(0)} ms (embedding ${emb.dims.join("x")})`);
+  }
+  // the first photo includes warm-up; report the median of the rest when possible
+  const t = times.length > 1 ? times.slice(1) : times;
+  const med = [...t].sort((a, b) => a - b)[Math.floor(t.length / 2)];
+  const deviceName = /Android|iPhone|iPad/i.test(navigator.userAgent) ? "phone / tablet" : "laptop / desktop";
+  rows.push([deviceName, `${current.enc} ${current.dtype}`, current.device, loadSec.toFixed(1), med.toFixed(0), times.length]);
+  const tr = document.createElement("tr");
+  rows.at(-1).forEach((v) => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+  $("results").querySelector("tbody").appendChild(tr);
+  $("copy").disabled = false;
+};
+
+$("copy").onclick = () => {
+  const text = [navigator.userAgent, ...rows.map((r) => r.join("\t"))].join("\n");
+  navigator.clipboard.writeText(text).then(() => log("Results copied."), () => log(text));
+};
+</script>
+</body>
+</html>

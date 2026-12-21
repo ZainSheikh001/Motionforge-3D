@@ -1,0 +1,10 @@
+{
+ "source": "Colab cell 5 output (screenshot shared by the user, 2026-11-25); FoodSeg103 + UECFoodPix val, 3,135 images, 13,767 instances; class 'food' only. The run disconnected during epoch 16 of 25 (free GPU quota). best.pt = epoch 14 (Ultralytics fitness), md5 3d0479c47bb279b13a48d3ae11e73504.",
+ "platform": "Google Colab (free), Tesla T4, Ultralytics 8.3.40",
+ "epochs": {
+  "12": {"box_map50": 0.706, "box_map50_95": 0.515, "mask_map50": 0.662, "mask_map50_95": 0.452},
+  "13": {"box_map50": 0.718, "box_map50_95": 0.533, "mask_map50": 0.683, "mask_map50_95": 0.472},
+  "14": {"box_p": 0.758, "box_r": 0.637, "box_map50": 0.737, "box_map50_95": 0.559, "mask_p": 0.754, "mask_r": 0.627, "mask_map50": 0.715, "mask_map50_95": 0.507},
+  "15": {"box_map50": 0.734, "box_map50_95": 0.552, "mask_map50": 0.702, "mask_map50_95": 0.488}
+ }
+}

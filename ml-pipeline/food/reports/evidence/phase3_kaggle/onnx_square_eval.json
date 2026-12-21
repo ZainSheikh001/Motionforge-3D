@@ -1,0 +1,7 @@
+{
+ "what": "Same food_detector_yolov8n_seg weights evaluated locally (Ultralytics 8.3.40, CPU) with a square 640x640 letterbox (rect=False, batch 1) = what the browser does. .pt and .onnx give identical numbers, so the export is exact.",
+ "desi_test": {"mask_map50": 0.9178, "mask_map50_95": 0.7152, "box_map50_95": 0.7731},
+ "roboflow_val": {"mask_map50": 0.9541, "mask_map50_95": 0.8229},
+ "kaggle_rect_batches_for_comparison": {"desi_test": {"mask_map50": 0.9939, "mask_map50_95": 0.7694}, "roboflow_val": {"mask_map50": 0.9599, "mask_map50_95": 0.8328}},
+ "food_count": "onnx_square_food_count.json (same as Kaggle: val 94.4 % exact, desi_test 85.7 % exact)"
+}

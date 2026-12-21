@@ -1,0 +1,52 @@
+== FoodData_Central_foundation_food_csv_2026-10-29
+  id                              name unit_name
+2047  Energy (Atwater General Factors)      KCAL
+2048 Energy (Atwater Specific Factors)      KCAL
+1003                           Protein         G
+1004                 Total lipid (fat)         G
+1005       Carbohydrate, by difference         G
+1008                            Energy      KCAL
+1062                            Energy        kJ
+1079              Fiber, total dietary         G
+  agricultural_acquisition: foods 810 | energy 1008: 0 | only Atwater 2047/2048 (no 1008): 0 | no energy at all: 810 | fiber 1079: 810
+  foundation_food: foods 498 | energy 1008: 135 | only Atwater 2047/2048 (no 1008): 295 | no energy at all: 68 | fiber 1079: 277
+  market_acquisition: foods 7607 | energy 1008: 0 | only Atwater 2047/2048 (no 1008): 0 | no energy at all: 7607 | fiber 1079: 0
+  sample_food: foods 4109 | energy 1008: 0 | only Atwater 2047/2048 (no 1008): 0 | no energy at all: 4109 | fiber 1079: 0
+  sub_sample_food: foods 88508 | energy 1008: 0 | only Atwater 2047/2048 (no 1008): 0 | no energy at all: 88508 | fiber 1079: 1493
+  food_portion rows: 10951 foods with portions: 2317
+== FoodData_Central_sr_legacy_food_csv_2018-04
+  id                              name unit_name
+2047  Energy (Atwater General Factors)      KCAL
+2048 Energy (Atwater Specific Factors)      KCAL
+1003                           Protein         G
+1004                 Total lipid (fat)         G
+1005       Carbohydrate, by difference         G
+1008                            Energy      KCAL
+1062                            Energy        kJ
+1079              Fiber, total dietary         G
+  sr_legacy_food: foods 7793 | energy 1008: 7793 | only Atwater 2047/2048 (no 1008): 0 | no energy at all: 0 | fiber 1079: 7231
+  food_portion rows: 14449 foods with portions: 7533
+== FoodData_Central_survey_food_csv_2024-10-31
+  id                              name unit_name
+2047  Energy (Atwater General Factors)      KCAL
+2048 Energy (Atwater Specific Factors)      KCAL
+1003                           Protein         G
+1004                 Total lipid (fat)         G
+1005       Carbohydrate, by difference         G
+1008                            Energy      KCAL
+1062                            Energy        kJ
+1079              Fiber, total dietary         G
+  survey_fndds_food: foods 5432 | energy 1008: 0 | only Atwater 2047/2048 (no 1008): 0 | no energy at all: 5432 | fiber 1079: 0
+  food_portion rows: 22046 foods with portions: 5395
+== FNDDS / Survey 2024-10-31: food_nutrient.nutrient_id holds the LEGACY nutrient_nbr, not nutrient.id
+  id  nutrient_nbr                        name unit_name
+1003         203.0                     Protein         G
+1004         204.0           Total lipid (fat)         G
+1005         205.0 Carbohydrate, by difference         G
+1008         208.0                      Energy      KCAL
+1079         291.0        Fiber, total dietary         G
+  nutrient_nbr 208: 5431 of 5431 foods
+  nutrient_nbr 203: 5431 of 5431 foods
+  nutrient_nbr 204: 5431 of 5431 foods
+  nutrient_nbr 205: 5431 of 5431 foods
+  nutrient_nbr 291: 5431 of 5431 foods

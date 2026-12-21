@@ -1,0 +1,12 @@
+  warnings.warn(
+source                 classes  images corrupt  dupW  dupX  size
+ecustfd                     40    2978       0    22     0  128.1 MB
+food101                     13   13000       0    11     0  651.0 MB
+kaggle_indian_food          80    4000       0     0   455  359.3 MB
+kaggle_izbaiman            211    7298       0    98  4002  390.6 MB
+khana                       29   65257       0  3824   129  3.3 GB
+nutrition5k                       3490       0    17     0  2.0 GB
+own_photos                           0       0     0     0  0 B
+own_weighed                          0       0     0     0  0 B
+web_images                  28    3009       0     0     0  809.4 MB
+web_images_rejected         28    1286       0    21   120  269.0 MB

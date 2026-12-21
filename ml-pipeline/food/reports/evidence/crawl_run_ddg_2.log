@@ -1,0 +1,75 @@
+[skip] nihari: 186 images already
+[skip] haleem: 152 images already
+[skip] chicken_karahi: 171 images already
+[skip] chapli_kabab: 169 images already
+[skip] halwa_puri: 160 images already
+[skip] pulao: 151 images already
+[skip] sajji: 156 images already
+[skip] paya: 159 images already
+[skip] peshawari_kahwa: 187 images already
+  plain_rice: 'plain rice' -> 9 new urls
+  plain_rice: 'plain rice Pakistani food' -> 4 new urls
+  plain_rice: 'boiled rice' -> 9 new urls
+  plain_rice: 'steamed rice' -> 7 new urls
+  plain_rice: 'سادہ چاول' -> 17 new urls
+[plain_rice] saved 42, 178 images in incoming
+  qorma: 'qorma' -> 3 new urls
+  qorma: 'qorma Pakistani food' -> 2 new urls
+  qorma: 'korma' -> 1 new urls
+  qorma: 'chicken qorma' -> 14 new urls
+  qorma: 'قورمہ' -> 5 new urls
+[qorma] saved 13, 161 images in incoming
+  daal_chana: 'daal chana' -> 14 new urls
+  daal_chana: 'daal chana Pakistani food' -> 3 new urls
+  daal_chana: 'chana dal' -> 1 new urls
+  daal_chana: 'chane ki daal' -> 7 new urls
+  daal_chana: 'دال چنا' -> 5 new urls
+[daal_chana] saved 25, 159 images in incoming
+[skip] daal_mash: 150 images already
+[skip] saag: 153 images already
+  chana_chaat: 'chana chaat' -> 35 new urls
+  chana_chaat: 'chana chaat Pakistani food' -> 31 new urls
+  chana_chaat: 'chaat' -> 34 new urls
+  chana_chaat: 'chole chaat' -> 33 new urls
+    search error (DDGSException); retry
+  chana_chaat: 'چنا چاٹ' -> 35 new urls
+[chana_chaat] saved 160, 160 images in incoming
+  fried_egg: 'fried egg' -> 35 new urls
+  fried_egg: 'fried egg Pakistani food' -> 35 new urls
+  fried_egg: 'anda fry' -> 35 new urls
+  fried_egg: 'egg fry' -> 28 new urls
+  fried_egg: 'فرائی انڈا' -> 35 new urls
+[fried_egg] saved 160, 160 images in incoming
+  boiled_egg: 'boiled egg' -> 35 new urls
+  boiled_egg: 'boiled egg Pakistani food' -> 34 new urls
+  boiled_egg: 'anda' -> 31 new urls
+  boiled_egg: 'ubla anda' -> 35 new urls
+  boiled_egg: 'ابلا انڈا' -> 32 new urls
+[boiled_egg] saved 141, 141 images in incoming
+  yogurt_raita: 'yogurt raita' -> 35 new urls
+  yogurt_raita: 'yogurt raita Pakistani food' -> 35 new urls
+  yogurt_raita: 'dahi' -> 33 new urls
+  yogurt_raita: 'raita' -> 28 new urls
+  yogurt_raita: 'دہی' -> 35 new urls
+[yogurt_raita] saved 158, 158 images in incoming
+  banana: 'banana' -> 35 new urls
+  banana: 'banana Pakistani food' -> 35 new urls
+  banana: 'kela' -> 35 new urls
+  banana: 'کیلا' -> 33 new urls
+[banana] saved 125, 125 images in incoming
+  apple: 'apple' -> 35 new urls
+  apple: 'apple Pakistani food' -> 35 new urls
+  apple: 'saib' -> 34 new urls
+  apple: 'سیب' -> 35 new urls
+[apple] saved 129, 129 images in incoming
+  mango: 'mango' -> 34 new urls
+  mango: 'mango Pakistani food' -> 35 new urls
+  mango: 'aam' -> 35 new urls
+  mango: 'آم' -> 35 new urls
+[mango] saved 130, 130 images in incoming
+  tea: 'tea' -> 34 new urls
+  tea: 'tea Pakistani food' -> 35 new urls
+  tea: 'chai' -> 34 new urls
+  tea: 'doodh patti' -> 34 new urls
+  tea: 'چائے' -> 35 new urls
+[tea] saved 169, 169 images in incoming

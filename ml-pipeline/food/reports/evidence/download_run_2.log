@@ -1,0 +1,140 @@
+free disk: 6.0 GB
+[ecustfd] ECUSTFD (resized)
+  GET https://github.com/liang-yc/ecustfd-resized-/archive/refs/heads/master.zip
+    extracting ecustfd-resized-master.zip
+  -> downloaded 128.1 MB 
+[khana] Khana (South Asian dishes)
+    khana kept 5000 / seen 16510
+    khana kept 10000 / seen 36125
+    khana kept 15000 / seen 45608
+    khana kept 20000 / seen 61832
+    khana kept 25000 / seen 72500
+    khana kept 30000 / seen 77500
+    khana kept 35000 / seen 98005
+    khana kept 40000 / seen 103005
+    khana kept 45000 / seen 115838
+    khana kept 50000 / seen 123291
+    khana kept 55000 / seen 128291
+    khana kept 60000 / seen 137235
+    khana kept 65000 / seen 142235
+  -> downloaded 3.3 GB streamed dataset.tar.gz; kept 65258 of 148153 archive entries (29 dishes on our list)
+[food101] Food-101 (subset: 13 classes)
+  shard data/train-00000-of-00008.parquet (466.9 MB)
+    _shard.parquet: 81.0 MB / 466.9 MB
+    _shard.parquet: 136.0 MB / 466.9 MB
+    _shard.parquet: 200.0 MB / 466.9 MB
+    _shard.parquet: 245.0 MB / 466.9 MB
+    _shard.parquet: 288.0 MB / 466.9 MB
+    _shard.parquet: 316.0 MB / 466.9 MB
+    _shard.parquet: 344.0 MB / 466.9 MB
+    _shard.parquet: 401.0 MB / 466.9 MB
+    _shard.parquet: 459.0 MB / 466.9 MB
+  shard data/train-00001-of-00008.parquet (442.7 MB)
+    _shard.parquet: 42.0 MB / 442.7 MB
+    _shard.parquet: 87.0 MB / 442.7 MB
+    _shard.parquet: 138.0 MB / 442.7 MB
+    _shard.parquet: 181.0 MB / 442.7 MB
+    _shard.parquet: 245.0 MB / 442.7 MB
+    _shard.parquet: 296.0 MB / 442.7 MB
+    _shard.parquet: 346.0 MB / 442.7 MB
+    _shard.parquet: 406.0 MB / 442.7 MB
+  shard data/train-00002-of-00008.parquet (450.3 MB)
+    _shard.parquet: 44.0 MB / 450.3 MB
+    _shard.parquet: 85.0 MB / 450.3 MB
+    _shard.parquet: 122.0 MB / 450.3 MB
+    _shard.parquet: 158.0 MB / 450.3 MB
+    _shard.parquet: 189.0 MB / 450.3 MB
+    _shard.parquet: 215.0 MB / 450.3 MB
+    _shard.parquet: 258.0 MB / 450.3 MB
+    _shard.parquet: 305.0 MB / 450.3 MB
+    _shard.parquet: 338.0 MB / 450.3 MB
+    _shard.parquet: 369.0 MB / 450.3 MB
+    _shard.parquet: 405.0 MB / 450.3 MB
+    _shard.parquet: 416.0 MB / 450.3 MB
+    _shard.parquet: 447.0 MB / 450.3 MB
+  shard data/train-00003-of-00008.parquet (442.2 MB)
+    _shard.parquet: 9.0 MB / 442.2 MB
+    _shard.parquet: 31.0 MB / 442.2 MB
+    _shard.parquet: 80.0 MB / 442.2 MB
+    _shard.parquet: 138.0 MB / 442.2 MB
+    _shard.parquet: 145.0 MB / 442.2 MB
+    _shard.parquet: 164.0 MB / 442.2 MB
+    _shard.parquet: 198.0 MB / 442.2 MB
+    _shard.parquet: 247.0 MB / 442.2 MB
+    _shard.parquet: 300.0 MB / 442.2 MB
+    _shard.parquet: 342.0 MB / 442.2 MB
+    _shard.parquet: 370.0 MB / 442.2 MB
+    _shard.parquet: 403.0 MB / 442.2 MB
+  shard data/train-00004-of-00008.parquet (453.1 MB)
+    _shard.parquet: 55.0 MB / 453.1 MB
+    _shard.parquet: 98.0 MB / 453.1 MB
+    _shard.parquet: 136.0 MB / 453.1 MB
+    _shard.parquet: 203.0 MB / 453.1 MB
+    _shard.parquet: 255.0 MB / 453.1 MB
+    _shard.parquet: 299.0 MB / 453.1 MB
+    _shard.parquet: 327.0 MB / 453.1 MB
+    _shard.parquet: 379.0 MB / 453.1 MB
+    _shard.parquet: 439.0 MB / 453.1 MB
+  shard data/train-00005-of-00008.parquet (448.1 MB)
+    _shard.parquet: 46.0 MB / 448.1 MB
+    _shard.parquet: 53.0 MB / 448.1 MB
+    _shard.parquet: 65.0 MB / 448.1 MB
+    _shard.parquet: 109.0 MB / 448.1 MB
+    _shard.parquet: 169.0 MB / 448.1 MB
+    _shard.parquet: 219.0 MB / 448.1 MB
+    _shard.parquet: 281.0 MB / 448.1 MB
+    _shard.parquet: 325.0 MB / 448.1 MB
+    _shard.parquet: 392.0 MB / 448.1 MB
+    _shard.parquet: 443.0 MB / 448.1 MB
+  shard data/train-00006-of-00008.parquet (456.1 MB)
+    _shard.parquet: 43.0 MB / 456.1 MB
+    _shard.parquet: 66.0 MB / 456.1 MB
+    _shard.parquet: 129.0 MB / 456.1 MB
+    _shard.parquet: 184.0 MB / 456.1 MB
+    _shard.parquet: 245.0 MB / 456.1 MB
+    _shard.parquet: 297.0 MB / 456.1 MB
+    _shard.parquet: 353.0 MB / 456.1 MB
+    _shard.parquet: 397.0 MB / 456.1 MB
+    _shard.parquet: 452.0 MB / 456.1 MB
+  shard data/train-00007-of-00008.parquet (463.2 MB)
+    _shard.parquet: 51.0 MB / 463.2 MB
+    _shard.parquet: 112.0 MB / 463.2 MB
+    _shard.parquet: 127.0 MB / 463.2 MB
+    _shard.parquet: 135.0 MB / 463.2 MB
+    _shard.parquet: 159.0 MB / 463.2 MB
+    _shard.parquet: 201.0 MB / 463.2 MB
+    _shard.parquet: 214.0 MB / 463.2 MB
+    _shard.parquet: 249.0 MB / 463.2 MB
+    _shard.parquet: 304.0 MB / 463.2 MB
+    _shard.parquet: 366.0 MB / 463.2 MB
+    _shard.parquet: 428.0 MB / 463.2 MB
+  shard data/validation-00000-of-00003.parquet (403.1 MB)
+    _shard.parquet: 54.0 MB / 403.1 MB
+    _shard.parquet: 83.0 MB / 403.1 MB
+    _shard.parquet: 122.0 MB / 403.1 MB
+    _shard.parquet: 163.0 MB / 403.1 MB
+    _shard.parquet: 195.0 MB / 403.1 MB
+    _shard.parquet: 241.0 MB / 403.1 MB
+    _shard.parquet: 296.0 MB / 403.1 MB
+    _shard.parquet: 332.0 MB / 403.1 MB
+    _shard.parquet: 350.0 MB / 403.1 MB
+    _shard.parquet: 376.0 MB / 403.1 MB
+  shard data/validation-00001-of-00003.parquet (394.0 MB)
+    _shard.parquet: 55.0 MB / 394.0 MB
+    _shard.parquet: 86.0 MB / 394.0 MB
+    _shard.parquet: 144.0 MB / 394.0 MB
+    _shard.parquet: 191.0 MB / 394.0 MB
+    _shard.parquet: 251.0 MB / 394.0 MB
+    _shard.parquet: 307.0 MB / 394.0 MB
+    _shard.parquet: 355.0 MB / 394.0 MB
+  shard data/validation-00002-of-00003.parquet (405.9 MB)
+    _shard.parquet: 30.0 MB / 405.9 MB
+    _shard.parquet: 86.0 MB / 405.9 MB
+    _shard.parquet: 145.0 MB / 405.9 MB
+    _shard.parquet: 205.0 MB / 405.9 MB
+    _shard.parquet: 259.0 MB / 405.9 MB
+    _shard.parquet: 321.0 MB / 405.9 MB
+    _shard.parquet: 350.0 MB / 405.9 MB
+    _shard.parquet: 374.0 MB / 405.9 MB
+  -> downloaded 651.0 MB subset 13 classes of 101 from HF parquet
+free disk now: 3.2 GB

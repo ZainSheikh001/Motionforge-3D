@@ -1,0 +1,67 @@
+{
+ "images": 812,
+ "removed_duplicates_within_roboflow": 36,
+ "kept": 776,
+ "duplicates_of_other_datasets": 422,
+ "duplicates_by_source": {
+  "food101": 62,
+  "ecustfd": 333,
+  "kaggle_indian_food": 17,
+  "kaggle_izbaiman": 17,
+  "khana": 10,
+  "web_images": 3
+ },
+ "split_images": {
+  "train": 619,
+  "val": 108,
+  "desi_test": 49
+ },
+ "annotations_by_split": {
+  "desi_test": {
+   "Biryani": 24,
+   "Jalebi": 7,
+   "Channey": 8,
+   "Samosa": 7,
+   "Qourma": 6,
+   "Coin": 4
+  },
+  "train": {
+   "Samosa": 123,
+   "Biryani": 33,
+   "Roti": 20,
+   "Apple": 231,
+   "Coin": 282,
+   "Banana": 139,
+   "Channey": 11,
+   "Qourma": 8,
+   "Guava": 31,
+   "Pizza": 17,
+   "Burger": 13,
+   "Orange": 45,
+   "Jalebi": 16,
+   "Fries": 16
+  },
+  "val": {
+   "Banana": 28,
+   "Coin": 54,
+   "Samosa": 21,
+   "Apple": 41,
+   "Biryani": 6,
+   "Guava": 5,
+   "Pizza": 3,
+   "Fries": 3,
+   "Roti": 4,
+   "Channey": 2,
+   "Jalebi": 2,
+   "Burger": 2,
+   "Qourma": 1,
+   "Orange": 19
+  }
+ },
+ "desi_images_total": 209,
+ "desi_images_duplicate_of_other": 89,
+ "detector_classes": {
+  "0": "food (all food classes)",
+  "1": "reference (Coin)"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "val": {
+  "images": 108,
+  "exact_count_accuracy": 0.9444444444444444,
+  "within_one": 0.9814814814814815,
+  "count_mae": 0.07407407407407407,
+  "true_total": 137,
+  "predicted_total": 141
+ },
+ "desi_test": {
+  "images": 49,
+  "exact_count_accuracy": 0.8571428571428571,
+  "within_one": 0.9183673469387755,
+  "count_mae": 0.24489795918367346,
+  "true_total": 52,
+  "predicted_total": 64
+ }
+}

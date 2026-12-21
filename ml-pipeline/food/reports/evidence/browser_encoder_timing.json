@@ -1,0 +1,55 @@
+{
+ "clip_q4_wasm": {
+  "rounds": 3,
+  "median_ms_per_round": [
+   168.8,
+   181.0,
+   174.4
+  ],
+  "median_ms": 174.4,
+  "p90_ms": 192.8,
+  "first_load_s": 26.3,
+  "cached_load_s": 0.26
+ },
+ "siglip_q4_wasm": {
+  "rounds": 3,
+  "median_ms_per_round": [
+   453.0,
+   449.0,
+   462.1
+  ],
+  "median_ms": 453.0,
+  "p90_ms": 485.0,
+  "first_load_s": 27.1,
+  "cached_load_s": 0.3
+ },
+ "ratio_siglip_over_clip_wasm": 2.6,
+ "clip_q4_webgpu": {
+  "rounds": 3,
+  "median_ms_per_round": [
+   59.1,
+   59.1,
+   57.7
+  ],
+  "median_ms": 59.1,
+  "p90_ms": 62.3,
+  "first_load_s": 25.0,
+  "cached_load_s": 0.48
+ },
+ "siglip_q4_webgpu": {
+  "rounds": 3,
+  "median_ms_per_round": [
+   181.9,
+   182.6,
+   179.8
+  ],
+  "median_ms": 181.9,
+  "p90_ms": 189.1,
+  "first_load_s": 19.0,
+  "cached_load_s": 0.5
+ },
+ "ratio_siglip_over_clip_webgpu": 3.08,
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+ "cores": 12,
+ "setup": "30 food crops from the Roboflow desi_test labels (same crops for both); 3 warm-up runs not timed; time = preprocessing + encoder per crop; 3 alternating rounds; headless Chrome via Playwright 1.48.2, Transformers.js 3.5.1, cross-origin isolated (multi-threaded WASM); laptop RTX 2050 for WebGPU"
+}

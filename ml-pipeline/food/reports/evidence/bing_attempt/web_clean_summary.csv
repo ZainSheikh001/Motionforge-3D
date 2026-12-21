@@ -1,0 +1,10 @@
+dish,crawled,kept,rejected,kept_total,clip_junk,clip_other_dish,clip_low_confidence,duplicate,small,corrupt
+chapli_kabab,149,6,143,6,89,46,8,0,0,0
+chicken_karahi,172,1,171,1,94,75,2,0,0,0
+haleem,127,5,122,5,73,37,12,0,0,0
+halwa_puri,165,0,165,0,84,81,0,0,0,0
+nihari,176,32,144,32,70,66,8,0,0,0
+paya,156,1,155,1,94,57,4,0,0,0
+peshawari_kahwa,197,7,190,7,73,93,15,9,0,0
+pulao,158,1,157,1,85,44,0,28,0,0
+sajji,125,46,79,46,32,5,13,29,0,0

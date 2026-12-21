@@ -1,0 +1,414 @@
+{
+  "thresholds": {
+    "push_up": {
+      "pushup_hip_pike": -0.23479999999999998,
+      "pushup_knees_bent": 152.3586,
+      "elbow_flare": 76.2537
+    },
+    "abs": {
+      "side_bend_forward_lean": 53.01859999999999,
+      "side_bend_arm_drift": 48.70779,
+      "side_bend_over_bend": 45.47338
+    },
+    "back": {
+      "row_too_upright": 15.9512,
+      "row_torso_too_low": 99.10383999999999,
+      "row_torso_swing": -46.39344
+    },
+    "squat": {
+      "squat_shallow": 101.49698000000001,
+      "squat_hips_high": 106.61371,
+      "squat_knee_valgus": -0.02560999999999996,
+      "squat_forward_lean": 70.89408,
+      "squat_heel_lift": 0.17361000000000001,
+      "squat_asymmetry": 29.725470000000005
+    },
+    "bicep_curl": {
+      "curl_partial": 112.50866,
+      "curl_upper_arm_swing": 33.34029999999999,
+      "curl_elbow_flare": 23.917319999999982,
+      "curl_elbow_drift": 0.20877999999999997,
+      "curl_body_swing": 11.868419999999995,
+      "curl_shrug": -0.09555999999999991,
+      "curl_hips_moving": 11.228719999999987,
+      "curl_knees_moving": 7.244419999999989
+    },
+    "shoulder": {
+      "press_partial": 144.20072,
+      "press_elbow_flare": 30.82318000000001,
+      "press_back_arch": 28.369350000000004,
+      "press_shrug": -0.226,
+      "press_uneven_arms": 55.132210000000036,
+      "press_leg_drive": 13.838480000000011
+    }
+  },
+  "cv": {
+    "push_up": {
+      "reps": 1484,
+      "videos": 142,
+      "per_rule": {
+        "pushup_hip_pike": {
+          "good": 0.02207505518763797,
+          "bad": 0.0847750865051903,
+          "auc_rep": 0.620687152928955,
+          "auc_video": 0.6287698412698413,
+          "advisory": false
+        },
+        "pushup_knees_bent": {
+          "good": 0.02207505518763797,
+          "bad": 0.07439446366782007,
+          "auc_rep": 0.5194178372556658,
+          "auc_video": 0.5345238095238095,
+          "advisory": true
+        },
+        "elbow_flare": {
+          "good": 0.029801324503311258,
+          "bad": 0.09342560553633218,
+          "auc_rep": 0.6234942749986633,
+          "auc_video": 0.6484126984126984,
+          "advisory": false
+        }
+      },
+      "any_rule": {
+        "good_reps_flagged": 0.06512141280353201,
+        "bad_reps_flagged": 0.1643598615916955
+      },
+      "videos_25pct_flagged": {
+        "good": 0.1111111111111111,
+        "bad": 0.21428571428571427
+      },
+      "per_view": {
+        "diagonal": {
+          "good_reps_flagged": 0.0035971223021582736,
+          "bad_reps_flagged": 0.025380710659898477
+        },
+        "front": {
+          "good_reps_flagged": 0.14984709480122324,
+          "bad_reps_flagged": 0.3391304347826087
+        },
+        "side": {
+          "good_reps_flagged": 0.029900332225913623,
+          "bad_reps_flagged": 0.07947019867549669
+        }
+      }
+    },
+    "abs": {
+      "reps": 1387,
+      "videos": 100,
+      "per_rule": {
+        "side_bend_forward_lean": {
+          "good": 0.04093567251461988,
+          "bad": 0.22048364153627312,
+          "auc_rep": 0.6448678595493,
+          "auc_video": 0.6634,
+          "advisory": false
+        },
+        "side_bend_arm_drift": {
+          "good": 0.038011695906432746,
+          "bad": 0.19203413940256045,
+          "auc_rep": 0.654451889562693,
+          "auc_video": 0.6598,
+          "advisory": false
+        },
+        "side_bend_over_bend": {
+          "good": 0.04093567251461988,
+          "bad": 0.15220483641536273,
+          "auc_rep": 0.5275261410995483,
+          "auc_video": 0.5294,
+          "advisory": true
+        }
+      },
+      "any_rule": {
+        "good_reps_flagged": 0.07456140350877193,
+        "bad_reps_flagged": 0.2773826458036984
+      },
+      "videos_25pct_flagged": {
+        "good": 0.1,
+        "bad": 0.36
+      },
+      "per_view": {
+        "diagonal": {
+          "good_reps_flagged": 0.08108108108108109,
+          "bad_reps_flagged": 0.30484330484330485
+        },
+        "front": {
+          "good_reps_flagged": 0.06837606837606838,
+          "bad_reps_flagged": 0.25
+        }
+      }
+    },
+    "back": {
+      "reps": 1875,
+      "videos": 133,
+      "per_rule": {
+        "row_too_upright": {
+          "good": 0.03351351351351351,
+          "bad": 0.10210526315789474,
+          "auc_rep": 0.4951834992887625,
+          "auc_video": 0.47101449275362317,
+          "advisory": true
+        },
+        "row_torso_too_low": {
+          "good": 0.03027027027027027,
+          "bad": 0.23578947368421052,
+          "auc_rep": 0.6247715504978663,
+          "auc_video": 0.641983695652174,
+          "advisory": false
+        },
+        "row_torso_swing": {
+          "good": 0.022702702702702703,
+          "bad": 0.14526315789473684,
+          "auc_rep": 0.6118349928876244,
+          "auc_video": 0.6435688405797102,
+          "advisory": false
+        }
+      },
+      "any_rule": {
+        "good_reps_flagged": 0.0745945945945946,
+        "bad_reps_flagged": 0.36
+      },
+      "videos_25pct_flagged": {
+        "good": 0.11594202898550725,
+        "bad": 0.40625
+      },
+      "per_view": {
+        "diagonal": {
+          "good_reps_flagged": 0.08235294117647059,
+          "bad_reps_flagged": 0.3633720930232558
+        },
+        "front": {
+          "good_reps_flagged": 0.1016260162601626,
+          "bad_reps_flagged": 0.41379310344827586
+        },
+        "side": {
+          "good_reps_flagged": 0.0471976401179941,
+          "bad_reps_flagged": 0.3159420289855073
+        }
+      }
+    },
+    "squat": {
+      "reps": 2063,
+      "videos": 149,
+      "per_rule": {
+        "squat_shallow": {
+          "good": 0.03155818540433925,
+          "bad": 0.19161105815061963,
+          "auc_rep": 0.6135109421389395,
+          "auc_video": 0.5914414414414415,
+          "advisory": true
+        },
+        "squat_hips_high": {
+          "good": 0.03353057199211045,
+          "bad": 0.2163965681601525,
+          "auc_rep": 0.6541192607592843,
+          "auc_video": 0.653063063063063,
+          "advisory": false
+        },
+        "squat_knee_valgus": {
+          "good": 0.03944773175542406,
+          "bad": 0.05052430886558627,
+          "auc_rep": 0.5165904223614863,
+          "auc_video": 0.47468468468468467,
+          "advisory": true
+        },
+        "squat_forward_lean": {
+          "good": 0.03254437869822485,
+          "bad": 0.047664442326024785,
+          "auc_rep": 0.4542059404749145,
+          "auc_video": 0.466036036036036,
+          "advisory": true
+        },
+        "squat_heel_lift": {
+          "good": 0.03648915187376726,
+          "bad": 0.0877025738798856,
+          "auc_rep": 0.5249373405309462,
+          "auc_video": 0.5325225225225225,
+          "advisory": true
+        },
+        "squat_asymmetry": {
+          "good": 0.03353057199211045,
+          "bad": 0.03145853193517636,
+          "auc_rep": 0.4762627316708127,
+          "auc_video": 0.48423423423423423,
+          "advisory": true
+        }
+      },
+      "any_rule": {
+        "good_reps_flagged": 0.17455621301775148,
+        "bad_reps_flagged": 0.4690181124880839
+      },
+      "videos_25pct_flagged": {
+        "good": 0.25675675675675674,
+        "bad": 0.56
+      },
+      "per_view": {
+        "diagonal": {
+          "good_reps_flagged": 0.20178041543026706,
+          "bad_reps_flagged": 0.5236768802228412
+        },
+        "front": {
+          "good_reps_flagged": 0.13823529411764707,
+          "bad_reps_flagged": 0.4819277108433735
+        },
+        "side": {
+          "good_reps_flagged": 0.18397626112759644,
+          "bad_reps_flagged": 0.4022346368715084
+        }
+      }
+    },
+    "bicep_curl": {
+      "reps": 2151,
+      "videos": 149,
+      "per_rule": {
+        "curl_partial": {
+          "good": 0.03076923076923077,
+          "bad": 0.07738095238095238,
+          "auc_rep": 0.6359174952032095,
+          "auc_video": 0.6817117117117117,
+          "advisory": false
+        },
+        "curl_upper_arm_swing": {
+          "good": 0.035897435897435895,
+          "bad": 0.09183673469387756,
+          "auc_rep": 0.4905193615907901,
+          "auc_video": 0.4921621621621622,
+          "advisory": true
+        },
+        "curl_elbow_flare": {
+          "good": 0.035897435897435895,
+          "bad": 0.039965986394557826,
+          "auc_rep": 0.5326949241234955,
+          "auc_video": 0.5568468468468468,
+          "advisory": true
+        },
+        "curl_elbow_drift": {
+          "good": 0.036923076923076927,
+          "bad": 0.05612244897959184,
+          "auc_rep": 0.48859846502703647,
+          "auc_video": 0.4905405405405405,
+          "advisory": true
+        },
+        "curl_body_swing": {
+          "good": 0.033846153846153845,
+          "bad": 0.0391156462585034,
+          "auc_rep": 0.5651953601953602,
+          "auc_video": 0.5554054054054054,
+          "advisory": true
+        },
+        "curl_shrug": {
+          "good": 0.03282051282051282,
+          "bad": 0.04251700680272109,
+          "auc_rep": 0.5281305599162742,
+          "auc_video": 0.5617117117117117,
+          "advisory": true
+        },
+        "curl_hips_moving": {
+          "good": 0.03487179487179487,
+          "bad": 0.039965986394557826,
+          "auc_rep": 0.5408110936682365,
+          "auc_video": 0.5723423423423424,
+          "advisory": true
+        },
+        "curl_knees_moving": {
+          "good": 0.041025641025641026,
+          "bad": 0.031462585034013606,
+          "auc_rep": 0.5323770277341706,
+          "auc_video": 0.5624324324324323,
+          "advisory": true
+        }
+      },
+      "any_rule": {
+        "good_reps_flagged": 0.2276923076923077,
+        "bad_reps_flagged": 0.2950680272108844
+      },
+      "videos_25pct_flagged": {
+        "good": 0.4189189189189189,
+        "bad": 0.49333333333333335
+      },
+      "per_view": {
+        "diagonal": {
+          "good_reps_flagged": 0.24127906976744187,
+          "bad_reps_flagged": 0.26968973747016706
+        },
+        "front": {
+          "good_reps_flagged": 0.2346368715083799,
+          "bad_reps_flagged": 0.31363636363636366
+        },
+        "side": {
+          "good_reps_flagged": 0.20146520146520147,
+          "bad_reps_flagged": 0.3028391167192429
+        }
+      }
+    },
+    "shoulder": {
+      "reps": 1441,
+      "videos": 134,
+      "per_rule": {
+        "press_partial": {
+          "good": 0.03418803418803419,
+          "bad": 0.10284167794316644,
+          "auc_rep": 0.6130107676115796,
+          "auc_video": 0.6055914457562931,
+          "advisory": false
+        },
+        "press_elbow_flare": {
+          "good": 0.03561253561253561,
+          "bad": 0.2354533152909337,
+          "auc_rep": 0.6354269070777867,
+          "auc_video": 0.6047003787034975,
+          "advisory": false
+        },
+        "press_back_arch": {
+          "good": 0.039886039886039885,
+          "bad": 0.05277401894451962,
+          "auc_rep": 0.49930027873194316,
+          "auc_video": 0.4824014257072845,
+          "advisory": true
+        },
+        "press_shrug": {
+          "good": 0.03418803418803419,
+          "bad": 0.029769959404600813,
+          "auc_rep": 0.45301265666624263,
+          "auc_video": 0.44809534417464914,
+          "advisory": true
+        },
+        "press_uneven_arms": {
+          "good": 0.03418803418803419,
+          "bad": 0.02165087956698241,
+          "auc_rep": 0.5277931986321702,
+          "auc_video": 0.5327467141902429,
+          "advisory": true
+        },
+        "press_leg_drive": {
+          "good": 0.042735042735042736,
+          "bad": 0.037889039242219216,
+          "auc_rep": 0.5056035529648519,
+          "auc_video": 0.49866339942080645,
+          "advisory": true
+        }
+      },
+      "any_rule": {
+        "good_reps_flagged": 0.17236467236467237,
+        "bad_reps_flagged": 0.38565629228687415
+      },
+      "videos_25pct_flagged": {
+        "good": 0.23880597014925373,
+        "bad": 0.47761194029850745
+      },
+      "per_view": {
+        "diagonal": {
+          "good_reps_flagged": 0.07849829351535836,
+          "bad_reps_flagged": 0.32507739938080493
+        },
+        "front": {
+          "good_reps_flagged": 0.1782178217821782,
+          "bad_reps_flagged": 0.459375
+        },
+        "side": {
+          "good_reps_flagged": 0.41509433962264153,
+          "bad_reps_flagged": 0.34375
+        }
+      }
+    }
+  }
+}

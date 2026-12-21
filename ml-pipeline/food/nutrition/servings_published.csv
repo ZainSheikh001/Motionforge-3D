@@ -1,0 +1,38 @@
+food_id,unit,grams,source,url,note
+chicken_biryani,plate,100,Pakistan Dietary Guidelines for Better Nutrition 2019 (PDGN) p.48 sample-menu note,https://faolex.fao.org/docs/pdf/pak191272.pdf,"""1 plate pulao or dal or vegetables (100 g cooked food)"" - pulao plate applied to biryani"
+chicken_biryani,plate,245,USDA FNDDS 2706538 Biryani with chicken,https://fdc.nal.usda.gov/food-details/2706538/portions,"""Quantity not specified"" portion"
+pulao,plate,100,PDGN 2019 p.48,https://faolex.fao.org/docs/pdf/pak191272.pdf,"""1 plate pulao ... (100 g cooked food)"""
+pulao,plate,155,USDA FNDDS 2709077 Rice pilaf,https://fdc.nal.usda.gov/food-details/2709077/portions,"""Quantity not specified"" portion"
+plain_rice,plate,100,PDGN 2019 p.48,https://faolex.fao.org/docs/pdf/pak191272.pdf,pulao plate (100 g cooked) applied to plain rice
+plain_rice,plate,118,USDA FNDDS 2708408 Rice white cooked,https://fdc.nal.usda.gov/food-details/2708408/portions,"""Quantity not specified"" portion"
+daal_chana,bowl,100,PDGN 2019 p.48,https://faolex.fao.org/docs/pdf/pak191272.pdf,"""1 plate ... dal (100 g cooked food)"""
+daal_chana,bowl,250,PDGN 2019 p.48,https://faolex.fao.org/docs/pdf/pak191272.pdf,"""1 Cup = 250 ml"" at 1 g/ml (assumption)"
+daal_chana,bowl,240,USDA FNDDS 2707427 Dal,https://fdc.nal.usda.gov/food-details/2707427/portions,"""Quantity not specified"" portion"
+CURRY_BOWL,bowl,250,PDGN 2019 p.48,https://faolex.fao.org/docs/pdf/pak191272.pdf,"""1 Cup = 250 ml"" at 1 g/ml (assumption); applies to nihari / haleem / chicken_karahi / qorma"
+CURRY_BOWL,bowl,240,USDA FNDDS 2706437 Chicken curry,https://fdc.nal.usda.gov/food-details/2706437/portions,"""Quantity not specified"" portion"
+kheer,cup,250,PDGN 2019 p.41-48 (milk group: 1 cup kheer = 1 serving),https://faolex.fao.org/docs/pdf/pak191272.pdf,"""1 cup of kheer"" with ""1 Cup = 250 ml"" at 1 g/ml (assumption)"
+halwa_gajar,serving,100,Clearcals gajar ka halwa,https://clearcals.com/recipes/gajar-ka-halwa,"""one small cup"" 100 g"
+halwa_gajar,serving,200,FatSecret India gajar halwa,https://www.fatsecret.co.in/calories-nutrition/generic/gajar-halwa,1 serving 200 g
+halwa_gajar,serving,237.8,SnapCalorie gajar halwa,https://www.snapcalorie.com/recipes/gajar_halwa.html,1 serving 237.8 g
+halwa_suji,serving,200,FatSecret sooji halwa,https://fatsecret.com.sg/calories-nutrition/generic/sooji-halwa,common serving 200 g
+halwa_suji,serving,98.8,Clearcals sooji da halwa,https://clearcals.com/recipes/sooji-da-halwa,small cup 98.8 g
+halwa_suji,serving,278.1,SnapCalorie sooji halwa,https://www.snapcalorie.com/recipes/sooji_halwa.html,1 serving 278.1 g
+gulab_jamun,piece,25,Tarla Dalal,https://tarladalal.com/calories-for-gulab-jamun-2854,one gulab jamun 25 g
+gulab_jamun,piece,55,MTR Gulab Jamun (product label),https://www.qfc.com/p/mtr-gulab-jamun-1-kg-35-27-oz-/0084096500232,serving size 55 g (1 gulab jamun)
+gulab_jamun,piece,80,FatSecret Nanak gulab jamun,https://foods.fatsecret.com/calories-nutrition/nanak/gulabjamun,1 piece 80 g
+jalebi,piece,55,Fitia jalebi,https://fitia.app/en/calories-nutritional-information/jalebi-51918/,1 piece 55 g
+jalebi,piece,30,Clearcals jalebi,https://clearcals.com/recipes/jalebi,small piece 30 g
+seekh_kabab,piece,51.8,Olive Magazine 'Indian takeaway' seekh kebabs x USDA cooking yield,https://www.olivemagazine.com/recipes/meat-and-poultry/indian-takeaway-seekh-kebabs/,"450 g lamb mince makes 6 = 75 g raw; x 0.690 (USDA SR 172544 lamb ground broiled: 313 g cooked from 1 lb = 453.6 g raw)"
+seekh_kabab,piece,71,Shahnawaz lamb seekh kebab (product),https://android.fatsecret.com/calories-nutrition/shahnawaz/lamb-seekh-kebab,1 kebab 71 g
+seekh_kabab,piece,30,Clearcals mutton seekh kebab,https://clearcals.com/recipes/mutton-seekh-kebab,small piece 30 g
+seekh_kabab,piece,160,FatSecret UK seekh kebab,https://www.fatsecret.co.uk/calories-nutrition/generic/seekh-kebab?frc=True,1 serving 160 g
+chapli_kabab,piece,141,greatcurryrecipes.net beef chapli kebab x USDA cooking yield,https://greatcurryrecipes.net/2021/08/31/beef-chapli-kebab/,"800 g mince + 200 g marrow makes 5 = 200 g raw; x 0.705 (USDA SR 174032 / 174033 85% lean patty broiled 77 g / pan-broiled 83 g from 113.4 g raw, mean yield)"
+chapli_kabab,piece,85,USDA FNDDS 2705855 Beef ground patty,https://fdc.nal.usda.gov/food-details/2705855/portions,"""1 patty, NFS"" 85 g"
+shami_kabab,piece,69.5,Indian Healthy Recipes shami kabab,https://www.indianhealthyrecipes.com/wprm_print/shami-kabab-shami-kebab,"450 g meat + 75 g chana dal + 1 small onion (70 g, USDA) + 2 eggs (100 g, USDA) = 695 g, divided into 10; mixture is pre-cooked so no frying yield applied"
+sajji,piece,140,USDA FNDDS 2705986 Chicken leg rotisserie skin eaten,https://fdc.nal.usda.gov/food-details/2705986/portions,"""1 leg quarter (yield after cooking, bone removed)"" 140 g; sajji served as quarter chicken"
+orange,piece,154,USDA FNDDS 2709171 Orange raw,https://fdc.nal.usda.gov/food-details/2709171/portions,"""1 fruit"" 154 g"
+lassi,glass,240,Clearcals lassi,https://clearcals.com/recipes/lassi,1 glass 240 g
+lassi,glass,200,Tarla Dalal sweet Punjabi lassi,https://www.tarladalal.com/calories-for-Sweet-Punjabi-Lassi-Dahi-Ki-Lassi-40433,"""1 cup = 200 ml"" standard cup, at 1 g/ml (assumption)"
+lassi,glass,237,FatSecret mango rosewater lassi,https://android.fatsecret.com/calories-nutrition/that-indian-drink/mango-rosewater-lassi,1 serving 237 ml at 1 g/ml (assumption)
+milk,glass,250,PDGN 2019 p.41-48,https://faolex.fao.org/docs/pdf/pak191272.pdf,"""1 cup of milk"" with ""1 Cup = 250 ml"" at 1 g/ml (assumption)"
+milk,glass,244,USDA FNDDS 2705385 Milk whole,https://fdc.nal.usda.gov/food-details/2705385/portions,"""1 cup"" 244 g"

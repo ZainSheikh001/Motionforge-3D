@@ -1,0 +1,68 @@
+{
+  "countries_tags=pakistan": 1969,
+  "with nutriments (energy-kcal_100g present)": 731,
+  "sample_100_top_categories": [
+    [
+      "en:beverages-and-beverages-preparations",
+      22
+    ],
+    [
+      "en:snacks",
+      18
+    ],
+    [
+      "en:plant-based-foods-and-beverages",
+      18
+    ],
+    [
+      "en:beverages",
+      14
+    ],
+    [
+      "en:plant-based-foods",
+      12
+    ],
+    [
+      "en:sweet-snacks",
+      11
+    ],
+    [
+      "en:dairies",
+      8
+    ],
+    [
+      "en:salty-snacks",
+      6
+    ],
+    [
+      "en:milks-liquid-and-powder",
+      5
+    ],
+    [
+      "en:beverage-preparations",
+      2
+    ],
+    [
+      "en:condiments",
+      2
+    ],
+    [
+      "en:creams",
+      2
+    ],
+    [
+      "en:Yums",
+      1
+    ],
+    [
+      "en:fermented-foods",
+      1
+    ],
+    [
+      "en:incorrect-product-type",
+      1
+    ]
+  ],
+  "sample_100_with_kcal": 40,
+  "checked_at": "2026-11-22"
+}

@@ -1,0 +1,67 @@
+{
+ "wasm": {
+  "rounds": [
+   {
+    "median": 133.4000000357628,
+    "p90": 164.14999997615814,
+    "pre_median": 12.149999976158142,
+    "loadMs": 926.6499999761581,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+   },
+   {
+    "median": 175.3850000500679,
+    "p90": 210.9000000357628,
+    "pre_median": 13.495000004768372,
+    "loadMs": 375.15499997138977,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+   },
+   {
+    "median": 174.14999997615814,
+    "p90": 202.8149999976158,
+    "pre_median": 14.605000019073486,
+    "loadMs": 337.4599999785423,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+   }
+  ],
+  "median_ms": 174.1,
+  "p90_ms": 210.9,
+  "first_load_s": 0.93
+ },
+ "webgpu": {
+  "rounds": [
+   {
+    "median": 44.36500000953674,
+    "p90": 46.80500000715256,
+    "pre_median": 13.009999990463257,
+    "loadMs": 648.535000026226,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+   },
+   {
+    "median": 45.11500000953674,
+    "p90": 49.814999997615814,
+    "pre_median": 14.290000021457672,
+    "loadMs": 497.2849999666214,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+   },
+   {
+    "median": 42.9650000333786,
+    "p90": 46.019999980926514,
+    "pre_median": 12.324999988079071,
+    "loadMs": 477.7900000214577,
+    "cores": 12,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+   }
+  ],
+  "median_ms": 44.4,
+  "p90_ms": 49.8,
+  "first_load_s": 0.65
+ },
+ "model": "food_detector_yolov8n_seg.onnx",
+ "model_mb": 13.3,
+ "setup": "30 desi_test images, letterbox 640 + inference, outputs read back to the CPU; 3 warm-ups not timed; median of 3 rounds; headless Chrome via Playwright 1.48.2, onnxruntime-web 1.20.1"
+}

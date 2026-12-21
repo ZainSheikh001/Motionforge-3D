@@ -1,0 +1,52 @@
+
+push_up: 1484 reps / 142 videos (5-fold, grouped by subject)
+  pushup_hip_pike          thr=   -0.235  good=0.022  bad=0.085  AUC rep 0.62 / video 0.63
+  pushup_knees_bent        thr=  152.359  good=0.022  bad=0.074  AUC rep 0.52 / video 0.53  ADVISORY
+  elbow_flare              thr=   76.254  good=0.030  bad=0.093  AUC rep 0.62 / video 0.65
+  ANY: good reps flagged 6.5%, bad reps flagged 16.4% | videos >=25% flagged: good 11.1%, bad 21.4%
+    diagonal  good reps flagged 0.4%, bad 2.5%
+    front     good reps flagged 15.0%, bad 33.9%
+    side      good reps flagged 3.0%, bad 7.9%
+
+abs: 1387 reps / 100 videos (5-fold, grouped by subject)
+  side_bend_forward_lean   thr=   53.019  good=0.041  bad=0.220  AUC rep 0.64 / video 0.66
+  side_bend_arm_drift      thr=   48.708  good=0.038  bad=0.192  AUC rep 0.65 / video 0.66
+  side_bend_over_bend      thr=   45.473  good=0.041  bad=0.152  AUC rep 0.53 / video 0.53  ADVISORY
+  ANY: good reps flagged 7.5%, bad reps flagged 27.7% | videos >=25% flagged: good 10.0%, bad 36.0%
+    diagonal  good reps flagged 8.1%, bad 30.5%
+    front     good reps flagged 6.8%, bad 25.0%
+
+back: 1875 reps / 133 videos (5-fold, grouped by subject)
+  row_too_upright          thr=   15.951  good=0.034  bad=0.102  AUC rep 0.50 / video 0.47  ADVISORY
+  row_torso_too_low        thr=   99.104  good=0.030  bad=0.236  AUC rep 0.62 / video 0.64
+  row_torso_swing          thr=  -46.393  good=0.023  bad=0.145  AUC rep 0.61 / video 0.64
+  ANY: good reps flagged 7.5%, bad reps flagged 36.0% | videos >=25% flagged: good 11.6%, bad 40.6%
+    diagonal  good reps flagged 8.2%, bad 36.3%
+    front     good reps flagged 10.2%, bad 41.4%
+    side      good reps flagged 4.7%, bad 31.6%
+
+squat: 2063 reps / 149 videos (5-fold, grouped by subject)
+  squat_shallow            thr=  101.497  good=0.032  bad=0.192  AUC rep 0.61 / video 0.59  ADVISORY
+  squat_hips_high          thr=  106.614  good=0.034  bad=0.216  AUC rep 0.65 / video 0.65
+  squat_knee_valgus        thr=   -0.026  good=0.039  bad=0.051  AUC rep 0.52 / video 0.47  ADVISORY
+  squat_forward_lean       thr=   70.894  good=0.033  bad=0.048  AUC rep 0.45 / video 0.47  ADVISORY
+  squat_heel_lift          thr=    0.174  good=0.036  bad=0.088  AUC rep 0.52 / video 0.53  ADVISORY
+  squat_asymmetry          thr=   29.725  good=0.034  bad=0.031  AUC rep 0.48 / video 0.48  ADVISORY
+  ANY: good reps flagged 17.5%, bad reps flagged 46.9% | videos >=25% flagged: good 25.7%, bad 56.0%
+    diagonal  good reps flagged 20.2%, bad 52.4%
+    front     good reps flagged 13.8%, bad 48.2%
+    side      good reps flagged 18.4%, bad 40.2%
+
+bicep_curl: 2151 reps / 149 videos (5-fold, grouped by subject)
+  curl_partial             thr=  112.509  good=0.031  bad=0.077  AUC rep 0.64 / video 0.68
+  curl_upper_arm_swing     thr=   33.340  good=0.036  bad=0.092  AUC rep 0.49 / video 0.49  ADVISORY
+  curl_elbow_flare         thr=   23.917  good=0.036  bad=0.040  AUC rep 0.53 / video 0.56  ADVISORY
+  curl_elbow_drift         thr=    0.209  good=0.037  bad=0.056  AUC rep 0.49 / video 0.49  ADVISORY
+  curl_body_swing          thr=   11.868  good=0.034  bad=0.039  AUC rep 0.57 / video 0.56  ADVISORY
+  curl_shrug               thr=   -0.096  good=0.033  bad=0.043  AUC rep 0.53 / video 0.56  ADVISORY
+  curl_hips_moving         thr=   11.229  good=0.035  bad=0.040  AUC rep 0.54 / video 0.57  ADVISORY
+  curl_knees_moving        thr=    7.244  good=0.041  bad=0.031  AUC rep 0.53 / video 0.56  ADVISORY
+  ANY: good reps flagged 22.8%, bad reps flagged 29.5% | videos >=25% flagged: good 41.9%, bad 49.3%
+    diagonal  good reps flagged 24.1%, bad 27.0%
+    front     good reps flagged 23.5%, bad 31.4%
+    side      good reps flagged 20.1%, bad 30.3%

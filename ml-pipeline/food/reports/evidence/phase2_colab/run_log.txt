@@ -1,0 +1,21 @@
+2026-11-22 18:16:03 == run start {'torch': '2.14.1+cu130', 'torchvision': '0.29.1+cu130', 'transformers': '5.22.1', 'sklearn': '1.6.1', 'gpu': 'Tesla T4'}
+2026-11-22 18:16:35 our images: 20215 | split rows: 20215 | classes: 40
+2026-11-22 18:25:44 FoodSight: {'foodsight_mapped': 11000, 'removed_duplicate_of_ours': 9020, 'removed_duplicate_within': 166, 'added': 663, 'attribution': 'Contains images from "FoodSight-100-Dataset" by maestros231 (Kaggle), CC BY 4.0'}
+2026-11-22 18:25:44 total images: 20878
+2026-11-22 18:27:49 clip embeddings (20878, 512) 122 s
+2026-11-22 18:30:19 siglip embeddings (20878, 768) 150 s
+2026-11-22 18:30:19 checked web dishes: none yet (web images not used)
+2026-11-22 18:32:20 linear done in 121 s | classes 21 | train 15203 | val 2680
+2026-11-22 18:32:20 clip    validation (internet images, optimistic): logreg top1 0.940 top3 0.992 macroF1 0.940 (C=30) | NCM top1 0.880
+2026-11-22 18:32:20 siglip  validation (internet images, optimistic): logreg top1 0.969 top3 0.994 macroF1 0.969 (C=3) | NCM top1 0.950
+2026-11-22 18:34:17 effnet epoch 1/12 val top1 0.862 macroF1 0.848 (116 s)
+2026-11-22 18:36:03 effnet epoch 2/12 val top1 0.888 macroF1 0.874 (107 s)
+2026-11-22 18:37:52 effnet epoch 3/12 val top1 0.887 macroF1 0.878 (108 s)
+2026-11-22 18:39:39 effnet epoch 4/12 val top1 0.887 macroF1 0.876 (107 s)
+2026-11-22 18:41:23 effnet epoch 5/12 val top1 0.883 macroF1 0.866 (104 s)
+2026-11-22 18:43:09 effnet epoch 6/12 val top1 0.909 macroF1 0.887 (106 s)
+2026-11-22 18:45:01 effnet epoch 7/12 val top1 0.910 macroF1 0.896 (112 s)
+2026-11-22 18:46:51 effnet epoch 8/12 val top1 0.921 macroF1 0.915 (110 s)
+2026-11-22 18:48:42 effnet epoch 9/12 val top1 0.931 macroF1 0.923 (110 s)
+2026-11-22 18:50:31 effnet epoch 10/12 val top1 0.935 macroF1 0.931 (109 s)
+2026-11-22 18:52:19 effnet epoch 11/12 val top1 0.940 macroF1 0.936 (108 s)

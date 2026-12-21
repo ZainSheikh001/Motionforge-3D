@@ -1,0 +1,39 @@
+D:\MotionForge-3D\ml-pipeline\venv\Lib\site-packages\PIL\Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+  khana: 2000 images
+  khana: 4000 images
+  khana: 6000 images
+  khana: 8000 images
+  khana: 10000 images
+  khana: 12000 images
+  khana: 14000 images
+  khana: 16000 images
+  khana: 18000 images
+  khana: 20000 images
+  khana: 22000 images
+  khana: 24000 images
+  khana: 26000 images
+  khana: 28000 images
+  khana: 30000 images
+  khana: 32000 images
+  khana: 34000 images
+  khana: 36000 images
+  khana: 38000 images
+  khana: 40000 images
+  khana: 42000 images
+  khana: 44000 images
+  khana: 46000 images
+  khana: 48000 images
+  khana: 50000 images
+  khana: 52000 images
+  khana: 54000 images
+  khana: 56000 images
+  khana: 58000 images
+  khana: 60000 images
+  khana: 62000 images
+  khana: 64000 images
+source                 classes  images corrupt  dupW  dupX  size
+food101                              0       0     0     0  0 B
+kaggle_indian_food          80    4000       0     0   455  359.3 MB
+kaggle_izbaiman            211    7297       0    98  4002  390.6 MB
+khana                       29   65257       0  3855     0  3.3 GB

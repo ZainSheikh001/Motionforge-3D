@@ -1,0 +1,58 @@
+{
+ "squat": {
+  "field": "avgKneeAngle",
+  "direction": "decrease",
+  "start": 145,
+  "end": 110,
+  "minRom": 40
+ },
+ "deadlift": {
+  "field": "avgHipAngle",
+  "direction": "decrease",
+  "start": 140,
+  "end": 112,
+  "minRom": 35
+ },
+ "dumbbell_bicep_curl": {
+  "field": "{s}ElbowAngle",
+  "direction": "decrease",
+  "start": 140,
+  "end": 112,
+  "minRom": 35
+ },
+ "hip_thrust": {
+  "field": "avgHipAngle",
+  "direction": "increase",
+  "start": 125,
+  "end": 140,
+  "minRom": 25
+ },
+ "pushup": {
+  "field": "avgElbowAngle",
+  "direction": "decrease",
+  "start": 140,
+  "end": 128,
+  "minRom": 20
+ },
+ "dumbbell_side_bend": {
+  "field": "trunkSideBendDeg",
+  "direction": "increase",
+  "start": 8,
+  "end": 11,
+  "minRom": 5
+ },
+ "dumbbell_bent_over_row": {
+  "field": "{s}ElbowAngle",
+  "direction": "decrease",
+  "start": 148,
+  "end": 138,
+  "minRom": 25
+ },
+ "dumbbell_shoulder_press": {
+  "field": "{s}ElbowAngle",
+  "direction": "increase",
+  "start": 110,
+  "end": 148,
+  "minRom": 35
+ }
+}

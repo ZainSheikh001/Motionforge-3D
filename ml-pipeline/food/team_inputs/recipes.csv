@@ -1,0 +1,3 @@
+dish,variant,ingredient,grams,cooked_weight_g,source_link
+EXAMPLE_chicken_karahi,home,chicken with bone,1000,1450,https://example.com/replace-with-real-recipe-link
+EXAMPLE_chicken_karahi,home,cooking oil,60,1450,https://example.com/replace-with-real-recipe-link

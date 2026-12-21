@@ -1,0 +1,36 @@
+| Model | Exercise | View | In-rep frames | Correct | Top labels |
+|---|---|---|---|---|---|
+| extended | abs | diagonal | 2351 | 50.2% | dumbbell_side_bend 50%, deadlift 36%, dumbbell_bent_over_row 13% |
+| extended | abs | front | 10226 | 90.0% | dumbbell_side_bend 90%, dumbbell_bent_over_row 9%, deadlift 1% |
+| extended | abs | side | 26 | 42.3% | dumbbell_side_bend 42%, dumbbell_bent_over_row 35%, deadlift 12% |
+| extended | back | diagonal | 11727 | 89.6% | dumbbell_bent_over_row 90%, dumbbell_bicep_curl 4%, squat 4% |
+| extended | back | front | 9478 | 81.2% | dumbbell_bent_over_row 81%, dumbbell_bicep_curl 6%, dumbbell_side_bend 5% |
+| extended | back | side | 10856 | 93.9% | dumbbell_bent_over_row 94%, squat 3%, leg_raises 1% |
+| extended | bicep_curl | diagonal | 8414 | 63.4% | dumbbell_bicep_curl 63%, leg_raises 21%, deadlift 10% |
+| extended | bicep_curl | front | 11724 | 85.7% | dumbbell_bicep_curl 86%, dumbbell_side_bend 11%, deadlift 2% |
+| extended | bicep_curl | side | 7518 | 54.3% | dumbbell_bicep_curl 54%, leg_raises 42%, squat 2% |
+| extended | deadlift | kaggle | 2284 | 51.7% | deadlift 52%, dumbbell_bent_over_row 41%, hip_thrust 4% |
+| extended | hip_thrust | kaggle | 1056 | 94.6% | hip_thrust 95%, pushup 4%, dumbbell_bent_over_row 0% |
+| extended | push_up | diagonal | 7768 | 99.3% | pushup 99%, hip_thrust 0%, dumbbell_bent_over_row 0% |
+| extended | push_up | front | 8642 | 97.1% | pushup 97%, plank 2%, dumbbell_bent_over_row 0% |
+| extended | push_up | side | 6544 | 98.3% | pushup 98%, plank 1%, hip_thrust 1% |
+| extended | squat | diagonal | 12067 | 66.9% | squat 67%, dumbbell_bent_over_row 12%, hip_thrust 5% |
+| extended | squat | front | 11718 | 69.6% | squat 70%, dumbbell_bent_over_row 9%, leg_raises 6% |
+| extended | squat | side | 11721 | 72.3% | squat 72%, dumbbell_bent_over_row 8%, hip_thrust 7% |
+| original | abs | diagonal | 2351 | 0.0% | deadlift 95%, dumbbell_bicep_curl 3%, hip_thrust 1% |
+| original | abs | front | 10226 | 0.0% | deadlift 94%, hip_thrust 3%, dumbbell_bicep_curl 2% |
+| original | abs | side | 26 | 0.0% | deadlift 69%, squat 12%, leg_raises 8% |
+| original | back | diagonal | 11727 | 0.0% | deadlift 45%, squat 24%, dumbbell_bicep_curl 14% |
+| original | back | front | 9478 | 0.0% | deadlift 40%, squat 34%, dumbbell_bicep_curl 24% |
+| original | back | side | 10856 | 0.0% | deadlift 39%, hip_thrust 23%, leg_raises 21% |
+| original | bicep_curl | diagonal | 8414 | 76.5% | dumbbell_bicep_curl 77%, leg_raises 15%, deadlift 8% |
+| original | bicep_curl | front | 11724 | 94.9% | dumbbell_bicep_curl 95%, deadlift 4%, squat 1% |
+| original | bicep_curl | side | 7518 | 61.2% | dumbbell_bicep_curl 61%, leg_raises 37%, squat 2% |
+| original | deadlift | kaggle | 2284 | 93.3% | deadlift 93%, hip_thrust 5%, dumbbell_bicep_curl 1% |
+| original | hip_thrust | kaggle | 1056 | 98.1% | hip_thrust 98%, deadlift 1%, plank 0% |
+| original | push_up | diagonal | 7768 | 0.0% | hip_thrust 58%, dumbbell_bicep_curl 19%, plank 14% |
+| original | push_up | front | 8642 | 0.0% | plank 37%, squat 25%, dumbbell_bicep_curl 16% |
+| original | push_up | side | 6544 | 0.0% | hip_thrust 66%, plank 23%, deadlift 5% |
+| original | squat | diagonal | 12067 | 67.1% | squat 67%, hip_thrust 9%, leg_raises 9% |
+| original | squat | front | 11718 | 69.2% | squat 69%, dumbbell_bicep_curl 12%, deadlift 8% |
+| original | squat | side | 11721 | 72.6% | squat 73%, hip_thrust 9%, deadlift 6% |
