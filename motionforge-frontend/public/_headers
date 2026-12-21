@@ -1,0 +1,5 @@
+# Netlify / Cloudflare Pages: copied into dist/ by Vite. Cross-origin isolation for multi-threaded WASM (food photos).
+# The same two headers vite.config.js sends in dev / preview. Other hosts ignore this file.
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp

@@ -1,0 +1,2 @@
+# Netlify: React Router deep links (/dashboard, /nutrition/log…) serve the app shell. Other hosts ignore this file.
+/*    /index.html   200

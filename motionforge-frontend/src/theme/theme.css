@@ -1,0 +1,206 @@
+/* MotionForge design tokens — black + neon lime, glass. Tailwind names in tailwind.config.js
+   (mf-*) read these variables; this file also holds the effects Tailwind can't express. */
+:root {
+  --mf-bg: 5 5 5;              /* #050505 page */
+  --mf-surface: 14 14 14;      /* #0E0E0E panels */
+  --mf-raised: 18 18 18;       /* #121212 glass fallback */
+  --mf-lime: 200 255 26;       /* #C8FF1A accent (Gym) */
+  --mf-lime-hover: 180 240 0;  /* #B4F000 */
+  --mf-text: 255 255 255;
+  --mf-muted: 154 154 154;     /* #9A9A9A — 7.3:1 on bg */
+  --mf-danger: 255 77 77;      /* #FF4D4D */
+  --mf-athlete: 255 159 28;    /* #FF9F1C — Athlete badges only */
+  --mf-amber: 255 201 60;      /* #FFC93C — weekly report: missed / over days only (not a form warning) */
+  --mf-line: rgba(255, 255, 255, 0.08);
+  --mf-glow: 0 8px 30px rgba(200, 255, 26, 0.25);
+  --mf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Glass ─────────────────────────────────────────────────────────────────────────────── */
+.glass,
+.glass-lime {
+  background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.glass-lime {
+  background: linear-gradient(160deg, rgba(200, 255, 26, 0.09), rgba(255, 255, 255, 0.03) 60%);
+  border-color: rgba(200, 255, 26, 0.22);
+}
+.glass-hover {
+  transition: transform 0.35s var(--mf-ease), border-color 0.35s var(--mf-ease), box-shadow 0.35s var(--mf-ease);
+}
+.glass-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200, 255, 26, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px -18px rgba(200, 255, 26, 0.25);
+}
+/* Over video / canvas: never blur, just darken */
+.glass-solid {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-lime { background: #121212; }
+}
+
+/* ── Curved section edges with the lime glow ───────────────────────────────────────────── */
+.edge-bottom {
+  border-bottom: 2px solid rgb(var(--mf-lime));
+  border-radius: 0 0 48px 48px;
+  box-shadow: var(--mf-glow);
+}
+.edge-top {
+  border-top: 2px solid rgb(var(--mf-lime));
+  border-radius: 48px 48px 0 0;
+  box-shadow: 0 -8px 30px rgba(200, 255, 26, 0.2);
+}
+
+/* ── Background blobs (something for the glass to blur) ─────────────────────────────────── */
+.mf-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mf-blobs::before,
+.mf-blobs::after,
+.mf-blobs > span {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.mf-blobs::before {
+  width: 42vw; height: 42vw; left: -12vw; top: -14vw;
+  background: radial-gradient(circle, rgba(200, 255, 26, 0.16), transparent 70%);
+  animation: mf-drift-a 28s ease-in-out infinite alternate;
+}
+.mf-blobs::after {
+  width: 38vw; height: 38vw; right: -10vw; top: 35vh;
+  background: radial-gradient(circle, rgba(200, 255, 26, 0.10), transparent 70%);
+  animation: mf-drift-b 34s ease-in-out infinite alternate;
+}
+.mf-blobs > span {
+  width: 50vw; height: 30vw; left: 25vw; bottom: -18vw;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05), transparent 70%);
+  animation: mf-drift-a 40s ease-in-out infinite alternate-reverse;
+}
+@keyframes mf-drift-a { to { transform: translate3d(8vw, 6vh, 0) scale(1.1); } }
+@keyframes mf-drift-b { to { transform: translate3d(-10vw, -8vh, 0) scale(0.92); } }
+
+/* ── Giant watermark words ──────────────────────────────────────────────────────────────── */
+.mf-watermark {
+  font-family: 'Bebas Neue', 'Anton', Impact, sans-serif;
+  text-transform: uppercase;
+  line-height: 0.85;
+  color: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────────────────── */
+body {
+  background-color: rgb(var(--mf-bg));
+}
+
+/* Native dropdown lists (every <select> in the dark theme): the browser draws the open list with its own
+   white background, so white option text vanished ("Female" looked like a blank row). Dark list, light text. */
+select {
+  color-scheme: dark;
+}
+select option,
+select optgroup {
+  background-color: rgb(var(--mf-surface));
+  color: #fff;
+}
+
+.mf-display {
+  font-family: 'Bebas Neue', 'Anton', Impact, sans-serif;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+.mf-focus:focus-visible,
+.mf-root :focus-visible {
+  outline: 2px solid rgb(var(--mf-lime));
+  outline-offset: 3px;
+}
+
+/* Progress / level bars fill from the left on mount */
+.mf-fill {
+  transform-origin: left center;
+  animation: mf-fill 0.9s var(--mf-ease) both;
+}
+@keyframes mf-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Primary CTA glow pulse: a pre-drawn lime glow whose opacity breathes (opacity only) */
+.mf-glow-pulse { position: relative; isolation: isolate; }
+.mf-glow-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 32px 6px rgba(200, 255, 26, 0.45);
+  opacity: 0;
+  animation: mf-breathe 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+.mf-glow-pulse:disabled::after { animation: none; opacity: 0; }
+@keyframes mf-breathe { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+/* "LIVE" dot: a ring that scales out and fades */
+.mf-live-dot { position: relative; }
+.mf-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: mf-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes mf-ping { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+
+/* A number that pops when it changes (re-mount it with a new key) */
+.mf-pop { animation: mf-pop 0.45s var(--mf-ease); }
+@keyframes mf-pop { 0% { transform: scale(1.35); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
+
+/* Confetti (components/ui/Confetti.jsx) — celebration moments only */
+.mf-confetti > span {
+  position: absolute;
+  top: -24px;
+  opacity: 0;
+  animation-name: mf-confetti;
+  animation-timing-function: cubic-bezier(0.25, 0.6, 0.4, 1);
+  animation-fill-mode: forwards;
+}
+@keyframes mf-confetti {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin)); }
+}
+
+/* Children of .mf-stagger rise in one after another */
+.mf-stagger > * { animation: mf-rise 0.6s var(--mf-ease) both; }
+.mf-stagger > *:nth-child(2) { animation-delay: 60ms; }
+.mf-stagger > *:nth-child(3) { animation-delay: 120ms; }
+.mf-stagger > *:nth-child(4) { animation-delay: 180ms; }
+.mf-stagger > *:nth-child(5) { animation-delay: 240ms; }
+.mf-stagger > *:nth-child(6) { animation-delay: 300ms; }
+.mf-stagger > *:nth-child(7) { animation-delay: 360ms; }
+.mf-stagger > *:nth-child(8) { animation-delay: 420ms; }
+@keyframes mf-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-fill, .mf-stagger > *, .mf-pop, .mf-glow-pulse::after, .mf-live-dot::after { animation: none; }
+  .mf-confetti { display: none; }
+  .mf-blobs::before, .mf-blobs::after, .mf-blobs > span { animation: none; }
+  .glass-hover, .glass-hover:hover { transition: none; transform: none; }
+}
