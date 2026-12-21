@@ -1,0 +1,570 @@
+[
+ {
+  "rule": "BR-3.13",
+  "conditions": "isCompleted: completed, 20 s, 1 valid",
+  "expected": "true",
+  "actual": "true",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-3 frontend isCompleted / setReached mirror the server rule"
+ },
+ {
+  "rule": "BR-3.14",
+  "conditions": "isCompleted: 19 s, 1 valid, no set",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-3 frontend isCompleted / setReached mirror the server rule"
+ },
+ {
+  "rule": "BR-3.15",
+  "conditions": "isCompleted: 20 s, 0 valid",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-3 frontend isCompleted / setReached mirror the server rule"
+ },
+ {
+  "rule": "BR-3.16",
+  "conditions": "isCompleted: outcome needs_work, 60 s, 3 valid",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-3 frontend isCompleted / setReached mirror the server rule"
+ },
+ {
+  "rule": "BR-3.17",
+  "conditions": "isCompleted: 10 s, set reached 5 / 5",
+  "expected": "true",
+  "actual": "true",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-3 frontend isCompleted / setReached mirror the server rule"
+ },
+ {
+  "rule": "BR-3.18",
+  "conditions": "isCompleted: 10 s, set flag, 4 valid, target 4 (needs 5)",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-3 frontend isCompleted / setReached mirror the server rule"
+ },
+ {
+  "rule": "BR-3.19",
+  "conditions": "setReached: 9 valid, target 10",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-3 frontend isCompleted / setReached mirror the server rule"
+ },
+ {
+  "rule": "BR-3.20",
+  "conditions": "setReached: 10 valid, target 10",
+  "expected": "true",
+  "actual": "true",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-3 frontend isCompleted / setReached mirror the server rule"
+ },
+ {
+  "rule": "BR-4.1",
+  "conditions": "custom 1 set × 5 reps",
+  "expected": "true",
+  "actual": "true",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.2",
+  "conditions": "custom 5 sets × 50 reps",
+  "expected": "true",
+  "actual": "true",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.3",
+  "conditions": "custom 0 sets",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.4",
+  "conditions": "custom 6 sets",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.5",
+  "conditions": "custom 4 reps",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.6",
+  "conditions": "custom 51 reps",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.7",
+  "conditions": "custom rest, Gym",
+  "expected": "90",
+  "actual": "90",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.8",
+  "conditions": "custom rest, Athlete",
+  "expected": "60",
+  "actual": "60",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.9",
+  "conditions": "choices: Gym, exercise in today's plan",
+  "expected": "{\"options\":[\"plan\",\"custom\"],\"active\":\"plan\"}",
+  "actual": "{\"options\":[\"plan\",\"custom\"],\"active\":\"plan\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.10",
+  "conditions": "choices: Gym, not in plan",
+  "expected": "{\"options\":[\"custom\"],\"active\":\"custom\"}",
+  "actual": "{\"options\":[\"custom\"],\"active\":\"custom\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.11",
+  "conditions": "choices: Gym with a stored \"challenge\" choice (never offered)",
+  "expected": "{\"options\":[\"custom\"],\"active\":\"custom\"}",
+  "actual": "{\"options\":[\"custom\"],\"active\":\"custom\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.12",
+  "conditions": "choices: Athlete, in plan",
+  "expected": "{\"options\":[\"plan\",\"challenge\",\"custom\"],\"active\":\"plan\"}",
+  "actual": "{\"options\":[\"plan\",\"challenge\",\"custom\"],\"active\":\"plan\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.13",
+  "conditions": "choices: Athlete, not in plan",
+  "expected": "{\"options\":[\"challenge\",\"custom\"],\"active\":\"custom\"}",
+  "actual": "{\"options\":[\"challenge\",\"custom\"],\"active\":\"custom\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.14",
+  "conditions": "tracker 10 reps: 9th valid rep",
+  "expected": "[]",
+  "actual": "[]",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.15",
+  "conditions": "tracker 10 reps: 10th valid rep",
+  "expected": "[\"set_complete\"]",
+  "actual": "[\"set_complete\"]",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.16",
+  "conditions": "tracker: an 11th rep after the target — reps shown",
+  "expected": "10",
+  "actual": "10",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.17",
+  "conditions": "tracker: 2 s after set_complete",
+  "expected": "[\"finish\"]",
+  "actual": "[\"finish\"]",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.18",
+  "conditions": "tracker: later update (finish only once)",
+  "expected": "[]",
+  "actual": "[]",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.19",
+  "conditions": "next set: server 1 done + outbox Set 2 reached",
+  "expected": "{\"next_set\":3,\"sets_done\":2,\"done\":false}",
+  "actual": "{\"next_set\":3,\"sets_done\":2,\"done\":false}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.20",
+  "conditions": "next set: server 2 done + outbox Set 3 reached",
+  "expected": "{\"next_set\":null,\"done\":true}",
+  "actual": "{\"next_set\":null,\"done\":true}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.21",
+  "conditions": "next set: outbox Set 1 not reached",
+  "expected": "1",
+  "actual": "1",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.22",
+  "conditions": "next set: outbox Set 1 reached on another day",
+  "expected": "1",
+  "actual": "1",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.23",
+  "conditions": "next set: outbox Set 1 reached with other custom values (3 × 12)",
+  "expected": "1",
+  "actual": "1",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.24",
+  "conditions": "summary: Set 2 of 3 not reached",
+  "expected": "{\"kind\":\"repeat\",\"nextSet\":2}",
+  "actual": "{\"kind\":\"repeat\",\"nextSet\":2}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.25",
+  "conditions": "summary: Set 2 of 3 reached (rest 90 s)",
+  "expected": "{\"kind\":\"next\",\"nextSet\":3,\"detail\":\"Next: Set 3 (rest 90 s recommended)\"}",
+  "actual": "{\"kind\":\"next\",\"nextSet\":3,\"detail\":\"Next: Set 3 (rest 90 s recommended)\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-4.26",
+  "conditions": "summary: Set 3 of 3 reached",
+  "expected": "{\"kind\":\"done\",\"nextSet\":null}",
+  "actual": "{\"kind\":\"done\",\"nextSet\":null}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-4 sets, targets, setup choices, tracker, next set, summary"
+ },
+ {
+  "rule": "BR-5.1",
+  "conditions": "0 attempts, body out of frame 51 % of a 30 s session",
+  "expected": "{\"outcome\":\"no_movement\",\"reason\":\"out_of_frame\"}",
+  "actual": "{\"outcome\":\"no_movement\",\"reason\":\"out_of_frame\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.2",
+  "conditions": "0 attempts, out of frame exactly 50 %, 30 s still",
+  "expected": "{\"outcome\":\"no_movement\",\"reason\":\"still\"}",
+  "actual": "{\"outcome\":\"no_movement\",\"reason\":\"still\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.3",
+  "conditions": "active 19 s, 3 valid",
+  "expected": "{\"outcome\":\"too_short\",\"reason\":null}",
+  "actual": "{\"outcome\":\"too_short\",\"reason\":null}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.4",
+  "conditions": "active 20 s, 3 valid",
+  "expected": "completed",
+  "actual": "completed",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.5",
+  "conditions": "posture analysis, score 70",
+  "expected": "{\"outcome\":\"completed\",\"reason\":null}",
+  "actual": "{\"outcome\":\"completed\",\"reason\":null}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.6",
+  "conditions": "posture analysis, no score",
+  "expected": "{\"outcome\":\"no_movement\",\"reason\":\"out_of_frame\"}",
+  "actual": "{\"outcome\":\"no_movement\",\"reason\":\"out_of_frame\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.7",
+  "conditions": "1 valid rep, score 80",
+  "expected": "{\"outcome\":\"completed\",\"reason\":null}",
+  "actual": "{\"outcome\":\"completed\",\"reason\":null}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.8",
+  "conditions": "1 valid rep, score 59",
+  "expected": "{\"outcome\":\"completed\",\"reason\":\"low_score\"}",
+  "actual": "{\"outcome\":\"completed\",\"reason\":\"low_score\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.9",
+  "conditions": "1 valid rep, score 60",
+  "expected": "{\"outcome\":\"completed\",\"reason\":null}",
+  "actual": "{\"outcome\":\"completed\",\"reason\":null}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.10",
+  "conditions": "0 valid, different movement 51 % of active time",
+  "expected": "{\"outcome\":\"wrong_exercise\",\"reason\":null}",
+  "actual": "{\"outcome\":\"wrong_exercise\",\"reason\":null}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.11",
+  "conditions": "0 valid, 5 attempts, different movement 50 %",
+  "expected": "{\"outcome\":\"needs_work\",\"reason\":\"no_valid_reps\"}",
+  "actual": "{\"outcome\":\"needs_work\",\"reason\":\"no_valid_reps\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.12",
+  "conditions": "0 attempts, moving 24 % of frames",
+  "expected": "{\"outcome\":\"no_movement\",\"reason\":\"still\"}",
+  "actual": "{\"outcome\":\"no_movement\",\"reason\":\"still\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.13",
+  "conditions": "0 attempts, moving 25 % of frames",
+  "expected": "{\"outcome\":\"wrong_exercise\",\"reason\":\"no_attempts\"}",
+  "actual": "{\"outcome\":\"wrong_exercise\",\"reason\":\"no_attempts\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-5.14",
+  "conditions": "5 attempts, 0 valid, no mismatch",
+  "expected": "{\"outcome\":\"needs_work\",\"reason\":\"no_valid_reps\"}",
+  "actual": "{\"outcome\":\"needs_work\",\"reason\":\"no_valid_reps\"}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-5 session outcomes"
+ },
+ {
+  "rule": "BR-6.1",
+  "conditions": "gym beginner: week 1 / week 4 volume, rest; weekly volume never drops",
+  "expected": "{\"week1\":\"3 × 8\",\"week4\":\"4 × 12\",\"rest_s\":90,\"grows\":true}",
+  "actual": "{\"week1\":\"3 × 8\",\"week4\":\"4 × 12\",\"rest_s\":90,\"grows\":true}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.2",
+  "conditions": "gym intermediate: week 1 / week 4 volume, rest; weekly volume never drops",
+  "expected": "{\"week1\":\"3 × 12\",\"week4\":\"5 × 12\",\"rest_s\":90,\"grows\":true}",
+  "actual": "{\"week1\":\"3 × 12\",\"week4\":\"5 × 12\",\"rest_s\":90,\"grows\":true}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.3",
+  "conditions": "gym advanced: week 1 / week 4 volume, rest; weekly volume never drops",
+  "expected": "{\"week1\":\"4 × 15\",\"week4\":\"5 × 15\",\"rest_s\":120,\"grows\":true}",
+  "actual": "{\"week1\":\"4 × 15\",\"week4\":\"5 × 15\",\"rest_s\":120,\"grows\":true}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.4",
+  "conditions": "athlete beginner: week 1 / week 4 volume, rest; weekly volume never drops",
+  "expected": "{\"week1\":\"3 × 10\",\"week4\":\"4 × 15\",\"rest_s\":60,\"grows\":true}",
+  "actual": "{\"week1\":\"3 × 10\",\"week4\":\"4 × 15\",\"rest_s\":60,\"grows\":true}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.5",
+  "conditions": "athlete intermediate: week 1 / week 4 volume, rest; weekly volume never drops",
+  "expected": "{\"week1\":\"3 × 15\",\"week4\":\"5 × 20\",\"rest_s\":45,\"grows\":true}",
+  "actual": "{\"week1\":\"3 × 15\",\"week4\":\"5 × 20\",\"rest_s\":45,\"grows\":true}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.6",
+  "conditions": "athlete advanced: week 1 / week 4 volume, rest; weekly volume never drops",
+  "expected": "{\"week1\":\"4 × 20\",\"week4\":\"5 × 30\",\"rest_s\":30,\"grows\":true}",
+  "actual": "{\"week1\":\"4 × 20\",\"week4\":\"5 × 30\",\"rest_s\":30,\"grows\":true}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.7",
+  "conditions": "beginner: Athlete week-1 reps > Gym week-1 reps, Athlete rest < Gym rest",
+  "expected": "true",
+  "actual": "true",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.8",
+  "conditions": "intermediate: Athlete week-1 reps > Gym week-1 reps, Athlete rest < Gym rest",
+  "expected": "true",
+  "actual": "true",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.9",
+  "conditions": "advanced: Athlete week-1 reps > Gym week-1 reps, Athlete rest < Gym rest",
+  "expected": "true",
+  "actual": "true",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.10",
+  "conditions": "Gym plan rest within the documented 90–120 s (CLAUDE.md \"Training Modes\")",
+  "expected": "true",
+  "actual": "true",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.11",
+  "conditions": "Athlete plan rest within the documented 20–45 s (CLAUDE.md \"Training Modes\")",
+  "expected": "true",
+  "actual": "false",
+  "result": "Fail",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.12",
+  "conditions": "Gym never offers \"Max reps in 60 s\" (with or without a plan)",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.13",
+  "conditions": "3-day plan, 2 days fully done",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.14",
+  "conditions": "3-day plan, 2 full days + 1 day with one exercise partial",
+  "expected": "false",
+  "actual": "false",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.15",
+  "conditions": "3-day plan, 3 days fully done → week 1 unlocks week 2",
+  "expected": "{\"advanced\":true,\"before\":1,\"after\":2}",
+  "actual": "{\"advanced\":true,\"before\":1,\"after\":2}",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.16",
+  "conditions": "week 4 completed → cycles to week 1",
+  "expected": "1",
+  "actual": "1",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 modes, plan volumes, rest, week unlock"
+ },
+ {
+  "rule": "BR-6.A1",
+  "conditions": "reps per minute: 30 valid in 60 s active",
+  "expected": "30",
+  "actual": "30",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 athlete metrics thresholds"
+ },
+ {
+  "rule": "BR-6.A2",
+  "conditions": "reps per minute: 0 s active",
+  "expected": "null",
+  "actual": "null",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 athlete metrics thresholds"
+ },
+ {
+  "rule": "BR-6.A3",
+  "conditions": "consistency: 2 reps (needs ≥ 3)",
+  "expected": "null",
+  "actual": "null",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 athlete metrics thresholds"
+ },
+ {
+  "rule": "BR-6.A4",
+  "conditions": "consistency: 100, 100, 111 (111 outside ±10 % of the median)",
+  "expected": "67",
+  "actual": "67",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 athlete metrics thresholds"
+ },
+ {
+  "rule": "BR-6.A5",
+  "conditions": "fatigue: 5 reps (needs ≥ 6)",
+  "expected": "null",
+  "actual": "null",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 athlete metrics thresholds"
+ },
+ {
+  "rule": "BR-6.A6",
+  "conditions": "fatigue: first third 90, last third 80.1 (drop 9.9)",
+  "expected": "null",
+  "actual": "null",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 athlete metrics thresholds"
+ },
+ {
+  "rule": "BR-6.A7",
+  "conditions": "fatigue: first third 90, last third 80 (drop 10)",
+  "expected": "Your form dropped in the last reps; rest longer between sets.",
+  "actual": "Your form dropped in the last reps; rest longer between sets.",
+  "result": "Pass",
+  "test": "motionforge-frontend/tests/business-rules.test.mjs::BR-6 athlete metrics thresholds"
+ }
+]

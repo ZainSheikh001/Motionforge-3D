@@ -1,0 +1,13 @@
+run,exercise,errors,joint_p50,joint_p95,shown_p50,shown_p95,cue_p50,cue_p95,cue_with_joint
+subject_003_back_bad_side__full__r1,dumbbell_bent_over_row,23,0,291,0,274,0,274,True
+subject_003_back_bad_side__full__r2,dumbbell_bent_over_row,20,0,298,0,277,0,277,True
+subject_003_back_bad_side__full__r3,dumbbell_bent_over_row,19,0,244,0,286,0,286,True
+subject_003_bicep_curl_bad_side__full__r1,dumbbell_bicep_curl,38,24,7842,273,7842,341,7842,True
+subject_003_bicep_curl_bad_side__full__r2,dumbbell_bicep_curl,45,41,3294,277,7278,305,7912,False
+subject_003_bicep_curl_bad_side__full__r3,dumbbell_bicep_curl,44,52,1369,278,1647,286,7830,False
+subject_003_push_up_bad_side__full__r1,pushup,10,8068,15539,8068,15539,8068,15539,True
+subject_003_push_up_bad_side__full__r2,pushup,11,73,13292,119,13292,119,13292,True
+subject_003_push_up_bad_side__full__r3,pushup,12,2304,13285,2304,13285,2304,13285,True
+subject_003_squat_bad_side__full__r1,squat,5,0,1267,0,1348,0,1348,True
+subject_003_squat_bad_side__full__r2,squat,3,0,0,0,0,0,0,True
+subject_003_squat_bad_side__full__r3,squat,2,0,0,170,170,170,170,True

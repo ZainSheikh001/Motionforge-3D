@@ -1,0 +1,14 @@
+subject_008_squat_bad_front        valid=0 mismatch=2.4s counted / 2.4s active / clip 31s
+   at 11.6s name=dumbbell_bent_over_row incline=45 {"trigger":"other_exercise","bouts":0,"armed":true,"engaged":true,"misfitMs":1533,"structuralMs":0,"consecutiveStructural":0,"selValidInWindow":false,"candidates":["dumbbell_bent_over_row×1"],"motion":398,"classifier":"squat 0.56"}
+subject_009_squat_bad_front        valid=0 mismatch=14.7s counted / 14.7s active / clip 30s
+   at 12.3s name=- incline=11 {"trigger":"motion_misfit","bouts":0,"armed":true,"engaged":true,"misfitMs":3000,"structuralMs":0,"consecutiveStructural":0,"selValidInWindow":false,"candidates":[],"motion":172,"classifier":"dumbbell_bent_over_row 0.50"}
+   at 21.4s name=- incline=14 {"trigger":"motion_misfit","bouts":0,"armed":true,"engaged":true,"misfitMs":3000,"structuralMs":0,"consecutiveStructural":0,"selValidInWindow":false,"candidates":[],"motion":286,"classifier":"dumbbell_bent_over_row 0.41"}
+subject_024_squat_bad_front        valid=0 mismatch=21.5s counted / 21.6s active / clip 31s
+   at 6.7s name=- incline=12 {"trigger":"motion_misfit","bouts":0,"armed":true,"engaged":true,"misfitMs":3067,"structuralMs":0,"consecutiveStructural":0,"selValidInWindow":false,"candidates":[],"motion":83,"classifier":"dumbbell_bicep_curl 1.00"}
+   at 14.1s name=- incline=5 {"trigger":"motion_misfit","bouts":0,"armed":true,"engaged":true,"misfitMs":3000,"structuralMs":0,"consecutiveStructural":0,"selValidInWindow":false,"candidates":[],"motion":400,"classifier":"dumbbell_bicep_curl 1.00"}
+
+clips 152 | with a mismatch 3 | counted mismatch 38.6 s vs active 38.7 s
+names {"dumbbell_bent_over_row":1,"(generic)":4}
+push-up named while upright (frames) 0
+deep-squat frames (knee < 100°) the classifier calls push-up: 0/18082 (0.0%)
+form errors that fired inside a rep 186 | between reps / standing 33

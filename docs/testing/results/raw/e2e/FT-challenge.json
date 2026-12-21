@@ -1,0 +1,49 @@
+{
+ "file": "FT-challenge",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:57:34.118Z",
+ "tables": [
+  {
+   "key": "FT-challenge",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 9,
+   "title": "Functional Testing 9: Athlete 60 s challenge timer",
+   "objective": "To verify the \"Max reps in 60 s\" countdown starts with tracking, cannot be paused, and ends the session by itself at 0.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Challenge selected → live page",
+     "attr": "Setup (Athlete, push-up): 'Max reps in 60 s' → Start Session",
+     "expected": "timer shows '60s' before Start",
+     "actual": "timer \"60S\"",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Countdown runs",
+     "attr": "Start Workout, read after ~5 s and ~7 s",
+     "expected": "below 60 s and falling",
+     "actual": "51S then 49S",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Timed challenge can't be paused",
+     "attr": "pause control during the challenge",
+     "expected": "'Timed challenge: can't pause'",
+     "actual": "1 notice(s)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Auto-end at 0",
+     "attr": "wait for the timer",
+     "expected": "summary opens by itself ~60 s after Start; one session saved (source challenge)",
+     "actual": "summary 56 s after tracking started; sessions 0 → 1; source challenge",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

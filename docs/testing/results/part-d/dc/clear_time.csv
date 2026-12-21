@@ -1,0 +1,13 @@
+fps,case,exercise,fault_end_ms,cleared_after_ms,shown_during_fault
+30,"Squat — knees cave in from mid-descent of rep 2",squat,4033,467,true
+30,"Curl — elbows drift forward on the way up, rep 1",dumbbell_bicep_curl,2000,100,true
+30,"Row — stands up mid-pull, rep 2",dumbbell_bent_over_row,4033,500,true
+30,"Row — arms go out sideways with the hinge held, rep 2",dumbbell_bent_over_row,4033,133,true
+30,"Push-up — hips sag on the way down, rep 3",pushup,6067,367,true
+30,"Side bend — leans forward mid-rep 2",dumbbell_side_bend,4033,333,true
+15,"Squat — knees cave in from mid-descent of rep 2",squat,3933,533,true
+15,"Curl — elbows drift forward on the way up, rep 1",dumbbell_bicep_curl,1933,200,true
+15,"Row — stands up mid-pull, rep 2",dumbbell_bent_over_row,3933,533,true
+15,"Row — arms go out sideways with the hinge held, rep 2",dumbbell_bent_over_row,3933,200,true
+15,"Push-up — hips sag on the way down, rep 3",pushup,5933,400,true
+15,"Side bend — leans forward mid-rep 2",dumbbell_side_bend,3933,133,true

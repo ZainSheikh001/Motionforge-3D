@@ -1,0 +1,885 @@
+{
+ "file": "workout_logic",
+ "layer": "frontend",
+ "generated": "2026-10-17T08:40:30.872Z",
+ "tables": [
+  {
+   "key": "UF-rep-score",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "repScore",
+   "file": "src/utils/sessionScoring.js",
+   "title": "repScore() a rep attempt’s contribution to the session score",
+   "objective": "To verify that a valid rep scores its accuracy, a rejected rep at most REJECTED_REP_MAX (50) and a different-movement rep 0.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Valid rep keeps its accuracy",
+     "attr": "{\"valid\":true,\"accuracy_score\":92}",
+     "expected": "92",
+     "actual": "92",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Valid rep 100",
+     "attr": "{\"valid\":true,\"accuracy_score\":100}",
+     "expected": "100",
+     "actual": "100",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Rejected rep above the cap",
+     "attr": "{\"valid\":false,\"rejected_reason\":\"partial_range\",\"accuracy_score\":92}",
+     "expected": "50",
+     "actual": "50",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Rejected rep exactly at the cap",
+     "attr": "{\"valid\":false,\"rejected_reason\":\"arm_swing\",\"accuracy_score\":50}",
+     "expected": "50",
+     "actual": "50",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Rejected rep below the cap",
+     "attr": "{\"valid\":false,\"rejected_reason\":\"arm_swing\",\"accuracy_score\":30}",
+     "expected": "30",
+     "actual": "30",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Different movement scores 0",
+     "attr": "{\"valid\":false,\"rejected_reason\":\"different_movement\",\"accuracy_score\":88}",
+     "expected": "0",
+     "actual": "0",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Missing accuracy → 0",
+     "attr": "{\"valid\":true}",
+     "expected": "0",
+     "actual": "0",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Non-numeric accuracy → 0",
+     "attr": "{\"valid\":true,\"accuracy_score\":\"95\"}",
+     "expected": "0",
+     "actual": "0",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-score-session",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "scoreSession",
+   "file": "src/utils/sessionScoring.js",
+   "title": "scoreSession() overall form score",
+   "objective": "To verify the score is the mean rep score over ALL attempts, null (never 100 or 0) without attempts, and capped at 100 × (1 − share) when wrong-exercise time exceeds 25 %.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "No attempts → null, never a default",
+     "attr": "0 attempts, active 60 s",
+     "expected": "score null, reason no_attempts",
+     "actual": "score null, share 0",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "All valid 90",
+     "attr": "8 attempts, active 60 s",
+     "expected": "90",
+     "actual": "score 90, share 0",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "8 valid at 90 + 2 rejected at 30 (every attempt counts)",
+     "attr": "10 attempts, active 60 s",
+     "expected": "78",
+     "actual": "score 78, share 0",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Rejected rep capped at 50 inside the mean",
+     "attr": "2 attempts, active 60 s",
+     "expected": "75 (100 + 50) / 2",
+     "actual": "score 75, share 0",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Different movement counts as 0",
+     "attr": "2 attempts, active 60 s",
+     "expected": "45",
+     "actual": "score 45, share 0",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Mismatch share exactly 25 % → no cap",
+     "attr": "5 attempts, active 100 s, mismatch 25 s",
+     "expected": "95, not capped",
+     "actual": "score 95, share 0.25",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Mismatch share 60 % → capped at 40",
+     "attr": "5 attempts, active 100 s, mismatch 60 s",
+     "expected": "40, capped",
+     "actual": "score 40 (capped), share 0.6",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Mismatch longer than active time → share 1, score 0",
+     "attr": "2 attempts, active 10 s, mismatch 99 s",
+     "expected": "0, share 1",
+     "actual": "score 0 (capped), share 1",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Zero active time → share 0",
+     "attr": "2 attempts, active 0 s, mismatch 5 s",
+     "expected": "80, share 0",
+     "actual": "score 80, share 0",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Rounded to one decimal",
+     "attr": "3 attempts, active 60 s",
+     "expected": "90.7",
+     "actual": "score 90.7, share 0",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-session-outcome",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "sessionOutcome",
+   "file": "src/utils/sessionScoring.js",
+   "title": "sessionOutcome() what happened in the session",
+   "objective": "To verify the outcome rules in order: no_movement (out of frame) → too_short (< 20 s) → completed (≥ 1 valid) → wrong_exercise → no_movement (still) → needs_work.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "1 valid rep, 20 s active → completed",
+     "attr": "{\"attempts\":1,\"valid\":1,\"score\":80,\"activeSeconds\":20}",
+     "expected": "completed",
+     "actual": "completed",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "19 s active → too_short",
+     "attr": "{\"attempts\":5,\"valid\":5,\"score\":95,\"activeSeconds\":19}",
+     "expected": "too_short",
+     "actual": "too_short",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Completed with a low score keeps counting (low_score)",
+     "attr": "{\"attempts\":5,\"valid\":3,\"score\":52,\"activeSeconds\":60}",
+     "expected": "completed / low_score",
+     "actual": "completed / low_score",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Score exactly 60 is not low",
+     "attr": "{\"attempts\":5,\"valid\":3,\"score\":60,\"activeSeconds\":60}",
+     "expected": "completed",
+     "actual": "completed",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "0 valid, mismatch 51 % → wrong_exercise",
+     "attr": "{\"attempts\":0,\"valid\":0,\"score\":null,\"activeSeconds\":60,\"mismatchShare\":0.51}",
+     "expected": "wrong_exercise",
+     "actual": "wrong_exercise",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "0 attempts, moving 10 % → no_movement (still)",
+     "attr": "{\"attempts\":0,\"valid\":0,\"score\":null,\"activeSeconds\":60,\"movingShare\":0.1}",
+     "expected": "no_movement / still",
+     "actual": "no_movement / still",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "0 attempts, moving 60 % → wrong_exercise (no_attempts)",
+     "attr": "{\"attempts\":0,\"valid\":0,\"score\":null,\"activeSeconds\":60,\"movingShare\":0.6}",
+     "expected": "wrong_exercise / no_attempts",
+     "actual": "wrong_exercise / no_attempts",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Out of frame 70 % with 0 attempts → no_movement",
+     "attr": "{\"attempts\":0,\"valid\":0,\"score\":null,\"activeSeconds\":10,\"durationSeconds\":60,\"outOfFrameShare\":0.7}",
+     "expected": "no_movement / out_of_frame",
+     "actual": "no_movement / out_of_frame",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Attempts but 0 valid → needs_work",
+     "attr": "{\"attempts\":6,\"valid\":0,\"score\":40,\"activeSeconds\":60}",
+     "expected": "needs_work / no_valid_reps",
+     "actual": "needs_work / no_valid_reps",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-shown-score",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "shownScore / xpEligibility",
+   "file": "src/utils/sessionScoring.js",
+   "title": "shownScore() / xpEligibility() what lists show and who earns XP",
+   "objective": "To verify that too_short / no_movement / wrong_exercise sessions show \"No score\" in lists and that only completed sessions with valid reps are XP-eligible.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "too_short: stored score hidden",
+     "attr": "{outcome:'too_short', accuracy_avg: 70}",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "no_movement: stored score hidden",
+     "attr": "{outcome:'no_movement', accuracy_avg: 70}",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "wrong_exercise: stored score hidden",
+     "attr": "{outcome:'wrong_exercise', accuracy_avg: 70}",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "completed: score shown",
+     "attr": "{outcome:'completed', accuracy_avg: 82}",
+     "expected": "82",
+     "actual": "82",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Completed with valid reps is XP-eligible",
+     "attr": "{outcome:'completed', reps_valid: 3}",
+     "expected": "eligible",
+     "actual": "eligible",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "needs_work is not XP-eligible",
+     "attr": "{outcome:'needs_work', reps_valid: 0}",
+     "expected": "\"No XP: no valid reps this session\"",
+     "actual": "No XP: no valid reps this session",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-set-tracker",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createSetTracker",
+   "file": "src/utils/setTracker.js",
+   "title": "createSetTracker() one set per session: counting and auto-end",
+   "objective": "To verify that only valid reps advance the set, revoked reps follow the engine down, the set completes at its target and \"finish\" fires exactly once after 2000 ms.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Valid reps advance the set",
+     "attr": "target 10; valid 0→3",
+     "expected": "repsInSet 3, no events",
+     "actual": "repsInSet 3, events []",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Rejected reps do not advance (count unchanged)",
+     "attr": "target 10; valid stays 2 while 3 rejected",
+     "expected": "repsInSet 2",
+     "actual": "repsInSet 2",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Revoked rep follows the engine down",
+     "attr": "valid 4 → 3 (mismatch revoked one)",
+     "expected": "repsInSet 3",
+     "actual": "repsInSet 3",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Set completes at the target",
+     "attr": "target 5; valid reaches 5 at t=5000",
+     "expected": "set_complete@5000, counting false",
+     "actual": "events [\"set_complete@5000\"], counting false",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Finish fires once, after 2 s",
+     "attr": "complete at 5000; updates at 6999, 7000, 9000, 12000",
+     "expected": "finish@7000 only",
+     "actual": "[\"set_complete@5000\",\"finish@7000\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Extra reps after the target are not counted in the set",
+     "attr": "target 5; valid 7",
+     "expected": "repsInSet 5",
+     "actual": "repsInSet 5",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "No target (60 s challenge) never auto-ends",
+     "attr": "target null; valid 0→40",
+     "expected": "phase free, no events",
+     "actual": "phase free, events []",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Invalid target (0 reps) behaves as free",
+     "attr": "target {reps: 0}",
+     "expected": "phase free",
+     "actual": "phase free",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Negative / fractional engine counts are sanitised",
+     "attr": "valid -3 then 2.9",
+     "expected": "repsInSet 0 then 2",
+     "actual": "[0,2]",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-validate-custom",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "validateCustom",
+   "file": "src/utils/setTracker.js",
+   "title": "validateCustom() custom sets 1–5 and reps 5–50",
+   "objective": "To verify the custom target limits at every boundary and that invalid types are rejected.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "1 × 5",
+     "attr": "sets=1, reps=5",
+     "expected": "valid (no errors)",
+     "actual": "valid",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "5 × 50",
+     "attr": "sets=5, reps=50",
+     "expected": "valid (no errors)",
+     "actual": "valid",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "3 × 10",
+     "attr": "sets=3, reps=10",
+     "expected": "valid (no errors)",
+     "actual": "valid",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "0 × 10",
+     "attr": "sets=0, reps=10",
+     "expected": "rejected",
+     "actual": "Sets must be 1–5",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "6 × 10",
+     "attr": "sets=6, reps=10",
+     "expected": "rejected",
+     "actual": "Sets must be 1–5",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "3 × 4",
+     "attr": "sets=3, reps=4",
+     "expected": "rejected",
+     "actual": "Reps per set must be 5–50",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "3 × 51",
+     "attr": "sets=3, reps=51",
+     "expected": "rejected",
+     "actual": "Reps per set must be 5–50",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "-1 × 10",
+     "attr": "sets=-1, reps=10",
+     "expected": "rejected",
+     "actual": "Sets must be 1–5",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "2.5 × 10",
+     "attr": "sets=2.5, reps=10",
+     "expected": "rejected",
+     "actual": "Sets must be 1–5",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "3 × 10",
+     "attr": "sets=3, reps=10",
+     "expected": "rejected",
+     "actual": "Sets must be 1–5",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "3 × NaN",
+     "attr": "sets=3, reps=NaN",
+     "expected": "rejected",
+     "actual": "Reps per set must be 5–50",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "null × null",
+     "attr": "sets=null, reps=null",
+     "expected": "rejected",
+     "actual": "Sets must be 1–5; Reps per set must be 5–50",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Missing target object",
+     "attr": "validateCustom(undefined)",
+     "expected": "rejected (2 errors)",
+     "actual": "Sets must be 1–5; Reps per set must be 5–50",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-setup-choices",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "setupChoices / readSessionSpec / setSummary",
+   "file": "src/utils/setTracker.js",
+   "title": "setupChoices() / readSessionSpec() / setSummary() workout setup options and set results",
+   "objective": "To verify that Gym never offers the 60 s challenge, the stored session spec is validated, and the summary describes the set result (next set, repeat, all done).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Gym, exercise in plan",
+     "attr": "mode gym, hasPlan true",
+     "expected": "options [plan, custom], active plan",
+     "actual": "{\"options\":[\"plan\",\"custom\"],\"active\":\"plan\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Gym ignores a stored challenge choice",
+     "attr": "mode gym, choice 'challenge'",
+     "expected": "active plan (no challenge in Gym)",
+     "actual": "{\"options\":[\"plan\",\"custom\"],\"active\":\"plan\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Athlete, not in plan",
+     "attr": "mode athlete, hasPlan false",
+     "expected": "options [challenge, custom], active custom",
+     "actual": "{\"options\":[\"challenge\",\"custom\"],\"active\":\"custom\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Valid stored spec",
+     "attr": "{source:'custom', target 2×5, set 2}",
+     "expected": "accepted",
+     "actual": "{\"source\":\"custom\",\"target\":{\"sets\":2,\"reps\":5,\"rest_s\":60},\"set_number\":2,\"group_id\":\"g\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Set number beyond the target",
+     "attr": "set 4 of 3",
+     "expected": "null (rejected)",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Corrupt JSON",
+     "attr": "'{not json'",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Unknown source",
+     "attr": "source 'hack'",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Set 1 of 3 reached",
+     "attr": "set 1, reached",
+     "expected": "kind next, nextSet 2, rest 90 s",
+     "actual": "{\"kind\":\"next\",\"title\":\"Set 1 of 3 done\",\"detail\":\"Next: Set 2 (rest 90 s recommended)\",\"nextSet\":2}",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Ended early → repeat the set",
+     "attr": "set 2, not reached",
+     "expected": "kind repeat, nextSet 2",
+     "actual": "{\"kind\":\"repeat\",\"title\":\"Set 2 of 3 not completed\",\"detail\":\"Next start repeats Set 2 (10 reps)\",\"nextSet\":2}",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Last set reached → all done",
+     "attr": "set 3 of 3, reached",
+     "expected": "kind done, no next set",
+     "actual": "{\"kind\":\"done\",\"title\":\"All 3 sets done 🎉 – exercise complete for today\",\"detail\":null,\"nextSet\":null}",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "60 s challenge has no set card",
+     "attr": "source 'challenge'",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Offline reached set moves the next set on",
+     "attr": "server sets_done 1 + outbox set 2 reached",
+     "expected": "next_set 3",
+     "actual": "{\"next_set\":3,\"sets_done\":2,\"done\":false,\"group_id\":\"g\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Outbox record of another day is ignored",
+     "attr": "outbox set 2 on yesterday",
+     "expected": "next_set 2",
+     "actual": "{\"next_set\":2,\"sets_done\":1,\"done\":false,\"group_id\":\"g\"}",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-athlete-metrics",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "repsPerMinute / consistencyPct / fatigueCheck / challenge",
+   "file": "src/utils/athleteMetrics.js",
+   "title": "athleteMetrics: reps/min, consistency, fatigue, 60 s challenge",
+   "objective": "To verify that reps/min uses active time, consistency is the share of valid reps within ±10 % of the median key metric (≥ 3 reps), fatigue compares the first and last third (≥ 6 reps, drop ≥ 10) and the 60 s personal best.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Reps per minute over active time",
+     "attr": "20 valid, 60 s active",
+     "expected": "20",
+     "actual": "20",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Reps per minute rounds to 0.1",
+     "attr": "7 valid, 45 s",
+     "expected": "9.3",
+     "actual": "9.3",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Zero active time",
+     "attr": "5 valid, 0 s",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Negative / NaN active time",
+     "attr": "5 valid, -10 s and NaN",
+     "expected": "null, null",
+     "actual": "[null,null]",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Consistency ±10 % of the median",
+     "attr": "key metrics 100, 105, 95, 130",
+     "expected": "75",
+     "actual": "75",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Exactly on the ±10 % band edge counts",
+     "attr": "key metrics 100, 100, 110, 90",
+     "expected": "100",
+     "actual": "100",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Fewer than 3 reps",
+     "attr": "2 reps",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Fatigue: clear drop",
+     "attr": "accuracy 95,94,93,90,85,82,80,79,78",
+     "expected": "drop ≥ 10, message shown",
+     "actual": "drop 15, message shown",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Fatigue: drop exactly 10 shows the message",
+     "attr": "first third 90, last third 80",
+     "expected": "drop 10, message shown",
+     "actual": "drop 10, message shown",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Fatigue: steady form",
+     "attr": "90,91,89,90,92,88",
+     "expected": "no message",
+     "actual": "drop 0.5, message none",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Fatigue: fewer than 6 reps",
+     "attr": "5 reps",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Only valid reps are used",
+     "attr": "4 valid + 1 rejected, 60 s",
+     "expected": "reps_per_min 4, consistency 100",
+     "actual": "reps/min 4, consistency 100",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Gym sessions get no athlete metrics",
+     "attr": "mode 'gym'",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "First challenge is a personal best",
+     "attr": "score 18, no previous best",
+     "expected": "new_best true, PB 18",
+     "actual": "{\"duration_s\":60,\"score\":18,\"personal_best\":18,\"previous_best\":null,\"new_best\":true}",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Equal to the best is not a new best",
+     "attr": "score 18, best 18",
+     "expected": "new_best false",
+     "actual": "{\"duration_s\":60,\"score\":18,\"personal_best\":18,\"previous_best\":18,\"new_best\":false}",
+     "result": "Pass"
+    },
+    {
+     "no": 16,
+     "name": "Countdown at 0 / 59 / 60 / 75 s",
+     "attr": "started 0, now 0, 59 000, 60 000, 75 000 ms",
+     "expected": "60, 1, 0, 0",
+     "actual": "[60,1,0,0]",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-is-completed",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "isCompleted",
+   "file": "src/utils/sessionRecord.js",
+   "title": "isCompleted() completed-session rule for local (outbox) records",
+   "objective": "To verify the completed rule (outcome completed AND ≥ 20 s active AND ≥ 1 valid rep), and that it matches the backend rule (sessions.service.status_of) for a reached set shorter than 20 s.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Completed, 20 s, 1 valid",
+     "attr": "{\"outcome\":\"completed\",\"active_seconds\":20,\"reps_valid\":1}",
+     "expected": "true",
+     "actual": "true",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "19 s active",
+     "attr": "{\"outcome\":\"completed\",\"active_seconds\":19,\"reps_valid\":5}",
+     "expected": "false",
+     "actual": "false",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "0 valid reps",
+     "attr": "{\"outcome\":\"completed\",\"active_seconds\":60,\"reps_valid\":0}",
+     "expected": "false",
+     "actual": "false",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Outcome needs_work",
+     "attr": "{\"outcome\":\"needs_work\",\"active_seconds\":60,\"reps_valid\":2}",
+     "expected": "false",
+     "actual": "false",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Old record without an outcome",
+     "attr": "{\"active_seconds\":30,\"reps_valid\":3}",
+     "expected": "true",
+     "actual": "true",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Reached set of 8 reps in 12 s (backend: completed)",
+     "attr": "{\"outcome\":\"completed\",\"active_seconds\":12,\"reps_valid\":8,\"target\":{\"sets\":3,\"reps\":8},\"set_number\":1,\"target_reached\":true}",
+     "expected": "true",
+     "actual": "true",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-stabilizer",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createLandmarkStabilizer",
+   "file": "src/utils/landmarkStabilizer.js",
+   "title": "createLandmarkStabilizer() per-joint hold of unreliable landmarks",
+   "objective": "To verify that a low-visibility landmark keeps its last good position for ≤ 200 ms and is then marked missing (visibility 0), and that a pose gap > 500 ms starts fresh.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Visible landmark passes through",
+     "attr": "elbow vis 0.9",
+     "expected": "same position, visible",
+     "actual": "x 0.5, vis 0.9",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Low visibility within 200 ms → last good position held",
+     "attr": "good at 0 ms (x 0.5); vis 0.2 at 100 ms (x 0.9)",
+     "expected": "x 0.5 held",
+     "actual": "x 0.5, vis 0.9",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Exactly 200 ms → still held",
+     "attr": "good at 0; vis 0.2 at 200 ms",
+     "expected": "held",
+     "actual": "x 0.5, vis 0.9",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "After 200 ms → missing (visibility 0)",
+     "attr": "good at 0; vis 0.2 at 100, 233 ms",
+     "expected": "visibility 0",
+     "actual": "x 0.9, vis 0",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Pose gap > 500 ms starts fresh",
+     "attr": "good at 0 (x 0.5); next frame at 700 ms vis 0.2",
+     "expected": "nothing held → visibility 0",
+     "actual": "x 0.9, vis 0",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "No pose (null) is returned unchanged",
+     "attr": "process(null)",
+     "expected": "image null",
+     "actual": "null",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

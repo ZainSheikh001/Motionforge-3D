@@ -1,0 +1,57 @@
+{
+ "file": "FT-plan",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:58:01.058Z",
+ "tables": [
+  {
+   "key": "FT-plan",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 12,
+   "title": "Functional Testing 12: My Plan",
+   "objective": "To verify the plan page shows Day / Week / Month views with only selectable exercises, and that a planned exercise shows \"2 / 3 sets\" after two plan sets (custom sets never count).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Views",
+     "attr": "open /workout-plan",
+     "expected": "Day, Week and Month tabs",
+     "actual": "Day, Week, Month",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Only selectable exercises",
+     "attr": "Week and Month views",
+     "expected": "no Deadlift / Hip Thrust anywhere",
+     "actual": "hidden-exercise mentions per view 0 / 0",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "'2 / 3 sets' after two plan sets",
+     "attr": "Fri Oct 16 2026: squat plan sets 1–2 of 3 reached + 1 custom set",
+     "expected": "'2 / 3 sets' for that exercise (custom not counted)",
+     "actual": "\"2 / 3 sets\" ×1; set labels [2 / 3 sets]",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Plan follows the saved profile on a new browser",
+     "attr": "account saved as Beginner, 5 days/week (e.g. set on another device); log in on a fresh browser → My Plan",
+     "expected": "plan chips 'Level: Beginner', 'Days/Week: 5 days' (same as GET /profile/me)",
+     "actual": "page: \"Mode: Gym Level: Beginner Days/Week: 5 days Style: Strength & control Volume: 3 sets × 8 reps · rest 90 s Session: 20 mi\"; API: beginner, 5 days",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Plan adherence card",
+     "attr": "Analytics → This Week's Plan Adherence",
+     "expected": "that day partial (not full)",
+     "actual": "\"THIS WEEK'S PLAN ADHERENCE Full completions vs your weekly target VIEW PLAN 0/4 Full days 0% full completion 4 remaining Full Partial Sun Mon Tue Wed Thu Fri Sa\"",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

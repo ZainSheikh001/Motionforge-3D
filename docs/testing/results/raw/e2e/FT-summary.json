@@ -1,0 +1,73 @@
+{
+ "file": "FT-summary",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:57:47.484Z",
+ "tables": [
+  {
+   "key": "FT-summary",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 11,
+   "title": "Functional Testing 11: Session Summary",
+   "objective": "To verify the summary shows the saved record: headline per outcome, valid / not-counted reps with reasons, the XP breakdown from the backend, the set result with \"Start Set 2\" / \"All sets done\", and confetti only on a celebration.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Completed, good score, set 1 of 3",
+     "attr": "8 valid at 95 %, custom 3 × 8, set 1 reached",
+     "expected": "outcome completed, score 95, '8 valid', '0 not counted', 'Start Set 2'; confetti only if this session levelled up",
+     "actual": "completed, \"SESSION COMPLETE\", score 95%, \"8 valid\", \"0 not counted\", button \"START SET 2\", confetti 1 (levelled up true)",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "XP breakdown = backend award",
+     "attr": "xp card vs gamification_events of the save response",
+     "expected": "headline +N XP = xp_earned; parts add up to it",
+     "actual": "\"XP & PROGRESS LEVEL UP! 🎉 YOU REACHED LEVEL 2 Beginner XP Earned +210 XP Base +50 Reps ≥ 90% +40 Clean set +20 Perfect session +100 New bad\"; parts sum 210; backend xp_earned 210",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Last set done",
+     "attr": "set 3 of 3 reached (sets 1 and 2 saved)",
+     "expected": "'All 3 sets done', confetti shown",
+     "actual": "\"ALL 3 SETS DONE 🎉 – EXERCISE COMPLETE FOR TODAY\", confetti 1",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Ended early → repeat the set",
+     "attr": "set 1 of 3 with 5 / 8 valid (target not reached)",
+     "expected": "'Repeat Set 1'",
+     "actual": "button \"REPEAT SET 1\"",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Completed with a low score",
+     "attr": "3 valid at 55 % + 3 rejected (partial range)",
+     "expected": "'keep practising' headline, Poor, advice card, reasons listed, no confetti",
+     "actual": "completed, \"SESSION COMPLETE: KEEP PRACTISING\", score 50%, advice 1, reasons \"Partial range ×3\", confetti 0",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Needs work (0 valid reps)",
+     "attr": "0 valid, 5 rejected",
+     "expected": "outcome needs_work, 'No XP: no valid reps this session'",
+     "actual": "needs_work, \"SESSION ENDED — NO REPS COUNTED\", xp \"XP & PROGRESS XP Earned NO XP No XP: no valid reps this sess\"",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Too short",
+     "attr": "12 s active, 2 valid",
+     "expected": "outcome too_short, 'No score'",
+     "actual": "too_short, \"SESSION TOO SHORT TO SCORE\", score \"NO SCORE\"",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

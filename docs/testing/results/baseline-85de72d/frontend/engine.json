@@ -1,0 +1,1211 @@
+{
+ "file": "engine",
+ "layer": "frontend",
+ "generated": "2026-10-17T04:10:25.254Z",
+ "tables": [
+  {
+   "key": "UF-bound-end-squat",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator('squat') Squat working-end boundary (knee angle ≤ 110°)",
+   "objective": "To verify that a squat rep reaches its working end exactly when the measured knee angle is at or below 110° (spec mover.end), tested at −10, −5, −1, 0, +1, +5 and +10° around it (side view, synthetic pose).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "knee angle = 110° − 10°",
+     "attr": "target 100°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 100° → end reached (counted)",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "knee angle = 110° − 5°",
+     "attr": "target 105°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 105° → end reached (counted)",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "knee angle = 110° − 1°",
+     "attr": "target 109°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 109° → end reached (counted)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "knee angle = 110° + 0°",
+     "attr": "target 110°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 110° → end not reached (rejected partial_range)",
+     "result": "Fail"
+    },
+    {
+     "no": 5,
+     "name": "knee angle = 110° + 1°",
+     "attr": "target 111°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 111° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "knee angle = 110° + 5°",
+     "attr": "target 115°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 114.99° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "knee angle = 110° + 10°",
+     "attr": "target 120°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 120° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-bound-end-pushup",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator('pushup') Push-up working-end boundary (elbow angle ≤ 128°)",
+   "objective": "To verify that a push-up rep reaches its working end exactly when the measured elbow angle is at or below 128° (spec mover.end), tested at −10, −5, −1, 0, +1, +5 and +10° around it (side view, synthetic pose).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "elbow angle = 128° − 10°",
+     "attr": "target 118°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 118.01° → end reached (counted)",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "elbow angle = 128° − 5°",
+     "attr": "target 123°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 123° → end reached (counted)",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "elbow angle = 128° − 1°",
+     "attr": "target 127°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 126.99° → end reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "elbow angle = 128° + 0°",
+     "attr": "target 128°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 128° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "elbow angle = 128° + 1°",
+     "attr": "target 129°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 129.01° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "elbow angle = 128° + 5°",
+     "attr": "target 133°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 133.01° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "elbow angle = 128° + 10°",
+     "attr": "target 138°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 137.99° → end not reached (no rep event (below the start band))",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-bound-end-dumbbell_bicep_curl",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator('dumbbell_bicep_curl') Bicep curl working-end boundary (elbow angle ≤ 112°)",
+   "objective": "To verify that a bicep curl rep reaches its working end exactly when the measured elbow angle is at or below 112° (spec mover.end), tested at −10, −5, −1, 0, +1, +5 and +10° around it (side view, synthetic pose).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "elbow angle = 112° − 10°",
+     "attr": "target 102°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 101.99° → end reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "elbow angle = 112° − 5°",
+     "attr": "target 107°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 107.01° → end reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "elbow angle = 112° − 1°",
+     "attr": "target 111°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 110.99° → end reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "elbow angle = 112° + 0°",
+     "attr": "target 112°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 111.99° → end not reached (rejected partial_range)",
+     "result": "Fail"
+    },
+    {
+     "no": 5,
+     "name": "elbow angle = 112° + 1°",
+     "attr": "target 113°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 113° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "elbow angle = 112° + 5°",
+     "attr": "target 117°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 117.01° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "elbow angle = 112° + 10°",
+     "attr": "target 122°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 121.99° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-bound-end-dumbbell_bent_over_row",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator('dumbbell_bent_over_row') Bent-over row working-end boundary (elbow angle ≤ 138°)",
+   "objective": "To verify that a bent-over row rep reaches its working end exactly when the measured elbow angle is at or below 138° (spec mover.end), tested at −10, −5, −1, 0, +1, +5 and +10° around it (side view, synthetic pose).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "elbow angle = 138° − 10°",
+     "attr": "target 128°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 128° → end reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "elbow angle = 138° − 5°",
+     "attr": "target 133°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 133.01° → end reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "elbow angle = 138° − 1°",
+     "attr": "target 137°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 136.99° → end reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "elbow angle = 138° + 0°",
+     "attr": "target 138°, side view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 137.99° → end not reached (rejected partial_range)",
+     "result": "Fail"
+    },
+    {
+     "no": 5,
+     "name": "elbow angle = 138° + 1°",
+     "attr": "target 139°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 138.99° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "elbow angle = 138° + 5°",
+     "attr": "target 143°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 143° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "elbow angle = 138° + 10°",
+     "attr": "target 148°, side view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 148.01° → end not reached (no rep event (below the start band))",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-bound-end-dumbbell_side_bend",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator('dumbbell_side_bend') Side bend working-end boundary (side-bend angle ≥ 11°)",
+   "objective": "To verify that a side bend rep reaches its working end exactly when the measured side-bend angle is at or above 11° (spec mover.end), tested at −10, −5, −1, 0, +1, +5 and +10° around it (front view, synthetic pose).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "side-bend angle = 11° − 10°",
+     "attr": "target 1°, front view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 1.01° → end not reached (no rep event (below the start band))",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "side-bend angle = 11° − 5°",
+     "attr": "target 6°, front view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 6° → end not reached (no rep event (below the start band))",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "side-bend angle = 11° − 1°",
+     "attr": "target 10°, front view, 30 fps",
+     "expected": "end not reached",
+     "actual": "measured 9.99° → end not reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "side-bend angle = 11° + 0°",
+     "attr": "target 11°, front view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 11° → end not reached (rejected partial_range)",
+     "result": "Fail"
+    },
+    {
+     "no": 5,
+     "name": "side-bend angle = 11° + 1°",
+     "attr": "target 12°, front view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 12° → end reached (rejected partial_range)",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "side-bend angle = 11° + 5°",
+     "attr": "target 16°, front view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 16° → end reached (counted)",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "side-bend angle = 11° + 10°",
+     "attr": "target 21°, front view, 30 fps",
+     "expected": "end reached",
+     "actual": "measured 21° → end reached (counted)",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-bound-count-squat",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator('squat') squat counted boundary (hip angle ≤ 102°, side view)",
+   "objective": "To verify that a squat is counted only when the hips get to 102° or lower (side view, spec travel reach_below) with the knees at ≤ 110° and a hip drop ≥ 40°, tested at −10 … +10° around 102°.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "hip angle = 102° − 10°",
+     "attr": "target hip 92°, side view",
+     "expected": "counted (if knee ≤ 110° and hip drop ≥ 40°)",
+     "actual": "hip 92°, knee 105.7°, drop 73.4° → counted",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "hip angle = 102° − 5°",
+     "attr": "target hip 97°, side view",
+     "expected": "counted (if knee ≤ 110° and hip drop ≥ 40°)",
+     "actual": "hip 97°, knee 110.2°, drop 68.4° → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "hip angle = 102° − 1°",
+     "attr": "target hip 101°, side view",
+     "expected": "counted (if knee ≤ 110° and hip drop ≥ 40°)",
+     "actual": "hip 100.99°, knee 113.8°, drop 64.4° → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "hip angle = 102° + 0°",
+     "attr": "target hip 102°, side view",
+     "expected": "counted (if knee ≤ 110° and hip drop ≥ 40°)",
+     "actual": "hip 102.01°, knee 114.7°, drop 63.4° → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "hip angle = 102° + 1°",
+     "attr": "target hip 103°, side view",
+     "expected": "rejected: partial_range",
+     "actual": "hip 103.01°, knee 115.6°, drop 62.4° → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "hip angle = 102° + 5°",
+     "attr": "target hip 107°, side view",
+     "expected": "rejected: partial_range",
+     "actual": "hip 107.01°, knee 119.2°, drop 58.4° → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "hip angle = 102° + 10°",
+     "attr": "target hip 112°, side view",
+     "expected": "rejected: partial_range",
+     "actual": "hip 112°, knee 123.7°, drop 53.4° → rejected partial_range",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-bound-count-dumbbell_bicep_curl",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator('dumbbell_bicep_curl') Bicep curl counted boundary (range ≥ 53.2°, side view)",
+   "objective": "To verify that a first bicep curl rep is counted only when its range of motion from the start pose is at least 53.2° (personal range 0.7 × dataset median 76° for the side view, and ≥ minRom 35°) and the working end is reached, tested at −10 … +10° around it.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "range = 53.2° − 10°",
+     "attr": "target range 43.2°, side view",
+     "expected": "rejected: partial_range",
+     "actual": "start 151.8°, turnaround 108.7°, range 43.1°, end reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "range = 53.2° − 5°",
+     "attr": "target range 48.2°, side view",
+     "expected": "rejected: partial_range",
+     "actual": "start 153.8°, turnaround 105.6°, range 48.2°, end reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "range = 53.2° − 1°",
+     "attr": "target range 52.2°, side view",
+     "expected": "rejected: partial_range",
+     "actual": "start 153°, turnaround 102°, range 51°, end reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "range = 53.2° + 0°",
+     "attr": "target range 53.2°, side view",
+     "expected": "counted (if end reached)",
+     "actual": "start 155.8°, turnaround 102°, range 53.8°, end reached → counted",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "range = 53.2° + 1°",
+     "attr": "target range 54.2°, side view",
+     "expected": "counted (if end reached)",
+     "actual": "start 155.7°, turnaround 101.5°, range 54.2°, end reached → counted",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "range = 53.2° + 5°",
+     "attr": "target range 58.2°, side view",
+     "expected": "counted (if end reached)",
+     "actual": "start 154.8°, turnaround 96.6°, range 58.2°, end reached → counted",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "range = 53.2° + 10°",
+     "attr": "target range 63.2°, side view",
+     "expected": "counted (if end reached)",
+     "actual": "start 157.1°, turnaround 93.9°, range 63.2°, end reached → counted",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-bound-count-dumbbell_bent_over_row",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator('dumbbell_bent_over_row') Bent-over row counted boundary (range ≥ 27.3°, front view)",
+   "objective": "To verify that a first bent-over row rep is counted only when its range of motion from the start pose is at least 27.3° (personal range 0.7 × dataset median 39° for the front view, and ≥ minRom 25°) and the working end is reached, tested at −10 … +10° around it.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "range = 27.3° − 10°",
+     "attr": "target range 17.3°, front view",
+     "expected": "rejected: partial_range",
+     "actual": "start 154.8°, turnaround 137.5°, range 17.3°, end reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "range = 27.3° − 5°",
+     "attr": "target range 22.3°, front view",
+     "expected": "rejected: partial_range",
+     "actual": "start 157.8°, turnaround 135.3°, range 22.5°, end reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "range = 27.3° − 1°",
+     "attr": "target range 26.3°, front view",
+     "expected": "rejected: partial_range",
+     "actual": "start 158.9°, turnaround 132.6°, range 26.3°, end reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "range = 27.3° + 0°",
+     "attr": "target range 27.3°, front view",
+     "expected": "counted (if end reached)",
+     "actual": "start 158.2°, turnaround 130.9°, range 27.3°, end reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "range = 27.3° + 1°",
+     "attr": "target range 28.3°, front view",
+     "expected": "counted (if end reached)",
+     "actual": "start 157.7°, turnaround 129.7°, range 28°, end reached → counted",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "range = 27.3° + 5°",
+     "attr": "target range 32.3°, front view",
+     "expected": "counted (if end reached)",
+     "actual": "start 159°, turnaround 126.7°, range 32.3°, end reached → counted",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "range = 27.3° + 10°",
+     "attr": "target range 37.3°, front view",
+     "expected": "counted (if end reached)",
+     "actual": "start 160.4°, turnaround 123.1°, range 37.3°, end reached → counted",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-bound-count-dumbbell_side_bend",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator('dumbbell_side_bend') Side bend counted boundary (range ≥ 7.7°, front view)",
+   "objective": "To verify that a first side bend rep is counted only when its range of motion from the start pose is at least 7.7° (personal range 0.55 × dataset median 14° for the front view, and ≥ minRom 5°) and the working end is reached, tested at −10 … +10° around it.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "range = 7.7° − 10°",
+     "attr": "target range -2.3°, front view",
+     "expected": "rejected: partial_range",
+     "actual": "start 8.5°, turnaround 8.8°, range 0.3°, end not reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "range = 7.7° − 5°",
+     "attr": "target range 2.7°, front view",
+     "expected": "rejected: partial_range",
+     "actual": "start 6.6°, turnaround 9.3°, range 2.7°, end not reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "range = 7.7° − 1°",
+     "attr": "target range 6.7°, front view",
+     "expected": "rejected: partial_range",
+     "actual": "start 5.2°, turnaround 11.8°, range 6.6°, end reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "range = 7.7° + 0°",
+     "attr": "target range 7.7°, front view",
+     "expected": "counted (if end reached)",
+     "actual": "start 4.8°, turnaround 12.5°, range 7.7°, end reached → rejected partial_range",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "range = 7.7° + 1°",
+     "attr": "target range 8.7°, front view",
+     "expected": "counted (if end reached)",
+     "actual": "start 4.5°, turnaround 13.3°, range 8.8°, end reached → counted",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "range = 7.7° + 5°",
+     "attr": "target range 12.7°, front view",
+     "expected": "counted (if end reached)",
+     "actual": "start 4.1°, turnaround 16.7°, range 12.6°, end reached → counted",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "range = 7.7° + 10°",
+     "attr": "target range 17.7°, front view",
+     "expected": "counted (if end reached)",
+     "actual": "start 3.3°, turnaround 21°, range 17.7°, end reached → counted",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-validator",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator() rep validation scenarios (synthetic sequences)",
+   "objective": "To verify that clean reps are counted, partial reps and form faults are rejected with the right reason, non-attempts are not logged, views the exercise cannot be judged from pause counting, and low frame rate / lost frames behave as specified.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Squat: 5 clean reps, side view",
+     "attr": "squat, 5 reps, yaw 90°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Squat: 5 clean reps, diagonal view",
+     "attr": "squat, 5 reps, yaw 45°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Squat: 5 clean reps, front view",
+     "attr": "squat, 5 reps, yaw 0°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Push-up: 5 clean reps, side view",
+     "attr": "pushup, 5 reps, yaw 90°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Push-up: 5 clean reps, diagonal view",
+     "attr": "pushup, 5 reps, yaw 45°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Bicep curl: 5 clean reps, side view",
+     "attr": "dumbbell_bicep_curl, 5 reps, yaw 90°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Bicep curl: 5 clean reps, diagonal view",
+     "attr": "dumbbell_bicep_curl, 5 reps, yaw 45°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Bicep curl: 5 clean reps, front view",
+     "attr": "dumbbell_bicep_curl, 5 reps, yaw 0°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Bent-over row: 5 clean reps, side view",
+     "attr": "dumbbell_bent_over_row, 5 reps, yaw 90°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Bent-over row: 5 clean reps, diagonal view",
+     "attr": "dumbbell_bent_over_row, 5 reps, yaw 45°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Bent-over row: 5 clean reps, front view",
+     "attr": "dumbbell_bent_over_row, 5 reps, yaw 0°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Side bend: 5 clean reps, front view",
+     "attr": "dumbbell_side_bend, 5 reps, yaw 0°",
+     "expected": "5 counted, 0 rejected",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Squat: 2 full + 3 half reps",
+     "attr": "squat, depth 1.0 ×2 then 0.45 ×3, side",
+     "expected": "2 counted, 3 rejected partial_range",
+     "actual": "2 counted, 3 rejected (partial_range×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Push-up: 2 full + 3 half reps",
+     "attr": "pushup, depth 1.0 ×2 then 0.45 ×3, side",
+     "expected": "2 counted, 3 rejected partial_range",
+     "actual": "2 counted, 3 rejected (partial_range×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Bicep curl: 2 full + 3 half reps",
+     "attr": "dumbbell_bicep_curl, depth 1.0 ×2 then 0.45 ×3, side",
+     "expected": "2 counted, 3 rejected partial_range",
+     "actual": "2 counted, 3 rejected (partial_range×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 16,
+     "name": "Bent-over row: 2 full + 3 half reps",
+     "attr": "dumbbell_bent_over_row, depth 1.0 ×2 then 0.45 ×3, side",
+     "expected": "2 counted, 3 rejected partial_range",
+     "actual": "2 counted, 3 rejected (partial_range×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 17,
+     "name": "Side bend: 2 full + 3 half reps",
+     "attr": "dumbbell_side_bend, depth 1.0 ×2 then 0.6 ×3, front",
+     "expected": "2 counted, 3 rejected partial_range",
+     "actual": "2 counted, 3 rejected (partial_range×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 18,
+     "name": "Side bend: twitch past the start band (< 500 ms) is not logged",
+     "attr": "side bend, 2 full + 3 at depth 0.45 (peak 9°, start band ≤ 8°)",
+     "expected": "2 counted, 0 rejected (wobble rule)",
+     "actual": "2 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 19,
+     "name": "Squat: fault knee_valgus on every rep",
+     "attr": "squat, 3 reps, fault knee_valgus, front",
+     "expected": "0 counted, 3 rejected knee_valgus",
+     "actual": "0 counted, 3 rejected (knee_valgus×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 20,
+     "name": "Squat: fault heel_lift on every rep",
+     "attr": "squat, 3 reps, fault heel_lift, side",
+     "expected": "0 counted, 3 rejected heels_lifted",
+     "actual": "0 counted, 3 rejected (heels_lifted×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 21,
+     "name": "Squat: fault excess_lean on every rep",
+     "attr": "squat, 3 reps, fault excess_lean, side",
+     "expected": "0 counted, 3 rejected back_moved",
+     "actual": "0 counted, 3 rejected (back_moved×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 22,
+     "name": "Push-up: fault hip_sag on every rep",
+     "attr": "pushup, 3 reps, fault hip_sag, side",
+     "expected": "0 counted, 3 rejected hip_sag",
+     "actual": "0 counted, 3 rejected (hip_sag×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 23,
+     "name": "Push-up: fault hip_pike on every rep",
+     "attr": "pushup, 3 reps, fault hip_pike, side",
+     "expected": "0 counted, 3 rejected hip_pike",
+     "actual": "0 counted, 3 rejected (hip_pike×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 24,
+     "name": "Push-up: fault knees_down on every rep",
+     "attr": "pushup, 3 reps, fault knees_down, side",
+     "expected": "0 counted, 3 rejected knees_down",
+     "actual": "0 counted, 3 rejected (knees_down×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 25,
+     "name": "Push-up: fault elbow_flare on every rep",
+     "attr": "pushup, 3 reps, fault elbow_flare, diagonal",
+     "expected": "0 counted, 3 rejected elbow_flare",
+     "actual": "0 counted, 3 rejected (elbow_flare×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 26,
+     "name": "Bicep curl: fault body_swing on every rep",
+     "attr": "dumbbell_bicep_curl, 3 reps, fault body_swing, side",
+     "expected": "0 counted, 3 rejected body_swing",
+     "actual": "0 counted, 3 rejected (body_swing×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 27,
+     "name": "Bicep curl: fault elbow_drift on every rep",
+     "attr": "dumbbell_bicep_curl, 3 reps, fault elbow_drift, side",
+     "expected": "0 counted, 3 rejected arm_swing",
+     "actual": "0 counted, 3 rejected (arm_swing×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 28,
+     "name": "Bicep curl: fault shrug on every rep",
+     "attr": "dumbbell_bicep_curl, 3 reps, fault shrug, side",
+     "expected": "0 counted, 3 rejected shrug",
+     "actual": "0 counted, 3 rejected (shrug×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 29,
+     "name": "Bicep curl: fault squat_legs on every rep",
+     "attr": "dumbbell_bicep_curl, 3 reps, fault squat_legs, side",
+     "expected": "0 counted, 3 rejected different_movement",
+     "actual": "0 counted, 3 rejected (different_movement×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 30,
+     "name": "Bent-over row: fault arm_forward on every rep",
+     "attr": "dumbbell_bent_over_row, 3 reps, fault arm_forward, side",
+     "expected": "0 counted, 3 rejected different_movement",
+     "actual": "0 counted, 3 rejected (different_movement×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 31,
+     "name": "Bent-over row: fault arm_sideways on every rep",
+     "attr": "dumbbell_bent_over_row, 3 reps, fault arm_sideways, side",
+     "expected": "0 counted, 3 rejected different_movement",
+     "actual": "0 counted, 3 rejected (different_movement×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 32,
+     "name": "Bent-over row: fault wrist_forward on every rep",
+     "attr": "dumbbell_bent_over_row, 3 reps, fault wrist_forward, side",
+     "expected": "0 counted, 3 rejected different_movement",
+     "actual": "0 counted, 3 rejected (different_movement×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 33,
+     "name": "Bent-over row: fault stand_up on every rep",
+     "attr": "dumbbell_bent_over_row, 3 reps, fault stand_up, side",
+     "expected": "0 counted, 3 rejected back_moved",
+     "actual": "0 counted, 3 rejected (back_moved×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 34,
+     "name": "Side bend: fault forward_lean on every rep",
+     "attr": "dumbbell_side_bend, 3 reps, fault forward_lean, front",
+     "expected": "0 counted, 3 rejected forward_lean",
+     "actual": "0 counted, 3 rejected (forward_lean×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 35,
+     "name": "Side bend: fault arm_drift on every rep",
+     "attr": "dumbbell_side_bend, 3 reps, fault arm_drift, front",
+     "expected": "0 counted, 3 rejected different_movement",
+     "actual": "0 counted, 3 rejected (different_movement×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 36,
+     "name": "Side bend: fault elbow_curl on every rep",
+     "attr": "dumbbell_side_bend, 3 reps, fault elbow_curl, front",
+     "expected": "0 counted, 3 rejected different_movement",
+     "actual": "0 counted, 3 rejected (different_movement×3)",
+     "result": "Pass"
+    },
+    {
+     "no": 37,
+     "name": "Squat: knee valgus not judged from the side (front-view check)",
+     "attr": "squat, 3 reps, knee_valgus, side",
+     "expected": "3 counted",
+     "actual": "3 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 38,
+     "name": "Squat: forward lean in front view is advisory (cue, rep still counts)",
+     "attr": "squat, 3 reps, excess_lean, front (trunk incline below the front severe tier 79°)",
+     "expected": "3 counted, forward_lean recorded",
+     "actual": "3 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 39,
+     "name": "Curl: brief elbow drift late in rep 2 (advisory)",
+     "attr": "curl, 3 reps, elbow_drift_step on rep 2 from 70 %",
+     "expected": "3 counted, error recorded on rep 2 only",
+     "actual": "3 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 40,
+     "name": "Curl: arm raised past 60° is not an attempt (attempt gate)",
+     "attr": "curl, 3 reps, front_raise_arm",
+     "expected": "0 rep events logged",
+     "actual": "0 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 41,
+     "name": "Row: arm circles are not an attempt",
+     "attr": "row, 3 reps, arm_circle",
+     "expected": "0 rep events logged",
+     "actual": "0 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 42,
+     "name": "Curl: alternating arms = one rep per arm cycle",
+     "attr": "curl, 6 cycles, arms alternate",
+     "expected": "6 counted (3 left, 3 right)",
+     "actual": "6 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 43,
+     "name": "Side bend from the side view is not judged",
+     "attr": "side bend, 3 reps, side view (spec views: front only)",
+     "expected": "0 counted",
+     "actual": "0 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 44,
+     "name": "Walking in front of the camera logs nothing (squat)",
+     "attr": "movement walk, 4 cycles",
+     "expected": "0 rep events",
+     "actual": "0 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 45,
+     "name": "Standing still logs nothing (push-up)",
+     "attr": "movement stand, 6 s",
+     "expected": "0 rep events",
+     "actual": "0 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 46,
+     "name": "Squat at 15 fps",
+     "attr": "squat, 5 reps, fps 15",
+     "expected": "5 counted",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 47,
+     "name": "Push-up with landmark noise (σ 0.004)",
+     "attr": "pushup, 5 reps, noise 0.004",
+     "expected": "5 counted",
+     "actual": "5 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 48,
+     "name": "Body lost > 500 ms mid-rep: that rep is not counted",
+     "attr": "squat, 3 reps of 2 s, no pose 2 800–3 600 ms (rep 2)",
+     "expected": "2 counted, rep 2 not counted",
+     "actual": "2 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 49,
+     "name": "Body lost 100 ms mid-rep (short gap): rep still counts",
+     "attr": "squat, 3 reps, no pose 2 800–2 900 ms",
+     "expected": "3 counted",
+     "actual": "3 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 50,
+     "name": "Pause at the top and bottom: one rep each",
+     "attr": "push-up, 2 reps, holds 1.5 s",
+     "expected": "2 counted",
+     "actual": "2 counted, 0 rejected",
+     "result": "Pass"
+    },
+    {
+     "no": 51,
+     "name": "Bounce at the bottom: still one rep",
+     "attr": "squat, 3 reps, bounce, hold 0.7 s",
+     "expected": "3 counted",
+     "actual": "3 counted, 0 rejected",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-rep-event",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMovementValidator (rep events)",
+   "file": "src/utils/movementValidator.js",
+   "title": "createMovementValidator() rep event content: accuracy, key metric, errors",
+   "objective": "To verify that a clean rep scores 100, a faulted rep scores lower with the error attributed to the rep where it first appeared, and the key metric is the mover value at the turnaround.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Clean squat rep accuracy",
+     "attr": "squat, 1 clean rep, side",
+     "expected": "accuracy 100, no errors",
+     "actual": "accuracy 100, errors []",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Key metric = turnaround knee angle",
+     "attr": "squat depth 0.8 (raw min knee 92.9°)",
+     "expected": "peak within 1° of 92.9°",
+     "actual": "peak 93.2°",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Advisory fault lowers accuracy",
+     "attr": "squat front, excess_lean",
+     "expected": "accuracy < 100",
+     "actual": "accuracy 89",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Fault in rep 3 only is attributed to rep 3",
+     "attr": "pushup, 3 reps, hip_sag on rep 3 (faultRep 2)",
+     "expected": "reps 1–2 counted, rep 3 rejected hip_sag",
+     "actual": "rep 1 counted; rep 2 counted; rep 3 rejected hip_sag",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Rejected rep carries a reason",
+     "attr": "curl, 1 rep, body_swing",
+     "expected": "valid false, reason body_swing",
+     "actual": "valid false, reason body_swing",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-mismatch",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createMismatchDetector",
+   "file": "src/utils/movementMismatch.js",
+   "title": "createMismatchDetector() wrong-exercise detection gates",
+   "objective": "To verify that clean sessions, resting and setting up never raise an alert, that switching to another exercise is flagged within the 4 s window and named, that only selectable exercises are ever named, and that the alert clears after returning to the selected exercise.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Squat: clean session",
+     "attr": "squat, 5 clean reps",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Squat: resting / fidgeting",
+     "attr": "squat selected, rest 7.5 s with noise",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Push-up: clean session",
+     "attr": "pushup, 5 clean reps",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Push-up: resting / fidgeting",
+     "attr": "pushup selected, rest 7.5 s with noise",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Bicep curl: clean session",
+     "attr": "dumbbell_bicep_curl, 5 clean reps",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Bicep curl: resting / fidgeting",
+     "attr": "dumbbell_bicep_curl selected, rest 7.5 s with noise",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Bent-over row: clean session",
+     "attr": "dumbbell_bent_over_row, 5 clean reps",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Bent-over row: resting / fidgeting",
+     "attr": "dumbbell_bent_over_row selected, rest 7.5 s with noise",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Side bend: clean session",
+     "attr": "dumbbell_side_bend, 5 clean reps",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Side bend: resting / fidgeting",
+     "attr": "dumbbell_side_bend selected, rest 7.5 s with noise",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Curl → squat switch flagged within 4 s",
+     "attr": "curl selected: 3 curls then 4 squats",
+     "expected": "alert ≤ 4 000 ms after the switch",
+     "actual": "flagged after 1667 ms",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Squat → curl switch is named",
+     "attr": "squat selected: 2 squats then 5 curls",
+     "expected": "alert names 'dumbbell_bicep_curl'",
+     "actual": "dumbbell_bicep_curl",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Alert clears after returning to the exercise",
+     "attr": "squat selected: 2 squats, 4 push-ups, 3 squats",
+     "expected": "alert during push-ups, cleared at the end",
+     "actual": "raised true, active at end false",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Hidden exercise never named (classifier says deadlift)",
+     "attr": "squat selected; hinge movement; classifier {label:'deadlift', 0.95}",
+     "expected": "no alert names deadlift / hip_thrust",
+     "actual": "198 alert frames, names [null]",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Walking into place does not arm the detector",
+     "attr": "pushup selected; walk 6 s, then 3 push-ups",
+     "expected": "no alert",
+     "actual": "no alert",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

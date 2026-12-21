@@ -1,0 +1,25 @@
+{
+ "file": "FT-camera-denied",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:59:22.442Z",
+ "tables": [
+  {
+   "key": "FT-camera-denied",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 10,
+   "title": "Functional Testing 10: Live Workout with camera access denied",
+   "objective": "To verify a clear error and a Retry button are shown when camera access is denied, and no session is started.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Camera permission denied",
+     "attr": "Start Workout with camera access blocked",
+     "expected": "'Pose tracking failed to start' + 'Allow camera access…' + Retry; no LIVE badge",
+     "actual": "error shown, hint true, Retry true, LIVE 0; detail \"Permission denied\"",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

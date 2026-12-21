@@ -1,0 +1,858 @@
+[
+ {
+  "rule": "BR-1.1",
+  "conditions": "set_number = None (single session / 60-s challenge)",
+  "expected": "50",
+  "actual": "50",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.2",
+  "conditions": "set_number = 1",
+  "expected": "50",
+  "actual": "50",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.3",
+  "conditions": "set_number = 2",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.4",
+  "conditions": "set_number = 3",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.5",
+  "conditions": "1 valid rep at accuracy 89",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.6",
+  "conditions": "1 valid rep at accuracy 90",
+  "expected": "5",
+  "actual": "5",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.7",
+  "conditions": "49 valid reps ≥ 90",
+  "expected": "245",
+  "actual": "245",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.8",
+  "conditions": "50 valid reps ≥ 90",
+  "expected": "250",
+  "actual": "250",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.9",
+  "conditions": "51 valid reps ≥ 90 (cap 50)",
+  "expected": "250",
+  "actual": "250",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.10",
+  "conditions": "4 valid reps, no form errors",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.11",
+  "conditions": "5 valid reps, no form errors",
+  "expected": "20",
+  "actual": "20",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.12",
+  "conditions": "5 valid reps, knee_valgus_left on the reps",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.13",
+  "conditions": "5 valid reps, form error only in the session's error_counts (between reps)",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.14",
+  "conditions": "record: 5 valid reps, only range / partial_range / travel_ / exercise_mismatch keys (reps + error_counts)",
+  "expected": "20",
+  "actual": "20",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.15",
+  "conditions": "score 90.0, 8 valid",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.16",
+  "conditions": "score 90.1, 8 valid",
+  "expected": "100",
+  "actual": "100",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.17",
+  "conditions": "score 99, 4 valid",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.18",
+  "conditions": "SDS check: 8 valid ≥ 90, score 92, set had errors → 50+40+0+100",
+  "expected": "190",
+  "actual": "190",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.19",
+  "conditions": "190-XP session, 1,310 already earned today (total 1,500)",
+  "expected": "(190, False)",
+  "actual": "(190, False)",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.20",
+  "conditions": "190-XP session, 1,400 already earned today",
+  "expected": "(100, True)",
+  "actual": "(100, True)",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.21",
+  "conditions": "190-XP session, 1,500 already earned today",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.22",
+  "conditions": "record status 'incomplete' (8 valid, score 92)",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.23",
+  "conditions": "record without status, outcome needs_work",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-1.24",
+  "conditions": "record status 'completed'",
+  "expected": "210",
+  "actual": "210",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br1_session_xp"
+ },
+ {
+  "rule": "BR-2.1",
+  "conditions": "total XP 0",
+  "expected": "1",
+  "actual": "1",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.2",
+  "conditions": "total XP 499",
+  "expected": "1",
+  "actual": "1",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.3",
+  "conditions": "total XP 500",
+  "expected": "2",
+  "actual": "2",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.4",
+  "conditions": "total XP 1099",
+  "expected": "2",
+  "actual": "2",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.5",
+  "conditions": "total XP 1100",
+  "expected": "3",
+  "actual": "3",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.6",
+  "conditions": "total XP 1799",
+  "expected": "3",
+  "actual": "3",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.7",
+  "conditions": "total XP 1800",
+  "expected": "4",
+  "actual": "4",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.8",
+  "conditions": "total XP 2599",
+  "expected": "4",
+  "actual": "4",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.9",
+  "conditions": "total XP 2600",
+  "expected": "5",
+  "actual": "5",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.10",
+  "conditions": "total XP 8099",
+  "expected": "9",
+  "actual": "9",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.11",
+  "conditions": "total XP 8100",
+  "expected": "10",
+  "actual": "10",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.12",
+  "conditions": "total XP to reach level 1 = 500(L−1) + 50(L−1)(L−2)",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.13",
+  "conditions": "total XP to reach level 2 = 500(L−1) + 50(L−1)(L−2)",
+  "expected": "500",
+  "actual": "500",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.14",
+  "conditions": "total XP to reach level 3 = 500(L−1) + 50(L−1)(L−2)",
+  "expected": "1100",
+  "actual": "1100",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.15",
+  "conditions": "total XP to reach level 5 = 500(L−1) + 50(L−1)(L−2)",
+  "expected": "2600",
+  "actual": "2600",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.16",
+  "conditions": "total XP to reach level 10 = 500(L−1) + 50(L−1)(L−2)",
+  "expected": "8100",
+  "actual": "8100",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.17",
+  "conditions": "title at level 1",
+  "expected": "Beginner",
+  "actual": "Beginner",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.18",
+  "conditions": "title at level 4",
+  "expected": "Beginner",
+  "actual": "Beginner",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.19",
+  "conditions": "title at level 5",
+  "expected": "Active Mover",
+  "actual": "Active Mover",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.20",
+  "conditions": "title at level 9",
+  "expected": "Active Mover",
+  "actual": "Active Mover",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.21",
+  "conditions": "title at level 10",
+  "expected": "Fitness Enthusiast",
+  "actual": "Fitness Enthusiast",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.22",
+  "conditions": "title at level 14",
+  "expected": "Fitness Enthusiast",
+  "actual": "Fitness Enthusiast",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.23",
+  "conditions": "title at level 15",
+  "expected": "Form Specialist",
+  "actual": "Form Specialist",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.24",
+  "conditions": "title at level 19",
+  "expected": "Form Specialist",
+  "actual": "Form Specialist",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.25",
+  "conditions": "title at level 20",
+  "expected": "Movement Master",
+  "actual": "Movement Master",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.26",
+  "conditions": "title at level 29",
+  "expected": "Movement Master",
+  "actual": "Movement Master",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-2.27",
+  "conditions": "title at level 30",
+  "expected": "MotionForge Elite",
+  "actual": "MotionForge Elite",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br2_levels"
+ },
+ {
+  "rule": "BR-3.1",
+  "conditions": "outcome completed, active 20 s, 1 valid",
+  "expected": "completed",
+  "actual": "completed",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.2",
+  "conditions": "outcome completed, active 19 s, 1 valid, no set",
+  "expected": "incomplete",
+  "actual": "incomplete",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.3",
+  "conditions": "outcome completed, active 20 s, 0 valid",
+  "expected": "incomplete",
+  "actual": "incomplete",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.4",
+  "conditions": "outcome needs_work, active 60 s, 3 valid",
+  "expected": "incomplete",
+  "actual": "incomplete",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.5",
+  "conditions": "outcome too_short, set reached (5 / 5)",
+  "expected": "incomplete",
+  "actual": "incomplete",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.6",
+  "conditions": "no outcome (old record), active 20 s, 1 valid",
+  "expected": "completed",
+  "actual": "completed",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.7",
+  "conditions": "outcome completed, active 10 s, set reached, 5 valid, target 5",
+  "expected": "completed",
+  "actual": "completed",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.8",
+  "conditions": "active 10 s, set reached flag, 4 valid, target 4 (needs max(5, 4) = 5)",
+  "expected": "incomplete",
+  "actual": "incomplete",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.9",
+  "conditions": "active 10 s, set reached flag, 9 valid, target 10",
+  "expected": "incomplete",
+  "actual": "incomplete",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.10",
+  "conditions": "active 10 s, 10 valid, target 10, set_number missing",
+  "expected": "incomplete",
+  "actual": "incomplete",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.11",
+  "conditions": "set_reached(): 10 valid, target 10, reached, set 2",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-3.12",
+  "conditions": "set_reached(): target_reached false",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br3_session_status"
+ },
+ {
+  "rule": "BR-7.1a",
+  "conditions": "first_session: target − 1",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.1b",
+  "conditions": "first_session: at target",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.2a",
+  "conditions": "perfect_form: target − 1",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.2b",
+  "conditions": "perfect_form: at target",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.3a",
+  "conditions": "ten_sessions: target − 1",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.3b",
+  "conditions": "ten_sessions: at target",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.4a",
+  "conditions": "no_knee_valgus: target − 1",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.4b",
+  "conditions": "no_knee_valgus: at target",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.5a",
+  "conditions": "streak_master: target − 1",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.5b",
+  "conditions": "streak_master: at target",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.6a",
+  "conditions": "form_master: target − 1",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.6b",
+  "conditions": "form_master: at target",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.7a",
+  "conditions": "week_warrior: target − 1",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.7b",
+  "conditions": "week_warrior: at target",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.8a",
+  "conditions": "century: target − 1",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.8b",
+  "conditions": "century: at target",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.9a",
+  "conditions": "all_rounder: target − 1",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.9b",
+  "conditions": "all_rounder: at target",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.10",
+  "conditions": "perfect_form: score 99 but only 4 valid reps",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.11",
+  "conditions": "form_master: 6 above 85, one at 85.0, then 1 above (run resets)",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.12",
+  "conditions": "all_rounder: 4 selectable + deadlift + hip thrust (hidden don't count)",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.13",
+  "conditions": "condition lost: century recomputed after its qualifying session is gone (99 left)",
+  "expected": "False",
+  "actual": "False",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.14",
+  "conditions": "9 badges in the catalog",
+  "expected": "9",
+  "actual": "9",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_badges"
+ },
+ {
+  "rule": "BR-7.15",
+  "conditions": "assign_week: number of challenges",
+  "expected": "3",
+  "actual": "3",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.16",
+  "conditions": "assign_week: 1 exercise, 1 consistency, 1 quality / form",
+  "expected": "(True, True, True)",
+  "actual": "(True, True, True)",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.17",
+  "conditions": "same user + week → same challenges (deterministic)",
+  "expected": "True",
+  "actual": "True",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.18",
+  "conditions": "week_start of Sunday 2026-10-18",
+  "expected": "2026-10-12",
+  "actual": "2026-10-12",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.19",
+  "conditions": "week_start of Monday 2026-10-12",
+  "expected": "2026-10-12",
+  "actual": "2026-10-12",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.20",
+  "conditions": "new user (2 completed sessions) → targets × 0.6",
+  "expected": "[6, 3, 18]",
+  "actual": "[6, 3, 18]",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.21",
+  "conditions": "3 completed sessions → full targets",
+  "expected": "[10, 5, 30]",
+  "actual": "[10, 5, 30]",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.22",
+  "conditions": "240 user-weeks: exact same set as last week",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.23",
+  "conditions": "240 user-weeks with deadlift / hip thrust in the pool: hidden-exercise challenge assigned",
+  "expected": "0",
+  "actual": "0",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.24",
+  "conditions": "pool only deadlift + hip thrust → falls back to squat",
+  "expected": "squat",
+  "actual": "squat",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.25",
+  "conditions": "deep_pushups_20: 19 valid push-ups",
+  "expected": "(19, False)",
+  "actual": "(19, False)",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-7.26",
+  "conditions": "deep_pushups_20: 20 valid push-ups",
+  "expected": "(20, True)",
+  "actual": "(20, True)",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br7_challenges"
+ },
+ {
+  "rule": "BR-8.1",
+  "conditions": "record with key 'landmarks'",
+  "expected": "422",
+  "actual": "422",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br8_raw_pose_guard"
+ },
+ {
+  "rule": "BR-8.2",
+  "conditions": "record with key 'keypoints'",
+  "expected": "422",
+  "actual": "422",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br8_raw_pose_guard"
+ },
+ {
+  "rule": "BR-8.3",
+  "conditions": "record with key 'frames'",
+  "expected": "422",
+  "actual": "422",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br8_raw_pose_guard"
+ },
+ {
+  "rule": "BR-8.4",
+  "conditions": "record with key 'video'",
+  "expected": "422",
+  "actual": "422",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br8_raw_pose_guard"
+ },
+ {
+  "rule": "BR-8.5",
+  "conditions": "record with key 'image'",
+  "expected": "422",
+  "actual": "422",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br8_raw_pose_guard"
+ },
+ {
+  "rule": "BR-8.6",
+  "conditions": "record with key 'pixel_data'",
+  "expected": "422",
+  "actual": "422",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br8_raw_pose_guard"
+ },
+ {
+  "rule": "BR-8.7",
+  "conditions": "key nested in reps[0] ('world_landmark')",
+  "expected": "422",
+  "actual": "422",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br8_raw_pose_guard"
+ },
+ {
+  "rule": "BR-8.8",
+  "conditions": "key in mixed case ('VideoBlob')",
+  "expected": "422",
+  "actual": "422",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br8_raw_pose_guard"
+ },
+ {
+  "rule": "BR-8.9",
+  "conditions": "normal session record keys only",
+  "expected": "200",
+  "actual": "200",
+  "result": "Pass",
+  "test": "motionforge-backend/tests/test_business_rules.py::test_br8_raw_pose_guard"
+ }
+]

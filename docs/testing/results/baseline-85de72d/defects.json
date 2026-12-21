@@ -1,0 +1,122 @@
+[
+  {
+    "id": "D-1",
+    "severity": "Low",
+    "status": "Open",
+    "module": "AI pipeline (angleCalculator3D)",
+    "title": "calculateAngle3D() returns NaN when a coordinate is NaN",
+    "steps": "Call calculateAngle3D(A, B, C) with A.x = NaN (others valid).",
+    "expected": "0 (the function's guard value for degenerate input, as for zero-length vectors)",
+    "actual": "NaN",
+    "evidence": "docs/testing/results/raw/frontend/core_utils.json → UF-angle #16",
+    "impact": "Low: MediaPipe never emits NaN in practice and the validator skips non-numeric values, but the guard is incomplete."
+  },
+  {
+    "id": "D-2",
+    "severity": "High",
+    "status": "Open",
+    "module": "Settings / Privacy",
+    "title": "Privacy page \"Export My Data\" does nothing: the button has no click handler and GET /users/me/export does not exist",
+    "steps": "Log in → Settings → Privacy → Export my data.",
+    "expected": "A JSON export of the user's data downloads.",
+    "actual": "UI: clicking Export sends no request and downloads nothing (PrivacyPage.jsx: <Button> without onClick). API: GET /users/me/export → 404 Not Found (api.js:190 defines the call, unused).",
+    "evidence": "test_functional_api.json → FA-account #3; e2e FT-privacy #2; screenshot docs/testing/results/screenshots/e2e/privacy-export.png",
+    "impact": "A visible button that fails."
+  },
+  {
+    "id": "D-3",
+    "severity": "Medium",
+    "status": "Open",
+    "module": "Workout / My Plan (sessionRecord.isCompleted)",
+    "title": "Frontend completed-session rule ignores the reached-set exception (backend counts it)",
+    "steps": "Finish a plan set of 8 reps in under 20 s active time while offline; open History / My Plan before it syncs.",
+    "expected": "Completed (backend status_of: a reached set of ≥ 5 reps counts even under 20 s).",
+    "actual": "isCompleted() → false: the outbox copy shows as incomplete and adds no plan progress until it syncs.",
+    "evidence": "docs/testing/results/raw/frontend/workout_logic.json → UF-is-completed #6; backend tests/qa/test_unit_core.py UB-status #6 (completed)",
+    "impact": "Medium: offline / pending sessions disagree with the server until they sync."
+  },
+  {
+    "id": "D-4",
+    "severity": "Low",
+    "status": "Open",
+    "module": "Workout engine (movementValidator)",
+    "title": "A rep whose angle sits exactly on the working-end threshold is not counted as reaching it",
+    "steps": "Synthetic squat / curl / row / side bend rep held at exactly the spec end angle (e.g. knee 110.00°, 400 ms hold).",
+    "expected": "End reached (spec: ≤ 110°).",
+    "actual": "End not reached: the One Euro-filtered value stays a fraction of a degree short of the raw angle; at ±1° every exercise behaves correctly.",
+    "evidence": "docs/testing/results/raw/frontend/engine.json → UF-bound-end-* #4",
+    "impact": "Low: effective threshold < 1° stricter than documented; real landmark noise is several degrees."
+  },
+  {
+    "id": "D-5",
+    "severity": "Medium",
+    "status": "Open",
+    "module": "Auth (hash_password)",
+    "title": "Passwords longer than 72 bytes raise ValueError (bcrypt 5.0) instead of a validation error",
+    "steps": "hash_password('a' × 73) — i.e. register / change / reset password with a 73+ byte password.",
+    "expected": "Password stored, or a clear 4xx validation message before hashing.",
+    "actual": "ValueError: password cannot be longer than 72 bytes → POST /auth/register with a 73-byte password and PUT /auth/change-password with 80 characters return 500 Internal Server Error.",
+    "evidence": "test_unit_core.json → UB-auth #6; test_functional_api.json → FA-register #9, FA-password #9",
+    "impact": "Medium: a long passphrase cannot be used and the API response is a server error."
+  },
+  {
+    "id": "D-6",
+    "severity": "Low",
+    "status": "Open",
+    "module": "Gamification (assign_week)",
+    "title": "A weekly challenge can be assigned for a hidden exercise (Deadlift)",
+    "steps": "assign_week(user, week, pool={'deadlift'}, …) — a user whose plan or last 14 days contain a deadlift session (the backend still accepts deadlift records).",
+    "expected": "Only selectable exercises get exercise challenges (deadlift / hip thrust are hidden in the app).",
+    "actual": "neutral_deadlift_20 assigned — a challenge the user cannot work on in the app.",
+    "evidence": "docs/testing/results/raw/backend/test_unit_core.json → UB-challenges #7",
+    "impact": "Low: only users with older / API-created deadlift or hip-thrust sessions."
+  },
+  {
+    "id": "D-7",
+    "severity": "Medium",
+    "status": "Open",
+    "module": "Auth (register / login)",
+    "title": "Email addresses are case-sensitive: same address in other letter case = second account; login with capitals fails",
+    "steps": "Register qa.x@example.com; register QA.X@example.com; log in as QA.X@EXAMPLE.COM with the first account's password.",
+    "expected": "400 'Email already registered' for the second registration; login succeeds (email addresses are case-insensitive in practice).",
+    "actual": "Second registration 201 (a separate account); login 401 'Invalid email or password'.",
+    "evidence": "docs/testing/results/raw/backend/test_functional_api.json → FA-register #3, FA-login #5",
+    "impact": "Medium: users who type their email with a capital letter (common on phones) can't log in, or end up with two accounts."
+  },
+  {
+    "id": "D-8",
+    "severity": "Low",
+    "status": "Open",
+    "module": "Dashboard",
+    "title": "KPI cards look interactive (hover effect) but don't navigate",
+    "steps": "Dashboard → click 'Avg Accuracy (30 days)' (or any KPI card).",
+    "expected": "Opens the matching detail page (Analytics / Gamification), as the QA plan requires 'clickable KPIs navigate'.",
+    "actual": "Nothing happens; URL stays /dashboard (StatCard is a hover Card without a link).",
+    "evidence": "e2e FT-dashboard #3",
+    "impact": "Low: usability; the same pages are one click away in the sidebar."
+  },
+  {
+    "id": "D-9",
+    "severity": "Medium",
+    "status": "Open",
+    "module": "My Plan (WorkoutPlanPage)",
+    "title": "My Plan ignores the saved profile on a new browser / after storage is cleared (shows default Intermediate · 4 days)",
+    "steps": "Save preferences Beginner, 5 days/week (one device / API). Log in on a fresh browser → My Plan.",
+    "expected": "Plan built from the saved profile (Beginner, 5 days) — the same rotation as Today's Workout (CLAUDE.md: planRotation is the one source).",
+    "actual": "Chips show 'Days/Week: 4 days', level Intermediate: WorkoutPlanPage reads only localStorage motionforge_workout_prefs (written only when preferences are saved in that browser); fetchProfile/login never write it. Today's Workout falls back to the profile, so the two screens can disagree.",
+    "evidence": "e2e FT-plan #4; screenshot plan-new-browser.png",
+    "impact": "Medium: wrong plan volume and days for any user who logs in on a second device."
+  },
+  {
+    "id": "D-10",
+    "severity": "Low",
+    "status": "Open",
+    "module": "Accessibility (forms)",
+    "title": "Form inputs have no programmatic label; icon-only buttons have no accessible name",
+    "steps": "Automated check on /login, /register, /workout/setup: label / aria-label for inputs, accessible name for buttons and links.",
+    "expected": "Every input labelled (label for= / aria-label), every button named.",
+    "actual": "/login: 2 unlabelled inputs + 1 unnamed button (password eye toggle); /register: 4 unlabelled inputs + 2 unnamed buttons; /workout/setup: notes textarea unlabelled. Visible labels exist but are not associated with the inputs.",
+    "evidence": "e2e FT-nonfunctional #6",
+    "impact": "Low: screen-reader users hear unlabeled fields."
+  }
+]

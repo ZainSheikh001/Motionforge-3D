@@ -1,0 +1,65 @@
+{
+ "file": "FT-nonfunctional",
+ "layer": "e2e",
+ "generated": "2026-10-17T04:04:32.506Z",
+ "tables": [
+  {
+   "key": "FT-nonfunctional",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 17,
+   "title": "Functional Testing 17: Non-functional: responsive layout, reduced motion, load time, accessibility",
+   "objective": "To verify the main pages fit phone / tablet / desktop widths without horizontal scrolling, respect reduced motion, load within 2 s, and meet basic accessibility checks.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Responsive: phone 390 px",
+     "attr": "/dashboard, /workout/setup, /analytics, /gamification, /analytics/history",
+     "expected": "no horizontal scroll on any page",
+     "actual": "no overflow on 5 pages",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Responsive: tablet 768 px",
+     "attr": "/dashboard, /workout/setup, /analytics, /gamification, /analytics/history",
+     "expected": "no horizontal scroll on any page",
+     "actual": "no overflow on 5 pages",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Responsive: desktop 1440 px",
+     "attr": "/dashboard, /workout/setup, /analytics, /gamification, /analytics/history",
+     "expected": "no horizontal scroll on any page",
+     "actual": "no overflow on 5 pages",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Dashboard load time (PER-2: ≤ 2 s)",
+     "attr": "navigate to /dashboard (4 sessions, local API) until the KPIs show numbers",
+     "expected": "≤ 2,000 ms",
+     "actual": "272 ms",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Reduced motion",
+     "attr": "prefers-reduced-motion: reduce, open /dashboard and /gamification",
+     "expected": "no running CSS / web animations longer than 0.2 s",
+     "actual": "long running animations: dashboard 0, gamification 0",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Accessibility basics",
+     "attr": "/login, /register, /dashboard, /workout/setup",
+     "expected": "html lang set; every image has alt; every button / link has an accessible name; every input has a label",
+     "actual": "/login: 1 unnamed button/link; /login: 2 unlabelled input (<input placeholder=\"you@example.com\" class=\"w-full h-12 bg-white/[0.05); /register: 2 unnamed button/link; /register: 4 unlabelled input (<input placeholder=\"Alex Johnson\" class=\"w-full h-12 bg-white/[0.05] b); /workout/setup: 1 unlabelled input (<textarea rows=\"2\" placeholder=\"Any notes for this session...\" class=\")",
+     "result": "Fail"
+    }
+   ]
+  }
+ ]
+}

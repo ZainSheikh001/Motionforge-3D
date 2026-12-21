@@ -1,0 +1,1244 @@
+{
+ "file": "plan_catalog",
+ "layer": "frontend",
+ "generated": "2026-10-17T04:10:05.686Z",
+ "tables": [
+  {
+   "key": "UF-catalog",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "exerciseCatalog",
+   "file": "src/utils/exerciseCatalog.js",
+   "title": "getExercisesForMode() exercises offered per training mode",
+   "objective": "To verify that Gym offers the 5 selectable exercises, Athlete 4 (no bicep curl), Posture only posture analysis, and that Deadlift and Hip Thrust are not selectable anywhere.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Selectable exercises",
+     "attr": "VISIBLE_EXERCISES",
+     "expected": "squat, curl, push-up, side bend, row (5)",
+     "actual": "[\"squat\",\"dumbbell_bicep_curl\",\"pushup\",\"dumbbell_side_bend\",\"dumbbell_bent_over_row\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Gym mode list",
+     "attr": "getExercisesForMode('gym')",
+     "expected": "5 exercises incl. curl",
+     "actual": "[\"squat\",\"dumbbell_bicep_curl\",\"dumbbell_bent_over_row\",\"dumbbell_side_bend\",\"pushup\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Athlete mode list",
+     "attr": "getExercisesForMode('athlete')",
+     "expected": "4 exercises, no curl",
+     "actual": "[\"pushup\",\"squat\",\"dumbbell_bent_over_row\",\"dumbbell_side_bend\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Posture mode list",
+     "attr": "getExercisesForMode('posture')",
+     "expected": "[posture_analysis]",
+     "actual": "[\"posture_analysis\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Unknown / missing mode falls back to Gym",
+     "attr": "getExercisesForMode('rehab'), (undefined)",
+     "expected": "Gym list (5)",
+     "actual": "[5,5]",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "deadlift hidden",
+     "attr": "isVisibleExercise('deadlift') + every mode list",
+     "expected": "false, in no list",
+     "actual": "[false,false,false,false]",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "hip_thrust hidden",
+     "attr": "isVisibleExercise('hip_thrust') + every mode list",
+     "expected": "false, in no list",
+     "actual": "[false,false,false,false]",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Every selectable exercise has metadata",
+     "attr": "EXERCISE_META[key].name",
+     "expected": "name present for all 5",
+     "actual": "[\"Squat\",\"Dumbbell Bicep Curl\",\"Push-up\",\"Dumbbell Side Bend\",\"Bent-over Dumbbell Row\"]",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-plan-generator",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "planDays / getTodayScheduleFromLocalPlan / planVolume",
+   "file": "src/utils/workoutPlanGenerator.js",
+   "title": "Plan generator: every mode × goal × level × days per week",
+   "objective": "To verify that each plan uses only selectable exercises of its mode, has exactly the chosen number of workout days, and the volume / rest of the mode and level.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "gym / strength / beginner / 3 days",
+     "attr": "mode=gym, goal=strength, level=beginner, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "3 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "gym / strength / beginner / 4 days",
+     "attr": "mode=gym, goal=strength, level=beginner, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "4 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "gym / strength / beginner / 5 days",
+     "attr": "mode=gym, goal=strength, level=beginner, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "5 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "gym / strength / intermediate / 3 days",
+     "attr": "mode=gym, goal=strength, level=intermediate, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "3 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "gym / strength / intermediate / 4 days",
+     "attr": "mode=gym, goal=strength, level=intermediate, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "4 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "gym / strength / intermediate / 5 days",
+     "attr": "mode=gym, goal=strength, level=intermediate, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "5 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "gym / strength / advanced / 3 days",
+     "attr": "mode=gym, goal=strength, level=advanced, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "3 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "gym / strength / advanced / 4 days",
+     "attr": "mode=gym, goal=strength, level=advanced, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "4 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "gym / strength / advanced / 5 days",
+     "attr": "mode=gym, goal=strength, level=advanced, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "5 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "gym / muscle / beginner / 3 days",
+     "attr": "mode=gym, goal=muscle, level=beginner, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "3 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "gym / muscle / beginner / 4 days",
+     "attr": "mode=gym, goal=muscle, level=beginner, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "4 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "gym / muscle / beginner / 5 days",
+     "attr": "mode=gym, goal=muscle, level=beginner, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "5 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "gym / muscle / intermediate / 3 days",
+     "attr": "mode=gym, goal=muscle, level=intermediate, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "3 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "gym / muscle / intermediate / 4 days",
+     "attr": "mode=gym, goal=muscle, level=intermediate, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "4 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "gym / muscle / intermediate / 5 days",
+     "attr": "mode=gym, goal=muscle, level=intermediate, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "5 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 16,
+     "name": "gym / muscle / advanced / 3 days",
+     "attr": "mode=gym, goal=muscle, level=advanced, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "3 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 17,
+     "name": "gym / muscle / advanced / 4 days",
+     "attr": "mode=gym, goal=muscle, level=advanced, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "4 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 18,
+     "name": "gym / muscle / advanced / 5 days",
+     "attr": "mode=gym, goal=muscle, level=advanced, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "5 days, [dumbbell_bicep_curl, dumbbell_bent_over_row, pushup, squat, dumbbell_side_bend], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 19,
+     "name": "gym / weight / beginner / 3 days",
+     "attr": "mode=gym, goal=weight, level=beginner, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "3 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 20,
+     "name": "gym / weight / beginner / 4 days",
+     "attr": "mode=gym, goal=weight, level=beginner, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "4 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 21,
+     "name": "gym / weight / beginner / 5 days",
+     "attr": "mode=gym, goal=weight, level=beginner, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "5 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 22,
+     "name": "gym / weight / intermediate / 3 days",
+     "attr": "mode=gym, goal=weight, level=intermediate, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "3 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 23,
+     "name": "gym / weight / intermediate / 4 days",
+     "attr": "mode=gym, goal=weight, level=intermediate, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "4 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 24,
+     "name": "gym / weight / intermediate / 5 days",
+     "attr": "mode=gym, goal=weight, level=intermediate, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "5 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 25,
+     "name": "gym / weight / advanced / 3 days",
+     "attr": "mode=gym, goal=weight, level=advanced, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "3 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 26,
+     "name": "gym / weight / advanced / 4 days",
+     "attr": "mode=gym, goal=weight, level=advanced, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "4 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 27,
+     "name": "gym / weight / advanced / 5 days",
+     "attr": "mode=gym, goal=weight, level=advanced, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "5 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 28,
+     "name": "gym / active / beginner / 3 days",
+     "attr": "mode=gym, goal=active, level=beginner, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "3 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 29,
+     "name": "gym / active / beginner / 4 days",
+     "attr": "mode=gym, goal=active, level=beginner, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "4 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 30,
+     "name": "gym / active / beginner / 5 days",
+     "attr": "mode=gym, goal=active, level=beginner, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 3×8, rest 90 s",
+     "actual": "5 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×8, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 31,
+     "name": "gym / active / intermediate / 3 days",
+     "attr": "mode=gym, goal=active, level=intermediate, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "3 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 32,
+     "name": "gym / active / intermediate / 4 days",
+     "attr": "mode=gym, goal=active, level=intermediate, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "4 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 33,
+     "name": "gym / active / intermediate / 5 days",
+     "attr": "mode=gym, goal=active, level=intermediate, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 3×12, rest 90 s",
+     "actual": "5 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 3×12, rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 34,
+     "name": "gym / active / advanced / 3 days",
+     "attr": "mode=gym, goal=active, level=advanced, days_per_week=3",
+     "expected": "3 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "3 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 35,
+     "name": "gym / active / advanced / 4 days",
+     "attr": "mode=gym, goal=active, level=advanced, days_per_week=4",
+     "expected": "4 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "4 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 36,
+     "name": "gym / active / advanced / 5 days",
+     "attr": "mode=gym, goal=active, level=advanced, days_per_week=5",
+     "expected": "5 workout days, only gym exercises, 4×15, rest 120 s",
+     "actual": "5 days, [squat, dumbbell_side_bend, dumbbell_bicep_curl, dumbbell_bent_over_row, pushup], 4×15, rest 120 s",
+     "result": "Pass"
+    },
+    {
+     "no": 37,
+     "name": "athlete / stamina / beginner / 3 days",
+     "attr": "mode=athlete, goal=stamina, level=beginner, days_per_week=3",
+     "expected": "3 workout days, only athlete exercises, 3×10, rest 60 s",
+     "actual": "3 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×10, rest 60 s",
+     "result": "Pass"
+    },
+    {
+     "no": 38,
+     "name": "athlete / stamina / beginner / 4 days",
+     "attr": "mode=athlete, goal=stamina, level=beginner, days_per_week=4",
+     "expected": "4 workout days, only athlete exercises, 3×10, rest 60 s",
+     "actual": "4 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×10, rest 60 s",
+     "result": "Pass"
+    },
+    {
+     "no": 39,
+     "name": "athlete / stamina / beginner / 5 days",
+     "attr": "mode=athlete, goal=stamina, level=beginner, days_per_week=5",
+     "expected": "5 workout days, only athlete exercises, 3×10, rest 60 s",
+     "actual": "5 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×10, rest 60 s",
+     "result": "Pass"
+    },
+    {
+     "no": 40,
+     "name": "athlete / stamina / intermediate / 3 days",
+     "attr": "mode=athlete, goal=stamina, level=intermediate, days_per_week=3",
+     "expected": "3 workout days, only athlete exercises, 3×15, rest 45 s",
+     "actual": "3 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×15, rest 45 s",
+     "result": "Pass"
+    },
+    {
+     "no": 41,
+     "name": "athlete / stamina / intermediate / 4 days",
+     "attr": "mode=athlete, goal=stamina, level=intermediate, days_per_week=4",
+     "expected": "4 workout days, only athlete exercises, 3×15, rest 45 s",
+     "actual": "4 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×15, rest 45 s",
+     "result": "Pass"
+    },
+    {
+     "no": 42,
+     "name": "athlete / stamina / intermediate / 5 days",
+     "attr": "mode=athlete, goal=stamina, level=intermediate, days_per_week=5",
+     "expected": "5 workout days, only athlete exercises, 3×15, rest 45 s",
+     "actual": "5 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×15, rest 45 s",
+     "result": "Pass"
+    },
+    {
+     "no": 43,
+     "name": "athlete / stamina / advanced / 3 days",
+     "attr": "mode=athlete, goal=stamina, level=advanced, days_per_week=3",
+     "expected": "3 workout days, only athlete exercises, 4×20, rest 30 s",
+     "actual": "3 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 4×20, rest 30 s",
+     "result": "Pass"
+    },
+    {
+     "no": 44,
+     "name": "athlete / stamina / advanced / 4 days",
+     "attr": "mode=athlete, goal=stamina, level=advanced, days_per_week=4",
+     "expected": "4 workout days, only athlete exercises, 4×20, rest 30 s",
+     "actual": "4 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 4×20, rest 30 s",
+     "result": "Pass"
+    },
+    {
+     "no": 45,
+     "name": "athlete / stamina / advanced / 5 days",
+     "attr": "mode=athlete, goal=stamina, level=advanced, days_per_week=5",
+     "expected": "5 workout days, only athlete exercises, 4×20, rest 30 s",
+     "actual": "5 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 4×20, rest 30 s",
+     "result": "Pass"
+    },
+    {
+     "no": 46,
+     "name": "athlete / calories / beginner / 3 days",
+     "attr": "mode=athlete, goal=calories, level=beginner, days_per_week=3",
+     "expected": "3 workout days, only athlete exercises, 3×10, rest 60 s",
+     "actual": "3 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×10, rest 60 s",
+     "result": "Pass"
+    },
+    {
+     "no": 47,
+     "name": "athlete / calories / beginner / 4 days",
+     "attr": "mode=athlete, goal=calories, level=beginner, days_per_week=4",
+     "expected": "4 workout days, only athlete exercises, 3×10, rest 60 s",
+     "actual": "4 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×10, rest 60 s",
+     "result": "Pass"
+    },
+    {
+     "no": 48,
+     "name": "athlete / calories / beginner / 5 days",
+     "attr": "mode=athlete, goal=calories, level=beginner, days_per_week=5",
+     "expected": "5 workout days, only athlete exercises, 3×10, rest 60 s",
+     "actual": "5 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×10, rest 60 s",
+     "result": "Pass"
+    },
+    {
+     "no": 49,
+     "name": "athlete / calories / intermediate / 3 days",
+     "attr": "mode=athlete, goal=calories, level=intermediate, days_per_week=3",
+     "expected": "3 workout days, only athlete exercises, 3×15, rest 45 s",
+     "actual": "3 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×15, rest 45 s",
+     "result": "Pass"
+    },
+    {
+     "no": 50,
+     "name": "athlete / calories / intermediate / 4 days",
+     "attr": "mode=athlete, goal=calories, level=intermediate, days_per_week=4",
+     "expected": "4 workout days, only athlete exercises, 3×15, rest 45 s",
+     "actual": "4 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×15, rest 45 s",
+     "result": "Pass"
+    },
+    {
+     "no": 51,
+     "name": "athlete / calories / intermediate / 5 days",
+     "attr": "mode=athlete, goal=calories, level=intermediate, days_per_week=5",
+     "expected": "5 workout days, only athlete exercises, 3×15, rest 45 s",
+     "actual": "5 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 3×15, rest 45 s",
+     "result": "Pass"
+    },
+    {
+     "no": 52,
+     "name": "athlete / calories / advanced / 3 days",
+     "attr": "mode=athlete, goal=calories, level=advanced, days_per_week=3",
+     "expected": "3 workout days, only athlete exercises, 4×20, rest 30 s",
+     "actual": "3 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 4×20, rest 30 s",
+     "result": "Pass"
+    },
+    {
+     "no": 53,
+     "name": "athlete / calories / advanced / 4 days",
+     "attr": "mode=athlete, goal=calories, level=advanced, days_per_week=4",
+     "expected": "4 workout days, only athlete exercises, 4×20, rest 30 s",
+     "actual": "4 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 4×20, rest 30 s",
+     "result": "Pass"
+    },
+    {
+     "no": 54,
+     "name": "athlete / calories / advanced / 5 days",
+     "attr": "mode=athlete, goal=calories, level=advanced, days_per_week=5",
+     "expected": "5 workout days, only athlete exercises, 4×20, rest 30 s",
+     "actual": "5 days, [pushup, squat, dumbbell_bent_over_row, dumbbell_side_bend], 4×20, rest 30 s",
+     "result": "Pass"
+    },
+    {
+     "no": 55,
+     "name": "athlete / agility / beginner / 3 days",
+     "attr": "mode=athlete, goal=agility, level=beginner, days_per_week=3",
+     "expected": "3 workout days, only athlete exercises, 3×10, rest 60 s",
+     "actual": "3 days, [dumbbell_bent_over_row, dumbbell_side_bend, pushup, squat], 3×10, rest 60 s",
+     "result": "Pass"
+    },
+    {
+     "no": 56,
+     "name": "athlete / agility / beginner / 4 days",
+     "attr": "mode=athlete, goal=agility, level=beginner, days_per_week=4",
+     "expected": "4 workout days, only athlete exercises, 3×10, rest 60 s",
+     "actual": "4 days, [dumbbell_bent_over_row, dumbbell_side_bend, pushup, squat], 3×10, rest 60 s",
+     "result": "Pass"
+    },
+    {
+     "no": 57,
+     "name": "athlete / agility / beginner / 5 days",
+     "attr": "mode=athlete, goal=agility, level=beginner, days_per_week=5",
+     "expected": "5 workout days, only athlete exercises, 3×10, rest 60 s",
+     "actual": "5 days, [dumbbell_bent_over_row, dumbbell_side_bend, pushup, squat], 3×10, rest 60 s",
+     "result": "Pass"
+    },
+    {
+     "no": 58,
+     "name": "athlete / agility / intermediate / 3 days",
+     "attr": "mode=athlete, goal=agility, level=intermediate, days_per_week=3",
+     "expected": "3 workout days, only athlete exercises, 3×15, rest 45 s",
+     "actual": "3 days, [dumbbell_bent_over_row, dumbbell_side_bend, pushup, squat], 3×15, rest 45 s",
+     "result": "Pass"
+    },
+    {
+     "no": 59,
+     "name": "athlete / agility / intermediate / 4 days",
+     "attr": "mode=athlete, goal=agility, level=intermediate, days_per_week=4",
+     "expected": "4 workout days, only athlete exercises, 3×15, rest 45 s",
+     "actual": "4 days, [dumbbell_bent_over_row, dumbbell_side_bend, pushup, squat], 3×15, rest 45 s",
+     "result": "Pass"
+    },
+    {
+     "no": 60,
+     "name": "athlete / agility / intermediate / 5 days",
+     "attr": "mode=athlete, goal=agility, level=intermediate, days_per_week=5",
+     "expected": "5 workout days, only athlete exercises, 3×15, rest 45 s",
+     "actual": "5 days, [dumbbell_bent_over_row, dumbbell_side_bend, pushup, squat], 3×15, rest 45 s",
+     "result": "Pass"
+    },
+    {
+     "no": 61,
+     "name": "athlete / agility / advanced / 3 days",
+     "attr": "mode=athlete, goal=agility, level=advanced, days_per_week=3",
+     "expected": "3 workout days, only athlete exercises, 4×20, rest 30 s",
+     "actual": "3 days, [dumbbell_bent_over_row, dumbbell_side_bend, pushup, squat], 4×20, rest 30 s",
+     "result": "Pass"
+    },
+    {
+     "no": 62,
+     "name": "athlete / agility / advanced / 4 days",
+     "attr": "mode=athlete, goal=agility, level=advanced, days_per_week=4",
+     "expected": "4 workout days, only athlete exercises, 4×20, rest 30 s",
+     "actual": "4 days, [dumbbell_bent_over_row, dumbbell_side_bend, pushup, squat], 4×20, rest 30 s",
+     "result": "Pass"
+    },
+    {
+     "no": 63,
+     "name": "athlete / agility / advanced / 5 days",
+     "attr": "mode=athlete, goal=agility, level=advanced, days_per_week=5",
+     "expected": "5 workout days, only athlete exercises, 4×20, rest 30 s",
+     "actual": "5 days, [dumbbell_bent_over_row, dumbbell_side_bend, pushup, squat], 4×20, rest 30 s",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-plan-extra",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "planDays / planVolume / volumeText / debugDayOverride / localDateStr",
+   "file": "src/utils/workoutPlanGenerator.js",
+   "title": "Plan helpers: day split, programme weeks, volume text, today override, local date",
+   "objective": "To verify the Gym Upper / Lower and Athlete A / B / C splits, week 1–4 volumes, the volume text, the ?debug=1&day=N override and the LOCAL date string.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Gym split",
+     "attr": "planDays('gym','strength')",
+     "expected": "Upper (curl, row, push-up) / Lower & core (squat, side bend)",
+     "actual": "[\"Upper body: dumbbell_bicep_curl, dumbbell_bent_over_row, pushup\",\"Lower body & core: squat, dumbbell_side_bend\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Athlete split",
+     "attr": "planDays('athlete','stamina')",
+     "expected": "3 days A / B / C, no curl",
+     "actual": "[\"Conditioning A: pushup, squat\",\"Conditioning B: dumbbell_bent_over_row, dumbbell_side_bend, pushup\",\"Conditioning C: squat, pushup\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Unknown goal → default rotation",
+     "attr": "planDays('gym','xyz')",
+     "expected": "same as strength",
+     "actual": "Upper body / Lower body & core",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Gym beginner week 1",
+     "attr": "planVolume('gym','beginner',1)",
+     "expected": "3×8",
+     "actual": "3×8",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Gym beginner week 2",
+     "attr": "planVolume('gym','beginner',2)",
+     "expected": "3×10",
+     "actual": "3×10",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Gym beginner week 3",
+     "attr": "planVolume('gym','beginner',3)",
+     "expected": "4×10",
+     "actual": "4×10",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Gym beginner week 4",
+     "attr": "planVolume('gym','beginner',4)",
+     "expected": "4×12",
+     "actual": "4×12",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Week out of range → week 1",
+     "attr": "planVolume('athlete','advanced',9)",
+     "expected": "4×20",
+     "actual": "4×20",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Volume text",
+     "attr": "{sets 3, reps 8, rest 90}",
+     "expected": "\"3 sets × 8 reps · rest 90 s\"",
+     "actual": "3 sets × 8 reps · rest 90 s",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Day override ?debug=1&day=3",
+     "attr": "?debug=1&day=3",
+     "expected": "3",
+     "actual": "3",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Day override ?day=3",
+     "attr": "?day=3",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Day override ?debug=1&day=7",
+     "attr": "?debug=1&day=7",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Day override ?debug=1&day=-1",
+     "attr": "?debug=1&day=-1",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Day override ?debug=1&day=2.5",
+     "attr": "?debug=1&day=2.5",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Local date, not UTC",
+     "attr": "new Date(2026, 9, 17, 0, 30)",
+     "expected": "\"2026-10-17\"",
+     "actual": "2026-10-17",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-plan-completion",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "buildCompletionMap / sessionLocalDate",
+   "file": "src/utils/planCompletion.js",
+   "title": "buildCompletionMap() My Plan progress built from saved sessions only",
+   "objective": "To verify that only completed plan sessions count, on their LOCAL date in their own timezone, each client_session_id once, and an exercise is done only when its last plan set is reached.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Set 1 of 3 reached → partial 1/3",
+     "attr": "one completed curl session, Monday, set 1 reached",
+     "expected": "partial, sets 1/3, reps 8",
+     "actual": "partial, sets 1/3, reps 8",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "All 3 sets reached → full",
+     "attr": "sets 1, 2, 3 reached",
+     "expected": "full, 3/3, reps 24",
+     "actual": "full, sets 3/3, reps 24",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Sets 1 and 3 reached (2 missing) → not done",
+     "attr": "sets 1, 3 reached",
+     "expected": "partial, sets 1/3",
+     "actual": "partial, sets 1/3",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Incomplete session adds nothing",
+     "attr": "status 'incomplete'",
+     "expected": "no entry",
+     "actual": "no entry",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Custom set never counts toward the plan",
+     "attr": "source 'custom'",
+     "expected": "no entry",
+     "actual": "no entry",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "60 s challenge never counts",
+     "attr": "source 'challenge'",
+     "expected": "no entry",
+     "actual": "no entry",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Synced record + its outbox copy counted once",
+     "attr": "same client_session_id twice",
+     "expected": "reps 8 (not 16)",
+     "actual": "reps 8",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Session before the plan week started is ignored",
+     "attr": "since '2026-10-12T12:00:00Z', session 10:00Z",
+     "expected": "no entry",
+     "actual": "no entry",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Exercise not planned that day",
+     "attr": "squat on Monday (upper day)",
+     "expected": "no entry",
+     "actual": "no entry",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "00:30 Karachi belongs to the Karachi day",
+     "attr": "squat started '2026-10-13T19:30:00Z', tz Asia/Karachi",
+     "expected": "entry on 2026-10-14 (Wed), none on 13th",
+     "actual": "2026-10-14",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Local date of an instant (Karachi)",
+     "attr": "sessionLocalDate('2026-10-15T18:59:00Z','Asia/Karachi')",
+     "expected": "\"2026-10-15\"",
+     "actual": "2026-10-15",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Offset-less timestamp parsed as UTC",
+     "attr": "sessionLocalDate('2026-10-15T19:00:00','Asia/Karachi')",
+     "expected": "\"2026-10-16\"",
+     "actual": "2026-10-16",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Invalid timestamp",
+     "attr": "sessionLocalDate('garbage')",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Older session without sets marks the exercise done",
+     "attr": "no set_number, 8 reps",
+     "expected": "full",
+     "actual": "full",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-outbox",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createSessionOutbox",
+   "file": "src/services/sessionOutbox.js",
+   "title": "createSessionOutbox() offline-safe session save",
+   "objective": "To verify that a record is stored locally before sending, kept when offline, sent on flush, never sent twice at once, dropped from retries on a permanent 4xx (but not 401 / 408 / 429), and kept per user.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Online save is sent and leaves the outbox",
+     "attr": "send OK",
+     "expected": "synced, outbox empty",
+     "actual": "synced true, pending 0",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Offline save is kept",
+     "attr": "send throws network error",
+     "expected": "not synced, 1 pending, attempts 1",
+     "actual": "synced false, pending 1 (pending, attempts 1)",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Back online: flush sends it",
+     "attr": "fail once, then OK; flush()",
+     "expected": "flush → 0 pending, sent 2× total",
+     "actual": "pending 0, sends 2",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "422 refused → failed, not retried",
+     "attr": "send → 422; flush()",
+     "expected": "status 'failed', no second send",
+     "actual": "status failed, sends 1",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "401 → kept for retry",
+     "attr": "send → 401",
+     "expected": "status 'pending'",
+     "actual": "pending",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "408 → kept for retry",
+     "attr": "send → 408",
+     "expected": "status 'pending'",
+     "actual": "pending",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "429 → kept for retry",
+     "attr": "send → 429",
+     "expected": "status 'pending'",
+     "actual": "pending",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "500 → kept for retry",
+     "attr": "send → 500",
+     "expected": "status 'pending'",
+     "actual": "pending",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Never sent twice at once",
+     "attr": "slow send; save() + flush() + flush() together",
+     "expected": "1 send",
+     "actual": "1 send(s)",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Saving the same record twice keeps one copy",
+     "attr": "offline; save(c1) ×2",
+     "expected": "1 pending",
+     "actual": "1",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Corrupt storage reads as empty",
+     "attr": "storage value '{bad'",
+     "expected": "[]",
+     "actual": "[]",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Outbox is per user",
+     "attr": "user A offline save; read as user B",
+     "expected": "A 1 pending, B 0",
+     "actual": "[1,0]",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-one-euro",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "createOneEuroFilter",
+   "file": "src/utils/oneEuroFilter.js",
+   "title": "createOneEuroFilter() smoothing of the judged values",
+   "objective": "To verify the first sample passes through, a constant signal is unchanged, a step is smoothed (between old and new), non-numbers pass through and a gap > 500 ms or time going backwards restarts the filter.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "First sample passes through",
+     "attr": "f(120, 0)",
+     "expected": "120",
+     "actual": "120",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Constant signal unchanged",
+     "attr": "90° for 30 frames",
+     "expected": "90",
+     "actual": "90",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Step is smoothed",
+     "attr": "0 then 10 at 33 ms",
+     "expected": "0 < y < 10",
+     "actual": "2.973",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Converges to a held step",
+     "attr": "0 then 10 for 2 s",
+     "expected": "within 0.1 of 10",
+     "actual": "10.000",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Faster motion, less lag (higher beta)",
+     "attr": "step 0→100, beta 0.02 vs 0",
+     "expected": "beta 0.02 output > beta 0 output",
+     "actual": "70.29 vs 17.17",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Non-number passes through",
+     "attr": "f(NaN), f(null)",
+     "expected": "NaN, null",
+     "actual": "[null,null]",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Gap > 500 ms restarts",
+     "attr": "0 at 0 ms, 50 at 600 ms",
+     "expected": "50 (no smoothing)",
+     "actual": "50",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Time going backwards restarts",
+     "attr": "0 at 100 ms, 50 at 50 ms",
+     "expected": "50",
+     "actual": "50",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-gamification-display",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "gamificationDisplay",
+   "file": "src/utils/gamificationDisplay.js",
+   "title": "gamificationDisplay: level / badge / rank / XP labels from backend values",
+   "objective": "To verify that the frontend only formats the backend numbers: level progress, badge progress, challenge end time, rank card text, ranking preview, toasts (honouring settings) and the summary XP state.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Level progress",
+     "attr": "{xp_into_level 296, xp_level_span 900}",
+     "expected": "\"296 / 900 XP\"",
+     "actual": "296 / 900 XP",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "XP to next level, thousands separator",
+     "attr": "{xp_to_next_level 1200, level 4}",
+     "expected": "\"1,200 XP to Level 5\"",
+     "actual": "1,200 XP to Level 5",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Badge progress",
+     "attr": "{key no_knee_valgus, 32/50 'clean squats'}",
+     "expected": "\"32/50 clean squats\"",
+     "actual": "32/50 clean squats",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Perfect form badge progress",
+     "attr": "{key perfect_form, 89/95}",
+     "expected": "\"Best 89% / 95%\"",
+     "actual": "Best 89% / 95%",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Challenge ends in -1 ms",
+     "attr": "ends_at = now + -1 ms",
+     "expected": "\"Ended\"",
+     "actual": "Ended",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Challenge ends in 1800000 ms",
+     "attr": "ends_at = now + 1800000 ms",
+     "expected": "\"Ends soon\"",
+     "actual": "Ends soon",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Challenge ends in 3600000 ms",
+     "attr": "ends_at = now + 3600000 ms",
+     "expected": "\"Ends in 1 hour\"",
+     "actual": "Ends in 1 hour",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Challenge ends in 18000000 ms",
+     "attr": "ends_at = now + 18000000 ms",
+     "expected": "\"Ends in 5 hours\"",
+     "actual": "Ends in 5 hours",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Challenge ends in 86400000 ms",
+     "attr": "ends_at = now + 86400000 ms",
+     "expected": "\"Ends in 1 day\"",
+     "actual": "Ends in 1 day",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Challenge ends in 259199999 ms",
+     "attr": "ends_at = now + 259199999 ms",
+     "expected": "\"Ends in 3 days\"",
+     "actual": "Ends in 3 days",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Rank card: Hidden from leaderboard",
+     "attr": "{\"hidden\":true}",
+     "expected": "\"You're hidden from the leaderboard. Turn on to see your rank\"",
+     "actual": "You're hidden from the leaderboard. Turn on to see your rank",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Rank card: Not ranked this week",
+     "attr": "{\"rank\":null}",
+     "expected": "\"No XP this week yet: complete a workout to get ranked\"",
+     "actual": "No XP this week yet: complete a workout to get ranked",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Rank card: Not ranked all time",
+     "attr": "{\"rank\":null}",
+     "expected": "\"Not ranked yet: complete a workout to join\"",
+     "actual": "Not ranked yet: complete a workout to join",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Rank card: Fewer than 10 ranked → #N of M",
+     "attr": "{\"rank\":2,\"ranked_users\":4,\"percentile\":null}",
+     "expected": "\"#2 of 4 athletes\"",
+     "actual": "#2 of 4 athletes",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Rank card: 10+ ranked → percentile",
+     "attr": "{\"rank\":3,\"ranked_users\":40,\"percentile\":8}",
+     "expected": "\"Top 8% of all users\"",
+     "actual": "Top 8% of all users",
+     "result": "Pass"
+    },
+    {
+     "no": 16,
+     "name": "Ranking preview: you are #12",
+     "attr": "6 rows loaded, me rank 12",
+     "expected": "top 4, gap, your row #12",
+     "actual": "[1,2,3,4,\"…\",12]",
+     "result": "Pass"
+    },
+    {
+     "no": 17,
+     "name": "Ranking preview: you are in the top 5",
+     "attr": "row 2 is_you",
+     "expected": "top 5, no gap",
+     "actual": "[1,2,3,4,5]",
+     "result": "Pass"
+    },
+    {
+     "no": 18,
+     "name": "Full list pins your row",
+     "attr": "6 rows, me rank 30",
+     "expected": "6 rows + gap + #30",
+     "actual": "[1,2,3,4,5,6,\"…\",30]",
+     "result": "Pass"
+    },
+    {
+     "no": 19,
+     "name": "Toasts: all on",
+     "attr": "level-up + 1 badge + 1 challenge, default settings",
+     "expected": "3 toasts",
+     "actual": "[\"level\",\"badge\",\"challenge\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 20,
+     "name": "Toasts honour settings",
+     "attr": "{badge_unlocked:false, level_up:false}",
+     "expected": "challenge only",
+     "actual": "[\"challenge\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 21,
+     "name": "No toasts unless awarded",
+     "attr": "status 'pending'",
+     "expected": "[]",
+     "actual": "[]",
+     "result": "Pass"
+    },
+    {
+     "no": 22,
+     "name": "Summary XP: awarded",
+     "attr": "the 190 XP example",
+     "expected": "\"+190 XP\", \"Base 50 + Reps ≥ 90% 40 + Perfect session 100\"",
+     "actual": "+190 XP; Base 50 + Reps ≥ 90% 40 + Perfect session 100",
+     "result": "Pass"
+    },
+    {
+     "no": 23,
+     "name": "Summary XP: offline",
+     "attr": "syncState 'pending'",
+     "expected": "\"XP will be added when your session syncs\"",
+     "actual": "XP will be added when your session syncs",
+     "result": "Pass"
+    },
+    {
+     "no": 24,
+     "name": "Summary XP: not eligible",
+     "attr": "eligible false",
+     "expected": "\"No XP: no valid reps this session\"",
+     "actual": "No XP: no valid reps this session",
+     "result": "Pass"
+    },
+    {
+     "no": 25,
+     "name": "Summary XP: daily cap shown",
+     "attr": "breakdown.capped true",
+     "expected": "text ends \"(daily XP cap reached)\"",
+     "actual": "Base 50 + Reps ≥ 90% 40 + Perfect session 100 (daily XP cap reached)",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

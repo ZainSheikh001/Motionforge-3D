@@ -1,0 +1,1771 @@
+{
+ "file": "part_d",
+ "layer": "part-d",
+ "generated": "2026-10-17T14:44:30.594334+00:00",
+ "tables": [
+  {
+   "key": "PD-DA-squat",
+   "layer": "part-d",
+   "level": "functional",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "Squat: dataset clips through the live Workout page (fake webcam)",
+   "objective": "To verify that the live app counts, accepts / rejects and cues squat reps on real recorded footage (evaluation subjects 003, 008, 020, 022, 023; front / diagonal / side) against the acceptance criteria. In-sample: the spec bands and the shipped classifier were built from all dataset subjects.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Squat — front view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 77 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 97.4 % (0.26/10) · valid/invalid 70.5 % · good rejected 0.0 % · form recall 15.6 % · false alarms 0.33/min · diff. movement 0.0 s — misses: valid/invalid, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "Squat — diagonal view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 79 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 92.4 % (0.76/10) · valid/invalid 70.8 % · good rejected 3.8 % · form recall 1.1 % · false alarms 0.99/min · diff. movement 0.0 s — misses: valid/invalid, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "Squat — side view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 78 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 100.0 % (0.0/10) · valid/invalid 53.5 % · good rejected 0.0 % · form recall 3.8 % · false alarms 2.35/min · diff. movement 0.0 s — misses: valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "Squat — all views",
+     "attr": "30 clips (15 good / 15 bad form), 234 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 96.6 % (0.34/10) · valid/invalid 65.1 % · good rejected 1.3 % · form recall 6.5 % · false alarms 1.22/min · diff. movement 0.0 s — misses: valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DA-dumbbell_bicep_curl",
+   "layer": "part-d",
+   "level": "functional",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "Bicep curl: dataset clips through the live Workout page (fake webcam)",
+   "objective": "To verify that the live app counts, accepts / rejects and cues bicep curl reps on real recorded footage (evaluation subjects 003, 008, 020, 022, 023; front / diagonal / side) against the acceptance criteria. In-sample: the spec bands and the shipped classifier were built from all dataset subjects.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Bicep curl — front view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 70 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 84.3 % (1.57/10) · valid/invalid 50.5 % · good rejected 16.9 % · form recall 7.2 % · false alarms 5.05/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "Bicep curl — diagonal view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 42 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 92.9 % (0.71/10) · valid/invalid 60.8 % · good rejected 2.2 % · form recall 11.4 % · false alarms 1.88/min · diff. movement 0.0 s — misses: valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "Bicep curl — side view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 36 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 94.4 % (0.56/10) · valid/invalid 46.2 % · good rejected 2.7 % · form recall 8.9 % · false alarms 6.52/min · diff. movement 0.0 s — misses: valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "Bicep curl — all views",
+     "attr": "30 clips (15 good / 15 bad form), 148 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.2 % (1.08/10) · valid/invalid 52.8 % · good rejected 9.1 % · form recall 8.9 % · false alarms 4.45/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DA-pushup",
+   "layer": "part-d",
+   "level": "functional",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "Push-up: dataset clips through the live Workout page (fake webcam)",
+   "objective": "To verify that the live app counts, accepts / rejects and cues push-up reps on real recorded footage (evaluation subjects 003, 008, 020, 022, 023; front / diagonal / side) against the acceptance criteria. In-sample: the spec bands and the shipped classifier were built from all dataset subjects.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Push-up — front view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 72 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 66.7 % (3.33/10) · valid/invalid 50.0 % · good rejected 20.0 % · form recall 2.0 % · false alarms 1.86/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "Push-up — diagonal view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 67 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 76.1 % (2.39/10) · valid/invalid 57.3 % · good rejected 3.8 % · form recall 2.3 % · false alarms 2.67/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "Push-up — side view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 71 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 69.0 % (3.1/10) · valid/invalid 64.3 % · good rejected 7.5 % · form recall 13.3 % · false alarms 3.04/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "Push-up — all views",
+     "attr": "30 clips (15 good / 15 bad form), 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 70.5 % (2.95/10) · valid/invalid 56.9 % · good rejected 10.8 % · form recall 5.8 % · false alarms 2.54/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DA-dumbbell_bent_over_row",
+   "layer": "part-d",
+   "level": "functional",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "Bent-over row: dataset clips through the live Workout page (fake webcam)",
+   "objective": "To verify that the live app counts, accepts / rejects and cues bent-over row reps on real recorded footage (evaluation subjects 003, 008, 020, 022, 023; front / diagonal / side) against the acceptance criteria. In-sample: the spec bands and the shipped classifier were built from all dataset subjects.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Bent-over row — front view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 78 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 55.1 % (4.49/10) · valid/invalid 50.2 % · good rejected 55.7 % · form recall 9.1 % · false alarms 6.63/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "Bent-over row — diagonal view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 64 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.1 % (1.09/10) · valid/invalid 61.4 % · good rejected 28.9 % · form recall 12.5 % · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "Bent-over row — side view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 65 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 87.7 % (1.23/10) · valid/invalid 57.8 % · good rejected 27.8 % · form recall 3.7 % · false alarms 1.33/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "Bent-over row — all views",
+     "attr": "30 clips (15 good / 15 bad form), 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 75.8 % (2.42/10) · valid/invalid 56.0 % · good rejected 38.6 % · form recall 8.6 % · false alarms 2.64/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DA-dumbbell_side_bend",
+   "layer": "part-d",
+   "level": "functional",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "Side bend: dataset clips through the live Workout page (fake webcam)",
+   "objective": "To verify that the live app counts, accepts / rejects and cues side bend reps on real recorded footage (evaluation subjects 003, 008, 020, 022, 023; front / diagonal / side) against the acceptance criteria. In-sample: the spec bands and the shipped classifier were built from all dataset subjects.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Side bend — front view, real clips",
+     "attr": "10 clips (5 good / 5 bad form), 70 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 65.7 % (3.43/10) · valid/invalid 49.3 % · good rejected 24.6 % · form recall 20.0 % · false alarms 3.77/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "Side bend — diagonal view, real clips (outside the exercise's camera views by design)",
+     "attr": "10 clips (5 good / 5 bad form), 69 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 17.4 % (8.26/10) · valid/invalid 69.0 % · good rejected 29.4 % · form recall 58.3 % · false alarms 2.46/min · diff. movement 0.9 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "Side bend — side view, real clips (outside the exercise's camera views by design)",
+     "attr": "10 clips (5 good / 5 bad form), 69 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 1.06/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "Side bend — all views",
+     "attr": "30 clips (15 good / 15 bad form), 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 27.9 % (7.21/10) · valid/invalid 52.7 % · good rejected 25.6 % · form recall 25.3 % · false alarms 2.44/min · diff. movement 0.3 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DA-team",
+   "layer": "part-d",
+   "level": "functional",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "Held-out team clips through the live Workout page",
+   "objective": "To verify rep counting and good-form acceptance on the only footage the engine has never seen (team recordings).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Squat — team clips (never used to build the engine)",
+     "attr": "2 clips, 3 reference reps",
+     "expected": "rep error ≤ 1 per 10 · good-form rejected ≤ 5 %",
+     "actual": "rep acc 33.3 % (6.67/10) · valid/invalid 50.0 % · good rejected 50.0 % · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, good rejected",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "Bicep curl — team clips (never used to build the engine)",
+     "attr": "5 clips, 9 reference reps",
+     "expected": "rep error ≤ 1 per 10 · good-form rejected ≤ 5 %",
+     "actual": "rep acc 44.4 % (5.56/10) · valid/invalid 40.0 % · good rejected 20.0 % · form recall — · false alarms 18.55/min · diff. movement 0.0 s — misses: rep error, good rejected",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DB-squat",
+   "layer": "part-d",
+   "level": "unit",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "createMovementSession('squat') Squat viewpoint robustness (virtual camera)",
+   "objective": "To verify the engine's geometry and rules for the squat at camera angles 0–180° (15° steps), camera height waist / floor / high, 1.5 / 2 / 3 m and 0 / 5 / 15 % landmark dropout, by re-filming recorded 3-D movements. Tests engine geometry / rules; does not test MediaPipe detection at that angle.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.0 % (1.1/10) · valid/invalid 61.6 % · good rejected 7.9 % · form recall 6.7 % · false alarms 3.33/min · diff. movement 1.22 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "yaw 15° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.0 % (1.1/10) · valid/invalid 60.9 % · good rejected 7.5 % · form recall 4.6 % · false alarms 2.93/min · diff. movement 1.22 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "yaw 30° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 94.1 % (0.59/10) · valid/invalid 62.5 % · good rejected 3.9 % · form recall 4.2 % · false alarms 2.8/min · diff. movement 0.12 s — misses: valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 92.0 % (0.8/10) · valid/invalid 65.7 % · good rejected 6.0 % · form recall 2.9 % · false alarms 1.6/min · diff. movement 0.0 s — misses: valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 5,
+     "name": "yaw 60° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 84.4 % (1.56/10) · valid/invalid 61.9 % · good rejected 8.3 % · form recall 2.8 % · false alarms 1.33/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 6,
+     "name": "yaw 75° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 86.5 % (1.35/10) · valid/invalid 61.4 % · good rejected 6.8 % · form recall 3.2 % · false alarms 1.33/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 7,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 86.1 % (1.39/10) · valid/invalid 60.0 % · good rejected 6.8 % · form recall 3.7 % · false alarms 1.73/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 8,
+     "name": "yaw 105° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 86.9 % (1.31/10) · valid/invalid 62.0 % · good rejected 7.2 % · form recall 5.5 % · false alarms 1.6/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 9,
+     "name": "yaw 120° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 82.3 % (1.77/10) · valid/invalid 61.9 % · good rejected 10.6 % · form recall 3.7 % · false alarms 1.46/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 10,
+     "name": "yaw 135° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 88.2 % (1.18/10) · valid/invalid 66.0 % · good rejected 10.3 % · form recall 9.5 % · false alarms 2.26/min · diff. movement 0.39 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 11,
+     "name": "yaw 150° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 87.3 % (1.27/10) · valid/invalid 63.5 % · good rejected 10.0 % · form recall 10.2 % · false alarms 3.59/min · diff. movement 1.09 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 12,
+     "name": "yaw 165° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 90.3 % (0.97/10) · valid/invalid 60.7 % · good rejected 6.6 % · form recall 9.3 % · false alarms 3.86/min · diff. movement 1.22 s — misses: valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 13,
+     "name": "yaw 180° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.0 % (1.1/10) · valid/invalid 59.1 % · good rejected 7.5 % · form recall 8.3 % · false alarms 4.26/min · diff. movement 1.22 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 14,
+     "name": "yaw 0° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 69.2 % (3.08/10) · valid/invalid 54.1 % · good rejected 28.1 % · form recall 23.5 % · false alarms 15.31/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 15,
+     "name": "yaw 0° · camera high · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 90.3 % (0.97/10) · valid/invalid 63.5 % · good rejected 7.4 % · form recall 15.0 % · false alarms 5.19/min · diff. movement 0.49 s — misses: valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 16,
+     "name": "yaw 0° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.9 % (1.01/10) · valid/invalid 62.6 % · good rejected 7.0 % · form recall 7.0 % · false alarms 3.46/min · diff. movement 1.22 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 17,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.0 % (1.1/10) · valid/invalid 61.5 % · good rejected 7.5 % · form recall 8.8 % · false alarms 4.26/min · diff. movement 1.04 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 18,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.9 % (1.01/10) · valid/invalid 63.5 % · good rejected 7.4 % · form recall 15.4 % · false alarms 5.33/min · diff. movement 0.95 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 19,
+     "name": "yaw 0° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.0 % (1.1/10) · valid/invalid 62.8 % · good rejected 8.3 % · form recall 7.9 % · false alarms 3.59/min · diff. movement 1.1 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 20,
+     "name": "yaw 45° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 86.5 % (1.35/10) · valid/invalid 58.1 % · good rejected 11.6 % · form recall 7.5 % · false alarms 8.52/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 21,
+     "name": "yaw 45° · camera high · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 87.8 % (1.22/10) · valid/invalid 61.9 % · good rejected 10.3 % · form recall 11.8 % · false alarms 3.2/min · diff. movement 0.49 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 22,
+     "name": "yaw 45° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 92.4 % (0.76/10) · valid/invalid 66.3 % · good rejected 5.6 % · form recall 3.8 % · false alarms 1.6/min · diff. movement 0.0 s — misses: valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 23,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 91.1 % (0.89/10) · valid/invalid 63.7 % · good rejected 6.9 % · form recall 1.7 % · false alarms 2.13/min · diff. movement 0.0 s — misses: valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 24,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 91.6 % (0.84/10) · valid/invalid 66.8 % · good rejected 6.1 % · form recall 7.6 % · false alarms 2.26/min · diff. movement 0.0 s — misses: valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 25,
+     "name": "yaw 45° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 91.1 % (0.89/10) · valid/invalid 64.5 % · good rejected 6.9 % · form recall 2.5 % · false alarms 1.6/min · diff. movement 0.0 s — misses: valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 26,
+     "name": "yaw 90° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 85.7 % (1.43/10) · valid/invalid 61.6 % · good rejected 7.3 % · form recall 0.9 % · false alarms 1.07/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 27,
+     "name": "yaw 90° · camera high · 2.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 85.7 % (1.43/10) · valid/invalid 62.5 % · good rejected 7.7 % · form recall 6.8 % · false alarms 1.46/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 28,
+     "name": "yaw 90° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 81.4 % (1.86/10) · valid/invalid 61.9 % · good rejected 7.7 % · form recall 4.7 % · false alarms 1.6/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 29,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 86.1 % (1.39/10) · valid/invalid 61.2 % · good rejected 6.8 % · form recall 5.9 % · false alarms 1.33/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 30,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 85.7 % (1.43/10) · valid/invalid 61.0 % · good rejected 8.1 % · form recall 5.4 % · false alarms 1.86/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 31,
+     "name": "yaw 90° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "32 clips re-filmed, 237 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 85.2 % (1.48/10) · valid/invalid 62.3 % · good rejected 7.3 % · form recall 4.5 % · false alarms 1.2/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DB-dumbbell_bicep_curl",
+   "layer": "part-d",
+   "level": "unit",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "createMovementSession('dumbbell_bicep_curl') Bicep curl viewpoint robustness (virtual camera)",
+   "objective": "To verify the engine's geometry and rules for the bicep curl at camera angles 0–180° (15° steps), camera height waist / floor / high, 1.5 / 2 / 3 m and 0 / 5 / 15 % landmark dropout, by re-filming recorded 3-D movements. Tests engine geometry / rules; does not test MediaPipe detection at that angle.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.2 % (1.08/10) · valid/invalid 57.7 % · good rejected 9.6 % · form recall 10.1 % · false alarms 4.19/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "yaw 15° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.2 % (1.08/10) · valid/invalid 59.3 % · good rejected 8.4 % · form recall 11.0 % · false alarms 4.43/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "yaw 30° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 86.0 % (1.4/10) · valid/invalid 64.7 % · good rejected 12.7 % · form recall 11.6 % · false alarms 4.43/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 87.3 % (1.27/10) · valid/invalid 69.5 % · good rejected 12.7 % · form recall 9.3 % · false alarms 2.71/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 5,
+     "name": "yaw 60° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 54.8 % (4.52/10) · valid/invalid 58.1 % · good rejected 13.1 % · form recall 6.1 % · false alarms 1.6/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 6,
+     "name": "yaw 75° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 56.7 % (4.33/10) · valid/invalid 49.4 % · good rejected 10.1 % · form recall 7.3 % · false alarms 1.6/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 7,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 57.3 % (4.27/10) · valid/invalid 50.8 % · good rejected 9.1 % · form recall 6.6 % · false alarms 1.85/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 8,
+     "name": "yaw 105° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 59.9 % (4.01/10) · valid/invalid 53.5 % · good rejected 5.1 % · form recall 6.8 % · false alarms 1.48/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 9,
+     "name": "yaw 120° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 56.1 % (4.39/10) · valid/invalid 64.0 % · good rejected 11.1 % · form recall 6.1 % · false alarms 1.35/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 10,
+     "name": "yaw 135° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 54.8 % (4.52/10) · valid/invalid 66.4 % · good rejected 13.1 % · form recall 7.3 % · false alarms 1.23/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 11,
+     "name": "yaw 150° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 54.1 % (4.59/10) · valid/invalid 66.4 % · good rejected 13.0 % · form recall 5.7 % · false alarms 2.09/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 12,
+     "name": "yaw 165° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 48.4 % (5.16/10) · valid/invalid 62.6 % · good rejected 23.5 % · form recall 6.7 % · false alarms 3.2/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 13,
+     "name": "yaw 180° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 55.4 % (4.46/10) · valid/invalid 65.9 % · good rejected 17.1 % · form recall 6.7 % · false alarms 3.2/min · diff. movement 0.21 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 14,
+     "name": "yaw 0° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 27.4 % (7.26/10) · valid/invalid 61.1 % · good rejected 66.1 % · form recall 78.7 % · false alarms 10.96/min · diff. movement 9.09 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms, diff. movement",
+     "result": "Fail"
+    },
+    {
+     "no": 15,
+     "name": "yaw 0° · camera high · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 82.8 % (1.72/10) · valid/invalid 58.0 % · good rejected 14.3 % · form recall 22.2 % · false alarms 5.54/min · diff. movement 1.27 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 16,
+     "name": "yaw 0° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 91.1 % (0.89/10) · valid/invalid 59.1 % · good rejected 8.2 % · form recall 10.5 % · false alarms 4.93/min · diff. movement 0.0 s — misses: valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 17,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 90.4 % (0.96/10) · valid/invalid 57.3 % · good rejected 8.3 % · form recall 10.5 % · false alarms 5.29/min · diff. movement 0.0 s — misses: valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 18,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 87.9 % (1.21/10) · valid/invalid 57.7 % · good rejected 10.8 % · form recall 9.7 % · false alarms 5.05/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 19,
+     "name": "yaw 0° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 89.8 % (1.02/10) · valid/invalid 58.0 % · good rejected 8.9 % · form recall 9.7 % · false alarms 3.82/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 20,
+     "name": "yaw 45° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 22.9 % (7.71/10) · valid/invalid 61.3 % · good rejected 70.7 % · form recall 64.2 % · false alarms 14.41/min · diff. movement 10.28 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms, diff. movement",
+     "result": "Fail"
+    },
+    {
+     "no": 21,
+     "name": "yaw 45° · camera high · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 82.8 % (1.72/10) · valid/invalid 67.4 % · good rejected 14.3 % · form recall 3.5 % · false alarms 3.69/min · diff. movement 1.02 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 22,
+     "name": "yaw 45° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 87.9 % (1.21/10) · valid/invalid 73.9 % · good rejected 12.1 % · form recall 9.9 % · false alarms 1.85/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 23,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 86.0 % (1.4/10) · valid/invalid 70.5 % · good rejected 14.0 % · form recall 9.3 % · false alarms 2.09/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 24,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 86.0 % (1.4/10) · valid/invalid 73.4 % · good rejected 12.7 % · form recall 11.2 % · false alarms 2.34/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 25,
+     "name": "yaw 45° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 86.6 % (1.34/10) · valid/invalid 70.8 % · good rejected 12.1 % · form recall 9.3 % · false alarms 2.96/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 26,
+     "name": "yaw 90° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 29.3 % (7.07/10) · valid/invalid 53.3 % · good rejected 47.1 % · form recall 48.0 % · false alarms 8.5/min · diff. movement 6.38 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms, diff. movement",
+     "result": "Fail"
+    },
+    {
+     "no": 27,
+     "name": "yaw 90° · camera high · 2.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 58.0 % (4.2/10) · valid/invalid 59.4 % · good rejected 8.1 % · form recall 11.7 % · false alarms 3.94/min · diff. movement 0.01 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 28,
+     "name": "yaw 90° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 59.9 % (4.01/10) · valid/invalid 54.3 % · good rejected 5.1 % · form recall 6.8 % · false alarms 2.09/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 29,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 59.9 % (4.01/10) · valid/invalid 52.8 % · good rejected 5.1 % · form recall 6.0 % · false alarms 1.72/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 30,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 57.3 % (4.27/10) · valid/invalid 53.0 % · good rejected 8.2 % · form recall 7.4 % · false alarms 2.71/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 31,
+     "name": "yaw 90° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "35 clips re-filmed, 157 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 59.2 % (4.08/10) · valid/invalid 51.4 % · good rejected 6.1 % · form recall 6.1 % · false alarms 1.48/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DB-pushup",
+   "layer": "part-d",
+   "level": "unit",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "createMovementSession('pushup') Push-up viewpoint robustness (virtual camera)",
+   "objective": "To verify the engine's geometry and rules for the push-up at camera angles 0–180° (15° steps), camera height waist / floor / high, 1.5 / 2 / 3 m and 0 / 5 / 15 % landmark dropout, by re-filming recorded 3-D movements. Tests engine geometry / rules; does not test MediaPipe detection at that angle.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 69.0 % (3.1/10) · valid/invalid 56.6 % · good rejected 6.5 % · form recall 9.5 % · false alarms 0.78/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "yaw 15° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 69.0 % (3.1/10) · valid/invalid 56.6 % · good rejected 9.4 % · form recall 7.8 % · false alarms 0.78/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "yaw 30° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 71.0 % (2.9/10) · valid/invalid 59.5 % · good rejected 4.5 % · form recall 8.6 % · false alarms 0.98/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 73.3 % (2.67/10) · valid/invalid 62.5 % · good rejected 4.9 % · form recall 13.0 % · false alarms 1.96/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 5,
+     "name": "yaw 60° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 61.4 % (3.86/10) · valid/invalid 58.0 % · good rejected 11.6 % · form recall 11.2 % · false alarms 3.92/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 6,
+     "name": "yaw 75° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 61.0 % (3.9/10) · valid/invalid 55.6 % · good rejected 12.9 % · form recall 16.0 % · false alarms 4.31/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 7,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 58.6 % (4.14/10) · valid/invalid 53.6 % · good rejected 16.3 % · form recall 16.1 % · false alarms 4.11/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 8,
+     "name": "yaw 105° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 59.0 % (4.1/10) · valid/invalid 54.5 % · good rejected 15.6 % · form recall 18.2 % · false alarms 4.5/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 9,
+     "name": "yaw 120° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 59.5 % (4.05/10) · valid/invalid 57.4 % · good rejected 13.8 % · form recall 13.3 % · false alarms 1.76/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 10,
+     "name": "yaw 135° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 72.9 % (2.71/10) · valid/invalid 62.2 % · good rejected 5.6 % · form recall 15.1 % · false alarms 1.96/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 11,
+     "name": "yaw 150° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 73.8 % (2.62/10) · valid/invalid 59.1 % · good rejected 4.3 % · form recall 10.9 % · false alarms 1.76/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 12,
+     "name": "yaw 165° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 72.4 % (2.76/10) · valid/invalid 57.4 % · good rejected 5.6 % · form recall 8.5 % · false alarms 0.98/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 13,
+     "name": "yaw 180° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 71.9 % (2.81/10) · valid/invalid 57.6 % · good rejected 4.4 % · form recall 6.4 % · false alarms 0.98/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 14,
+     "name": "yaw 0° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 72.9 % (2.71/10) · valid/invalid 58.7 % · good rejected 3.2 % · form recall 6.4 % · false alarms 0.39/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 15,
+     "name": "yaw 0° · camera high · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 36.7 % (6.33/10) · valid/invalid 49.0 % · good rejected 39.8 % · form recall 16.2 % · false alarms 9.79/min · diff. movement 4.52 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms, diff. movement",
+     "result": "Fail"
+    },
+    {
+     "no": 16,
+     "name": "yaw 0° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 68.6 % (3.14/10) · valid/invalid 55.8 % · good rejected 7.1 % · form recall 5.9 % · false alarms 0.2/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 17,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 69.5 % (3.05/10) · valid/invalid 58.0 % · good rejected 5.8 % · form recall 8.4 % · false alarms 1.17/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 18,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 72.4 % (2.76/10) · valid/invalid 57.5 % · good rejected 6.2 % · form recall 6.5 % · false alarms 0.98/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 19,
+     "name": "yaw 0° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 69.5 % (3.05/10) · valid/invalid 56.2 % · good rejected 7.0 % · form recall 7.9 % · false alarms 0.78/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 20,
+     "name": "yaw 45° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 73.3 % (2.67/10) · valid/invalid 62.8 % · good rejected 4.9 % · form recall 12.2 % · false alarms 1.96/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 21,
+     "name": "yaw 45° · camera high · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 68.6 % (3.14/10) · valid/invalid 58.7 % · good rejected 10.6 % · form recall 12.8 % · false alarms 6.46/min · diff. movement 0.68 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 22,
+     "name": "yaw 45° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 74.3 % (2.57/10) · valid/invalid 63.0 % · good rejected 4.3 % · form recall 11.1 % · false alarms 1.96/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 23,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 71.4 % (2.86/10) · valid/invalid 61.8 % · good rejected 5.7 % · form recall 12.1 % · false alarms 1.96/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 24,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 76.2 % (2.38/10) · valid/invalid 63.2 % · good rejected 3.0 % · form recall 10.6 % · false alarms 1.96/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 25,
+     "name": "yaw 45° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 71.0 % (2.9/10) · valid/invalid 61.6 % · good rejected 5.1 % · form recall 11.3 % · false alarms 1.96/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 26,
+     "name": "yaw 90° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 60.0 % (4.0/10) · valid/invalid 54.3 % · good rejected 14.9 % · form recall 17.4 % · false alarms 4.11/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 27,
+     "name": "yaw 90° · camera high · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 64.3 % (3.57/10) · valid/invalid 60.1 % · good rejected 8.2 % · form recall 14.9 % · false alarms 3.33/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 28,
+     "name": "yaw 90° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 60.0 % (4.0/10) · valid/invalid 56.3 % · good rejected 10.0 % · form recall 15.2 % · false alarms 4.31/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 29,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 61.4 % (3.86/10) · valid/invalid 57.2 % · good rejected 12.2 % · form recall 17.2 % · false alarms 4.5/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 30,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 61.4 % (3.86/10) · valid/invalid 58.6 % · good rejected 12.2 % · form recall 19.8 % · false alarms 4.9/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 31,
+     "name": "yaw 90° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 210 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 59.0 % (4.1/10) · valid/invalid 54.5 % · good rejected 16.2 % · form recall 16.9 % · false alarms 4.31/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DB-dumbbell_bent_over_row",
+   "layer": "part-d",
+   "level": "unit",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "createMovementSession('dumbbell_bent_over_row') Bent-over row viewpoint robustness (virtual camera)",
+   "objective": "To verify the engine's geometry and rules for the bent-over row at camera angles 0–180° (15° steps), camera height waist / floor / high, 1.5 / 2 / 3 m and 0 / 5 / 15 % landmark dropout, by re-filming recorded 3-D movements. Tests engine geometry / rules; does not test MediaPipe detection at that angle.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 74.4 % (2.56/10) · valid/invalid 46.4 % · good rejected 17.7 % · form recall 4.7 % · false alarms 1.09/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "yaw 15° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 74.9 % (2.51/10) · valid/invalid 44.9 % · good rejected 21.3 % · form recall 5.1 % · false alarms 0.96/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "yaw 30° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 78.7 % (2.13/10) · valid/invalid 53.1 % · good rejected 22.4 % · form recall 5.8 % · false alarms 0.96/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 58.9 % (4.11/10) · valid/invalid 56.0 % · good rejected 41.3 % · form recall 5.8 % · false alarms 0.68/min · diff. movement 1.93 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 5,
+     "name": "yaw 60° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 54.1 % (4.59/10) · valid/invalid 55.1 % · good rejected 35.6 % · form recall 4.7 % · false alarms 0.96/min · diff. movement 3.22 s — misses: rep error, valid/invalid, good rejected, form recall, diff. movement",
+     "result": "Fail"
+    },
+    {
+     "no": 6,
+     "name": "yaw 75° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 57.0 % (4.3/10) · valid/invalid 56.9 % · good rejected 34.4 % · form recall 3.7 % · false alarms 0.96/min · diff. movement 2.37 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 7,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 55.6 % (4.44/10) · valid/invalid 58.7 % · good rejected 33.5 % · form recall 4.8 % · false alarms 0.96/min · diff. movement 3.06 s — misses: rep error, valid/invalid, good rejected, form recall, diff. movement",
+     "result": "Fail"
+    },
+    {
+     "no": 8,
+     "name": "yaw 105° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 53.6 % (4.64/10) · valid/invalid 57.4 % · good rejected 35.1 % · form recall 4.8 % · false alarms 0.96/min · diff. movement 3.2 s — misses: rep error, valid/invalid, good rejected, form recall, diff. movement",
+     "result": "Fail"
+    },
+    {
+     "no": 9,
+     "name": "yaw 120° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 54.1 % (4.59/10) · valid/invalid 57.9 % · good rejected 35.3 % · form recall 5.0 % · false alarms 1.09/min · diff. movement 2.8 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms, diff. movement",
+     "result": "Fail"
+    },
+    {
+     "no": 10,
+     "name": "yaw 135° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 71.0 % (2.9/10) · valid/invalid 60.4 % · good rejected 29.3 % · form recall 4.8 % · false alarms 0.82/min · diff. movement 0.46 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 11,
+     "name": "yaw 150° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 79.2 % (2.08/10) · valid/invalid 46.7 % · good rejected 23.6 % · form recall 5.2 % · false alarms 1.09/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 12,
+     "name": "yaw 165° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 81.2 % (1.88/10) · valid/invalid 52.7 % · good rejected 16.7 % · form recall 6.3 % · false alarms 1.23/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 13,
+     "name": "yaw 180° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 73.4 % (2.66/10) · valid/invalid 52.7 % · good rejected 18.1 % · form recall 8.2 % · false alarms 1.09/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 14,
+     "name": "yaw 0° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 68.1 % (3.19/10) · valid/invalid 55.1 % · good rejected 29.6 % · form recall 27.3 % · false alarms 14.77/min · diff. movement 0.15 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 15,
+     "name": "yaw 0° · camera high · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 39.6 % (6.04/10) · valid/invalid 38.0 % · good rejected 47.8 % · form recall 13.9 % · false alarms 11.63/min · diff. movement 1.83 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 16,
+     "name": "yaw 0° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 75.4 % (2.46/10) · valid/invalid 49.8 % · good rejected 17.9 % · form recall 7.3 % · false alarms 1.09/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 17,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 75.4 % (2.46/10) · valid/invalid 45.2 % · good rejected 20.4 % · form recall 5.0 % · false alarms 1.64/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 18,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 83.1 % (1.69/10) · valid/invalid 50.3 % · good rejected 16.4 % · form recall 5.6 % · false alarms 1.91/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 19,
+     "name": "yaw 0° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 77.8 % (2.22/10) · valid/invalid 48.2 % · good rejected 15.2 % · form recall 5.5 % · false alarms 1.23/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 20,
+     "name": "yaw 45° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 54.6 % (4.54/10) · valid/invalid 61.1 % · good rejected 45.4 % · form recall 12.6 % · false alarms 9.98/min · diff. movement 1.22 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 21,
+     "name": "yaw 45° · camera high · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 47.3 % (5.27/10) · valid/invalid 48.9 % · good rejected 51.0 % · form recall 9.5 % · false alarms 3.01/min · diff. movement 4.27 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms, diff. movement",
+     "result": "Fail"
+    },
+    {
+     "no": 22,
+     "name": "yaw 45° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 59.9 % (4.01/10) · valid/invalid 56.5 % · good rejected 41.2 % · form recall 6.1 % · false alarms 0.96/min · diff. movement 1.53 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 23,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 61.8 % (3.82/10) · valid/invalid 57.1 % · good rejected 39.9 % · form recall 5.3 % · false alarms 0.82/min · diff. movement 0.92 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 24,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 56.0 % (4.4/10) · valid/invalid 54.0 % · good rejected 43.7 % · form recall 5.2 % · false alarms 1.09/min · diff. movement 0.68 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 25,
+     "name": "yaw 45° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 61.8 % (3.82/10) · valid/invalid 58.1 % · good rejected 37.3 % · form recall 6.2 % · false alarms 0.82/min · diff. movement 1.92 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 26,
+     "name": "yaw 90° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 50.2 % (4.98/10) · valid/invalid 59.8 % · good rejected 37.7 % · form recall 20.4 % · false alarms 1.64/min · diff. movement 2.43 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 27,
+     "name": "yaw 90° · camera high · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 57.0 % (4.3/10) · valid/invalid 57.7 % · good rejected 34.4 % · form recall 13.3 % · false alarms 2.33/min · diff. movement 1.75 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 28,
+     "name": "yaw 90° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 54.1 % (4.59/10) · valid/invalid 56.2 % · good rejected 37.1 % · form recall 4.7 % · false alarms 0.82/min · diff. movement 2.07 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 29,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 58.9 % (4.11/10) · valid/invalid 56.1 % · good rejected 34.1 % · form recall 4.8 % · false alarms 0.68/min · diff. movement 1.34 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 30,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 57.5 % (4.25/10) · valid/invalid 54.2 % · good rejected 35.0 % · form recall 4.7 % · false alarms 1.37/min · diff. movement 1.16 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 31,
+     "name": "yaw 90° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 207 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 55.1 % (4.49/10) · valid/invalid 58.2 % · good rejected 33.7 % · form recall 5.4 % · false alarms 0.68/min · diff. movement 2.88 s — misses: rep error, valid/invalid, good rejected, form recall, diff. movement",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DB-dumbbell_side_bend",
+   "layer": "part-d",
+   "level": "unit",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "createMovementSession('dumbbell_side_bend') Side bend viewpoint robustness (virtual camera)",
+   "objective": "To verify the engine's geometry and rules for the side bend at camera angles 0–180° (15° steps), camera height waist / floor / high, 1.5 / 2 / 3 m and 0 / 5 / 15 % landmark dropout, by re-filming recorded 3-D movements. Tests engine geometry / rules; does not test MediaPipe detection at that angle.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 46.6 % (5.34/10) · valid/invalid 57.8 % · good rejected 29.2 % · form recall 29.0 % · false alarms 6.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "yaw 15° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 44.2 % (5.58/10) · valid/invalid 58.2 % · good rejected 29.8 % · form recall 28.2 % · false alarms 5.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "yaw 30° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 33.7 % (6.63/10) · valid/invalid 58.4 % · good rejected 30.0 % · form recall 21.9 % · false alarms 4.86/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 6.2 % (9.38/10) · valid/invalid 66.7 % · good rejected 7.1 % · form recall 0.0 % · false alarms 3.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 5,
+     "name": "yaw 60° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid 0.0 % · good rejected 100.0 % · form recall — · false alarms 0.71/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 6,
+     "name": "yaw 75° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 7,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 8,
+     "name": "yaw 105° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 9,
+     "name": "yaw 120° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 10,
+     "name": "yaw 135° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 3.4 % (9.66/10) · valid/invalid 69.0 % · good rejected 30.0 % · form recall 63.2 % · false alarms 1.43/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 11,
+     "name": "yaw 150° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 24.0 % (7.6/10) · valid/invalid 50.5 % · good rejected 39.0 % · form recall 23.3 % · false alarms 4.29/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 12,
+     "name": "yaw 165° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 39.4 % (6.06/10) · valid/invalid 55.2 % · good rejected 31.1 % · form recall 27.2 % · false alarms 5.57/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 13,
+     "name": "yaw 180° · camera waist · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 44.2 % (5.58/10) · valid/invalid 52.6 % · good rejected 33.8 % · form recall 28.1 % · false alarms 5.72/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 14,
+     "name": "yaw 0° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 10.6 % (8.94/10) · valid/invalid 50.0 % · good rejected 74.1 % · form recall 52.4 % · false alarms 22.44/min · diff. movement 2.49 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 15,
+     "name": "yaw 0° · camera high · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 47.6 % (5.24/10) · valid/invalid 56.5 % · good rejected 29.0 % · form recall 26.8 % · false alarms 4.72/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 16,
+     "name": "yaw 0° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 45.2 % (5.48/10) · valid/invalid 55.7 % · good rejected 30.9 % · form recall 29.2 % · false alarms 5.86/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 17,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 42.8 % (5.72/10) · valid/invalid 54.8 % · good rejected 34.6 % · form recall 29.3 % · false alarms 5.72/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 18,
+     "name": "yaw 0° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 45.7 % (5.43/10) · valid/invalid 57.0 % · good rejected 29.6 % · form recall 29.4 % · false alarms 5.57/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 19,
+     "name": "yaw 0° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 44.2 % (5.58/10) · valid/invalid 54.9 % · good rejected 32.4 % · form recall 29.8 % · false alarms 5.43/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 20,
+     "name": "yaw 45° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid 71.4 % · good rejected 100.0 % · form recall 100.0 % · false alarms 4.43/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 21,
+     "name": "yaw 45° · camera high · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 10.1 % (8.99/10) · valid/invalid 64.3 % · good rejected 30.0 % · form recall 3.8 % · false alarms 1.86/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 22,
+     "name": "yaw 45° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 6.2 % (9.38/10) · valid/invalid 66.7 % · good rejected 7.1 % · form recall 0.0 % · false alarms 1.43/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 23,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 5.8 % (9.42/10) · valid/invalid 65.2 % · good rejected 7.7 % · form recall 0.0 % · false alarms 1.86/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 24,
+     "name": "yaw 45° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 5.3 % (9.47/10) · valid/invalid 60.0 % · good rejected 0.0 % · form recall 0.0 % · false alarms 5.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 25,
+     "name": "yaw 45° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 5.8 % (9.42/10) · valid/invalid 70.0 % · good rejected 0.0 % · form recall 0.0 % · false alarms 4.72/min · diff. movement 0.0 s — misses: rep error, valid/invalid, form recall, false alarms",
+     "result": "Fail"
+    },
+    {
+     "no": 26,
+     "name": "yaw 90° · camera floor · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 27,
+     "name": "yaw 90° · camera high · 2.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 28,
+     "name": "yaw 90° · camera waist · 1.5 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 29,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 5 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 30,
+     "name": "yaw 90° · camera waist · 2.0 m · dropout 15 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    },
+    {
+     "no": 31,
+     "name": "yaw 90° · camera waist · 3.0 m · dropout 0 %",
+     "attr": "30 clips re-filmed, 208 reference reps (good form)",
+     "expected": "rep error ≤ 1 per 10 · valid/invalid ≥ 90 % · good-form rejected ≤ 5 % · form-error recall ≥ 85 % · false alarms ≤ 1/min · false 'different movement' < 2.5 s",
+     "actual": "rep acc 0.0 % (10.0/10) · valid/invalid — · good rejected — · form recall — · false alarms 0.0/min · diff. movement 0.0 s — misses: rep error, valid/invalid, good rejected, form recall",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-DC",
+   "layer": "part-d",
+   "level": "functional",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "Live feedback latency, rep-counter latency, frame rate and error clearing",
+   "objective": "To verify the live page shows a form cue within 300 ms of the fault (p95), updates the rep counter within 200 ms and keeps ≥ 20 fps with the full model, falls back to the lite model on a slow CPU, and clears cues once form is good again.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Bent-over row — full model, bad-form clip ×3",
+     "attr": "live page, fake webcam (15 fps clip), this laptop",
+     "expected": "feedback (crossing → cue) p95 ≤ 300 ms · rep counter ≤ 200 ms (p95) · processing ≥ 20 fps",
+     "actual": "cue p95 286.0 ms (p50 0.0 ms, 62 errors; render 52.0 ms) · rep counter p95 851.0 ms · processing 74.3 fps (min 61.0) · camera 13.8 fps · inference 12.8 / p95 13.4 ms · long tasks 3.7/min · first pose 4225.0 ms — misses: rep counter",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "Bent-over row — stress: CPU ×6 slower, bad-form clip ×3",
+     "attr": "live page, fake webcam (15 fps clip), DevTools CPU throttling ×6",
+     "expected": "the app falls back to the lite model (≥ 2 s below 20 fps) and keeps tracking (stress test; the 20 fps target applies to the full model)",
+     "actual": "lite model 89.0 % of the time · cue p95 0.0 ms (p50 0.0 ms, 19 errors; render 170.0 ms) · rep counter p95 957.0 ms · processing 13.9 fps (min 9.0) · camera 8.0 fps · inference 45.5 / p95 42.1 ms · long tasks 413.8/min · first pose 7734.0 ms",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Bicep curl — full model, bad-form clip ×3",
+     "attr": "live page, fake webcam (15 fps clip), this laptop",
+     "expected": "feedback (crossing → cue) p95 ≤ 300 ms · rep counter ≤ 200 ms (p95) · processing ≥ 20 fps",
+     "actual": "cue p95 7912.0 ms (p50 311.0 ms, 127 errors; render 33.0 ms) · rep counter p95 773.0 ms · processing 75.1 fps (min 60.0) · camera 13.7 fps · inference 12.6 / p95 12.9 ms · long tasks 3.1/min · first pose 4304.0 ms — misses: feedback latency, rep counter",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "Bicep curl — stress: CPU ×6 slower, bad-form clip ×3",
+     "attr": "live page, fake webcam (15 fps clip), DevTools CPU throttling ×6",
+     "expected": "the app falls back to the lite model (≥ 2 s below 20 fps) and keeps tracking (stress test; the 20 fps target applies to the full model)",
+     "actual": "lite model 99.0 % of the time · cue p95 4474.0 ms (p50 277.0 ms, 49 errors; render 164.0 ms) · rep counter p95 1031.0 ms · processing 16.4 fps (min 7.0) · camera 8.5 fps · inference 41.3 / p95 39.0 ms · long tasks 365.7/min · first pose 7781.0 ms",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Side bend — full model, bad-form clip ×3",
+     "attr": "live page, fake webcam (15 fps clip), this laptop",
+     "expected": "feedback (crossing → cue) p95 ≤ 300 ms · rep counter ≤ 200 ms (p95) · processing ≥ 20 fps",
+     "actual": "cue p95 — (p50 —, 0 errors; render 72.0 ms) · rep counter p95 43.0 ms · processing 75.5 fps (min 58.0) · camera 13.7 fps · inference 12.8 / p95 13.1 ms · long tasks 3.7/min · first pose 4243.0 ms (no form error to time)",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Side bend — stress: CPU ×6 slower, bad-form clip ×3",
+     "attr": "live page, fake webcam (15 fps clip), DevTools CPU throttling ×6",
+     "expected": "the app falls back to the lite model (≥ 2 s below 20 fps) and keeps tracking (stress test; the 20 fps target applies to the full model)",
+     "actual": "lite model 92.0 % of the time · cue p95 0.0 ms (p50 0.0 ms, 1 errors; render 170.0 ms) · rep counter p95 330.0 ms · processing 17.2 fps (min 10.0) · camera 9.5 fps · inference 42.5 / p95 40.8 ms · long tasks 257.4/min · first pose 7701.0 ms",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Push-up — full model, bad-form clip ×3",
+     "attr": "live page, fake webcam (15 fps clip), this laptop",
+     "expected": "feedback (crossing → cue) p95 ≤ 300 ms · rep counter ≤ 200 ms (p95) · processing ≥ 20 fps",
+     "actual": "cue p95 15539.0 ms (p50 3497.0 ms, 33 errors; render 37.0 ms) · rep counter p95 — · processing 77.1 fps (min 59.0) · camera 13.7 fps · inference 12.7 / p95 13.1 ms · long tasks 3.2/min · first pose 4339.0 ms — misses: feedback latency",
+     "result": "Fail"
+    },
+    {
+     "no": 8,
+     "name": "Push-up — stress: CPU ×6 slower, bad-form clip ×3",
+     "attr": "live page, fake webcam (15 fps clip), DevTools CPU throttling ×6",
+     "expected": "the app falls back to the lite model (≥ 2 s below 20 fps) and keeps tracking (stress test; the 20 fps target applies to the full model)",
+     "actual": "lite model 87.0 % of the time · cue p95 13246.0 ms (p50 4077.0 ms, 30 errors; render 175.0 ms) · rep counter p95 — · processing 17.8 fps (min 10.0) · camera 9.1 fps · inference 41.0 / p95 37.9 ms · long tasks 298.5/min · first pose 7758.0 ms",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Squat — full model, bad-form clip ×3",
+     "attr": "live page, fake webcam (15 fps clip), this laptop",
+     "expected": "feedback (crossing → cue) p95 ≤ 300 ms · rep counter ≤ 200 ms (p95) · processing ≥ 20 fps",
+     "actual": "cue p95 1348.0 ms (p50 57.0 ms, 10 errors; render 56.0 ms) · rep counter p95 95.0 ms · processing 68.9 fps (min 41.0) · camera 13.7 fps · inference 13.4 / p95 17.8 ms · long tasks 3.2/min · first pose 4255.0 ms — misses: feedback latency",
+     "result": "Fail"
+    },
+    {
+     "no": 10,
+     "name": "Squat — stress: CPU ×6 slower, bad-form clip ×3",
+     "attr": "live page, fake webcam (15 fps clip), DevTools CPU throttling ×6",
+     "expected": "the app falls back to the lite model (≥ 2 s below 20 fps) and keeps tracking (stress test; the 20 fps target applies to the full model)",
+     "actual": "lite model 100.0 % of the time · cue p95 171.0 ms (p50 75.0 ms, 11 errors; render 150.0 ms) · rep counter p95 302.0 ms · processing 14.8 fps (min 6.0) · camera 8.1 fps · inference 45.3 / p95 41.4 ms · long tasks 394.6/min · first pose 8062.0 ms",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Error clearing time at 30 fps (synthetic timed faults, real session)",
+     "attr": "6 faults, 5 exercises",
+     "expected": "cue removed soon after the person is back in good form (no target set; measured)",
+     "actual": "100–500 ms (median 350 ms)",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Error clearing time at 15 fps (synthetic timed faults, real session)",
+     "attr": "6 faults, 5 exercises",
+     "expected": "cue removed soon after the person is back in good form (no target set; measured)",
+     "actual": "133–533 ms (median 300 ms)",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "PD-SW",
+   "layer": "part-d",
+   "level": "functional",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "Wrong exercise detected (live app and real-footage switches)",
+   "objective": "To verify that doing a different exercise from the one selected is flagged within 5 s, named, and never counted.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Bent-over row selected, bicep curl done (side view)",
+     "attr": "subject_003_bicep_good_side",
+     "expected": "alert ≤ 5 s naming the real exercise; no rep counted; outcome 'wrong exercise'",
+     "actual": "alert after 12.6 s as dumbbell_bicep_curl · counted 0 · outcome needs_work — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    },
+    {
+     "no": 2,
+     "name": "Squat selected, bicep curl done (side view)",
+     "attr": "subject_003_bicep_good_side",
+     "expected": "alert ≤ 5 s naming the real exercise; no rep counted; outcome 'wrong exercise'",
+     "actual": "alert after 15.3 s as dumbbell_bicep_curl · counted 0 · outcome needs_work — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    },
+    {
+     "no": 3,
+     "name": "Side bend selected, squat done (front view)",
+     "attr": "subject_003_squat_good_front",
+     "expected": "alert ≤ 5 s naming the real exercise; no rep counted; outcome 'wrong exercise'",
+     "actual": "alert after 8.1 s as squat · counted 0 · outcome wrong_exercise — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "Bicep curl selected, squat done (side view)",
+     "attr": "subject_003_squat_good_side",
+     "expected": "alert ≤ 5 s naming the real exercise; no rep counted; outcome 'wrong exercise'",
+     "actual": "alert after 9.0 s as squat · counted 0 · outcome wrong_exercise — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    },
+    {
+     "no": 5,
+     "name": "Push-up selected, squat done (side view)",
+     "attr": "subject_003_squat_good_side",
+     "expected": "alert ≤ 5 s naming the real exercise; no rep counted; outcome 'wrong exercise'",
+     "actual": "no alert during the session · counted 0 · outcome wrong_exercise — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    },
+    {
+     "no": 6,
+     "name": "Bent-over row selected, bicep curl done (side view)",
+     "attr": "subject_020_bicep_curl_good_side",
+     "expected": "alert ≤ 5 s naming the real exercise; no rep counted; outcome 'wrong exercise'",
+     "actual": "alert after 10.8 s as dumbbell_bicep_curl · counted 0 · outcome needs_work — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    },
+    {
+     "no": 7,
+     "name": "Squat selected, bicep curl done (side view)",
+     "attr": "subject_020_bicep_curl_good_side",
+     "expected": "alert ≤ 5 s naming the real exercise; no rep counted; outcome 'wrong exercise'",
+     "actual": "alert after 12.5 s as dumbbell_bicep_curl · counted 0 · outcome wrong_exercise — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    },
+    {
+     "no": 8,
+     "name": "Side bend selected, squat done (front view)",
+     "attr": "subject_020_squat_good_front",
+     "expected": "alert ≤ 5 s naming the real exercise; no rep counted; outcome 'wrong exercise'",
+     "actual": "alert after 8.7 s as squat · counted 0 · outcome wrong_exercise — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    },
+    {
+     "no": 9,
+     "name": "Bicep curl selected, squat done (side view)",
+     "attr": "subject_020_squat_good_side",
+     "expected": "alert ≤ 5 s naming the real exercise; no rep counted; outcome 'wrong exercise'",
+     "actual": "no alert during the session · counted 0 · outcome wrong_exercise — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    },
+    {
+     "no": 10,
+     "name": "Push-up selected, squat done (side view)",
+     "attr": "subject_020_squat_good_side",
+     "expected": "alert ≤ 5 s naming the real exercise; no rep counted; outcome 'wrong exercise'",
+     "actual": "no alert during the session · counted 0 · outcome wrong_exercise — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    },
+    {
+     "no": 11,
+     "name": "Mid-set switches on real footage (offline, all subjects)",
+     "attr": "1255 switches: two clips of the same person and view joined",
+     "expected": "flagged within 4 s in ≥ 90 % (validation-results target)",
+     "actual": "≤ 4 s 70.6 % · flagged at all 93.2 % · named correctly 82.2 % — misses: wrong exercise ≤ 5 s",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "PD-AUTO",
+   "layer": "part-d",
+   "level": "functional",
+   "module": "Module 3 — Real-Time Pose Detection & Form Correction (AI engine)",
+   "title": "Set auto-end at the target on real clips (live app)",
+   "objective": "To verify the live session ends by itself when the set's rep target is reached.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Bicep curl: Custom 1 × 5, set ends by itself",
+     "attr": "subject_003_bicep_good_side",
+     "expected": "'Set 1 complete' → summary opens by itself; 5 valid reps",
+     "actual": "auto-ended True · 5 valid · outcome completed",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Push-up: Custom 1 × 5, set ends by itself",
+     "attr": "subject_003_push_up_good_side",
+     "expected": "'Set 1 complete' → summary opens by itself; 5 valid reps",
+     "actual": "auto-ended True · 5 valid · outcome completed",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Squat: Custom 1 × 5, set ends by itself",
+     "attr": "subject_003_squat_good_side",
+     "expected": "'Set 1 complete' → summary opens by itself; 5 valid reps",
+     "actual": "auto-ended True · 5 valid · outcome completed",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

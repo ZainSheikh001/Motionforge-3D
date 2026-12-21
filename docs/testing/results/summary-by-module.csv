@@ -1,0 +1,11 @@
+module,tables,total,passed,failed,pending_deferred,pass_pct
+Authentication & account,11,108,108,0,0,100.0
+Profile & training modes,4,30,30,0,0,100.0
+Dashboard,2,15,15,0,0,100.0
+"Workout (setup, live, summary, sets, save)",20,203,199,3,1,98.5
+Module 3 — Real-Time Pose Detection & Form Correction (AI engine),32,389,193,159,0,54.8
+My Plan,6,114,114,0,0,100.0
+Analytics & History,5,43,43,0,0,100.0
+Gamification,9,135,135,0,0,100.0
+Feature flags & scope,2,14,14,0,0,100.0
+Non-functional & UI support,3,22,22,0,0,100.0

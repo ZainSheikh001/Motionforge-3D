@@ -1,0 +1,33 @@
+LIVE FEEDBACK LATENCY current
+
+30 fps
+  Squat — knees cave in from mid-descent of rep 2          joint   100 ms  error   167 ms  cue   167 ms  rep 2/2
+  Squat — rep 2 too shallow (cue at the turnaround)        joint   300 ms  error   300 ms  cue   300 ms  rep 2/2
+  Curl — elbows drift forward on the way up, rep 1         joint    33 ms  error   200 ms  cue   200 ms  rep 1/1
+  Curl — starts with elbows already forward                joint   467 ms  error   600 ms  cue   600 ms  rep 1/1
+  Row — stands up mid-pull, rep 2                          joint    33 ms  error   167 ms  cue   167 ms  rep 2/2
+  Row — arms go out sideways with the hinge held, rep 2    joint    33 ms  error   200 ms  cue   200 ms  rep 2/2
+  Push-up — hips sag on the way down, rep 3                joint    33 ms  error   133 ms  cue   133 ms  rep 3/3
+  Deadlift — arms bend mid-rep 2                           joint    33 ms  error   200 ms  cue   200 ms  rep 2/2
+  Hip thrust — knees straighten mid-rep 2                  joint    33 ms  error   200 ms  cue   200 ms  rep 2/2
+  Side bend — leans forward mid-rep 2                      joint    33 ms  error   133 ms  cue   133 ms  rep 2/2
+  all cases       p50/p95: joint 33/467 ms · error 200/600 ms · cue 200/600 ms · never shown: 0
+  movement faults p50/p95: joint 33/100 ms · error 200/200 ms · cue 200/200 ms · never shown: 0
+  attributed to the right rep: 10/10 · frame processing p95 2.85 ms
+  jitter centred on the limit: shown 0×, hidden 0× (want ≤ 1 / 0) · jitter just past it: shown 1×, hidden 0× (want 1 / 0)
+
+15 fps
+  Squat — knees cave in from mid-descent of rep 2          joint   133 ms  error   133 ms  cue   133 ms  rep 2/2
+  Squat — rep 2 too shallow (cue at the turnaround)        joint   333 ms  error   333 ms  cue   333 ms  rep 2/2
+  Curl — elbows drift forward on the way up, rep 1         joint    67 ms  error   133 ms  cue   133 ms  rep 1/1
+  Curl — starts with elbows already forward                joint   467 ms  error   533 ms  cue   533 ms  rep 1/1
+  Row — stands up mid-pull, rep 2                          joint    67 ms  error   133 ms  cue   133 ms  rep 2/2
+  Row — arms go out sideways with the hinge held, rep 2    joint    67 ms  error   200 ms  cue   200 ms  rep 2/2
+  Push-up — hips sag on the way down, rep 3                joint    67 ms  error    67 ms  cue    67 ms  rep 3/3
+  Deadlift — arms bend mid-rep 2                           joint    67 ms  error   200 ms  cue   200 ms  rep 2/2
+  Hip thrust — knees straighten mid-rep 2                  joint    67 ms  error   200 ms  cue   200 ms  rep 2/2
+  Side bend — leans forward mid-rep 2                      joint    67 ms  error    67 ms  cue    67 ms  rep 2/2
+  all cases       p50/p95: joint 67/467 ms · error 200/533 ms · cue 200/533 ms · never shown: 0
+  movement faults p50/p95: joint 67/133 ms · error 133/200 ms · cue 133/200 ms · never shown: 0
+  attributed to the right rep: 10/10 · frame processing p95 3.81 ms
+  jitter centred on the limit: shown 0×, hidden 0× (want ≤ 1 / 0) · jitter just past it: shown 1×, hidden 0× (want 1 / 0)

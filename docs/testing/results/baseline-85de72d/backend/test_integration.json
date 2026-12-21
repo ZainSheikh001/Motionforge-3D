@@ -1,0 +1,845 @@
+{
+ "file": "test_integration",
+ "layer": "backend",
+ "generated": "2026-10-17T04:12:50.122280+00:00",
+ "tables": [
+  {
+   "key": "IT-1",
+   "layer": "backend",
+   "level": "integration",
+   "number": 1,
+   "title": "Integration Testing 1: Workout session record → Session API → Database",
+   "interface": "Live Workout ↔ POST /sessions/complete ↔ PostgreSQL",
+   "objective": "To ensure a finished workout is stored once, with exactly the numbers the app showed, and the interface between module 'Live Workout (session record)' and module 'Session API / Database' is running correctly.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Save the record",
+     "attr": "8 valid + 2 rejected push-ups, athlete, set 1/3",
+     "expected": "201 Created",
+     "actual": "201",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "workout_sessions row = record",
+     "attr": "SELECT … FROM workout_sessions",
+     "expected": "{\"reps_valid\": 8, \"reps_rejected\": 2, \"total_reps\": 10, \"overall_score\": 82.6, \"status\": \"completed\", \"outcome\": \"completed\", \"mode\": \"athlete\", \"set_number\": 1, \"group_id\": \"grp-it1\", \"source\": \"plan\"}",
+     "actual": "{\"reps_valid\": 8, \"reps_rejected\": 2, \"total_reps\": 10, \"overall_score\": 82.6, \"status\": \"completed\", \"outcome\": \"completed\", \"mode\": \"athlete\", \"set_number\": 1, \"group_id\": \"grp-it1\", \"source\": \"plan\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Target stored",
+     "attr": "workout_sessions.target",
+     "expected": "{sets 3, reps 8, rest_s 45}",
+     "actual": "{\"reps\": 8, \"sets\": 3, \"rest_s\": 45}",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "One exercise_sets row",
+     "attr": "SELECT FROM exercise_sets",
+     "expected": "1 row, pushup, rep_count 8",
+     "actual": "[{\"exercise_type\": \"pushup\", \"rep_count\": 8}]",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Every attempt stored in rep_data",
+     "attr": "SELECT FROM rep_data",
+     "expected": "10 rows: 8 valid numbered 1–8, 2 rejected without a number",
+     "actual": "10 rows, valid 8, numbers [1, 2, 3, 4, 5, 6, 7, 8, None, None]",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Same client_session_id again (retry)",
+     "attr": "POST the same record twice",
+     "expected": "200, same id, still 1 row",
+     "actual": "200, same id True, rows 1",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "GET /sessions/{id} returns the stored numbers",
+     "attr": "GET detail",
+     "expected": "reps 8/2, score, set 1, group, mode athlete",
+     "actual": "{\"reps_valid\": 8, \"reps_rejected\": 2, \"accuracy_avg\": 82.6, \"set_number\": 1, \"group_id\": \"grp-it1\", \"mode\": \"athlete\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Times returned in UTC ISO with Z",
+     "attr": "started_at",
+     "expected": "ends with 'Z', equals the sent instant",
+     "actual": "2026-10-17T03:42:01.586Z",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Record carrying landmarks is refused",
+     "attr": "extra key pose_landmarks (33 × xyz)",
+     "expected": "422, nothing stored",
+     "actual": "422, rows 0",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Record over 200 KB is refused",
+     "attr": "205 KB body",
+     "expected": "413",
+     "actual": "413",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "0 valid reps → saved as incomplete",
+     "attr": "outcome needs_work, 6 rejected",
+     "expected": "201, status incomplete",
+     "actual": "201, incomplete",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "IT-2",
+   "layer": "backend",
+   "level": "integration",
+   "number": 2,
+   "title": "Integration Testing 2: Session save → Gamification ledger → Profile XP / level / badges / challenges",
+   "interface": "POST /sessions/complete ↔ gamification.service (xp_events, user_badges, user_challenges) ↔ GET /gamification/me",
+   "objective": "To ensure XP is awarded once per session, exactly as the summary shows it, and the interface between module 'Session API' and module 'Gamification' is running correctly.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "SDS example through the save path",
+     "attr": "8 valid ≥ 90 %, score 92, knee_valgus cue in session",
+     "expected": "session XP 190 = 50 + 40 + 0 + 100",
+     "actual": "190 = 50 + 40 + 0 + 100",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Ledger rows for the session",
+     "attr": "SELECT FROM xp_events",
+     "expected": "session 190 + badge first_session 100 (+ challenge rows if completed)",
+     "actual": "[[\"badge\", 100], [\"session\", 190]]",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Ledger sum = profile cache = /gamification/me",
+     "attr": "SUM(xp_events), gamification_profiles.xp_points, me.xp_points",
+     "expected": "all equal, = total_xp_earned",
+     "actual": "290 / 290 / 290 / 290",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Level and title from the formula",
+     "attr": "xp 290",
+     "expected": "level 1 'Beginner', 500 XP span",
+     "actual": "level 1 'Beginner', span 500",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "first_session badge earned once",
+     "attr": "me.badges + SELECT user_badges",
+     "expected": "earned, 1 user_badges row",
+     "actual": "earned True, rows 1",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Saving the same session again awards nothing",
+     "attr": "POST r1 again + GET /me",
+     "expected": "xp_events count unchanged",
+     "actual": "2 → 2",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Level-up reported on the session that crossed 500 XP",
+     "attr": "more 190-XP sessions (+ any weekly challenge they complete)",
+     "expected": "leveled_up true, level 1 → level_for_xp(ledger total) (≥ 2)",
+     "actual": "1 → 3 (790 XP that session, ledger 1270 → level 3)",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "No duplicate ledger rows (SQL)",
+     "attr": "GROUP BY user_id, source, source_id HAVING count > 1",
+     "expected": "0 rows",
+     "actual": "0 rows",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Weekly challenge progress follows the sessions",
+     "attr": "consistency / quality challenge before vs after 5 sessions",
+     "expected": "progress increased",
+     "actual": "{\"consistency_5\": \"0 → 3\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Incomplete session earns nothing",
+     "attr": "needs_work session",
+     "expected": "eligible false, no ledger row",
+     "actual": "eligible False, rows 0",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Daily cap 1,500 session XP through the save path",
+     "attr": "9 sessions × 400 XP on one local day",
+     "expected": "session XP total 1,500; later sessions 0",
+     "actual": "per session [400, 400, 400, 300, 0, 0, 0, 0, 0], total 1500",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "IT-3",
+   "layer": "backend",
+   "level": "integration",
+   "number": 3,
+   "title": "Integration Testing 3: Saved sessions → Dashboard / Analytics / History / Gamification numbers",
+   "interface": "workout_sessions ↔ GET /analytics/overview, /progress, /exercises ↔ GET /sessions ↔ GET /gamification/me",
+   "objective": "To ensure the same sessions give the same numbers on every screen, and the interface between module 'Session API' and module 'Analytics / Dashboard / History' is running correctly.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Accuracy = rep-weighted mean over all attempts of completed sessions",
+     "attr": "4 completed (12, 10, 6, 5 attempts) + 1 incomplete",
+     "expected": "79.7",
+     "actual": "79.7",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Valid reps (completed sessions only)",
+     "attr": "10 + 10 + 6 + 5 (+0 incomplete)",
+     "expected": "31",
+     "actual": "31",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Workouts counted by group_id (2 sets = 1 workout)",
+     "attr": "g-day set 1 + set 2, 1 push-up, 1 side bend",
+     "expected": "3 on Dashboard and Gamification",
+     "actual": "dashboard 3, gamification 3",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "History lists every saved session; filter completed",
+     "attr": "GET /sessions, ?status=completed",
+     "expected": "5 rows, 4 completed",
+     "actual": "5 rows, 4 completed",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Incomplete session kept in History, labelled by outcome",
+     "attr": "needs_work row",
+     "expected": "status incomplete, outcome needs_work",
+     "actual": "[[\"incomplete\", \"needs_work\"]]",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Streak in Karachi local days (Dashboard = Gamification)",
+     "attr": "sessions on 2026-10-16 and 2026-10-17 (PKT)",
+     "expected": "2 days on both",
+     "actual": "dashboard 2, gamification 2",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "00:30 Karachi session on its Karachi date",
+     "attr": "side bend at 2026-10-17 00:30 PKT = 2026-10-16 19:30 UTC",
+     "expected": "bucket 2026-10-17 = 25 valid reps (incl. its 5)",
+     "actual": "25",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Exercise breakdown (this week) sums to the same valid reps",
+     "attr": "week from 2026-10-12",
+     "expected": "31",
+     "actual": "31",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Recent session on Dashboard = latest History row",
+     "attr": "overview.last_session vs /sessions[0]",
+     "expected": "same id",
+     "actual": "ab92151d vs ab92151d",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "IT-4",
+   "layer": "backend",
+   "level": "integration",
+   "number": 4,
+   "title": "Integration Testing 4: My Plan → Workout Setup → Live (one set per session) → Plan adherence",
+   "interface": "GET /sessions/set-progress ↔ POST /sessions/complete ↔ GET /sessions ↔ planCompletion.buildCompletionMap",
+   "objective": "To ensure each plan set is its own session and the plan shows the day done only after the last set, and the interface between module 'Workout Setup / Live Workout (sets)' and module 'Session API / My Plan (planCompletion)' is running correctly.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "New day starts at Set 1",
+     "attr": "no sessions today",
+     "expected": "next_set 1, sets_done 0",
+     "actual": "next 1, done 0",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Set 1 reached → Set 2 next",
+     "attr": "set 1, 10/10 valid",
+     "expected": "next_set 2, sets_done 1, group g4",
+     "actual": "next 2, done 1, group g4",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Early End (6/10) repeats the set",
+     "attr": "set 2 ended at 6 valid reps",
+     "expected": "next_set still 2",
+     "actual": "next 2",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Base XP only on Set 1 of the group",
+     "attr": "breakdown.base of set 1 / set 2",
+     "expected": "50 / 0",
+     "actual": "50 / 0",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Last set reached → today's sets done",
+     "attr": "sets 1, 2, 3 reached",
+     "expected": "done true, sets_done 3",
+     "actual": "done True, sets_done 3",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Custom sets tracked separately from the plan",
+     "attr": "custom 2 × 10, set 1 reached",
+     "expected": "custom next_set 2; plan still done",
+     "actual": "custom next 2, plan done True",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Changed target values start again at Set 1",
+     "attr": "plan 3 × 12 instead of 3 × 10",
+     "expected": "next_set 1",
+     "actual": "next 1",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Yesterday's sets don't count today",
+     "attr": "push-up set 1 reached yesterday",
+     "expected": "today next_set 1",
+     "actual": "next 1",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Plan adherence (frontend planCompletion on the API rows)",
+     "attr": "2026-10-16: 3 plan sets reached + 1 custom set",
+     "expected": "squat full, sets 3/3, custom not counted (reps 30)",
+     "actual": "full, sets 3/3, reps 30 (plan {'fitness_level': 'beginner', 'workout_goal': 'strength', 'days_per_week': 4})",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "IT-5",
+   "layer": "backend",
+   "level": "integration",
+   "number": 5,
+   "title": "Integration Testing 5: Profile mode → Workout Setup exercise list → Plan generator → saved session mode",
+   "interface": "PATCH /profile/me/mode ↔ exerciseCatalog / workoutPlanGenerator ↔ POST /sessions/complete ↔ GET /analytics/overview?mode=",
+   "objective": "To ensure the training mode chosen in the profile drives the exercise list, the plan and the saved sessions, and the interface between module 'Profile API' and module 'Workout Setup / Plan generator / Session API' is running correctly.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Switch to Athlete",
+     "attr": "PATCH /profile/me/mode {athlete}",
+     "expected": "200, profile mode athlete",
+     "actual": "200, athlete",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Setup list for the profile's mode",
+     "attr": "exerciseCatalog.getExercisesForMode(profile mode)",
+     "expected": "4 exercises, no bicep curl",
+     "actual": "{\"keys\": [\"pushup\", \"squat\", \"dumbbell_bent_over_row\", \"dumbbell_side_bend\"]}",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Plan generator for the profile's mode",
+     "attr": "planDays(athlete, stamina)",
+     "expected": "Conditioning A / B / C",
+     "actual": "[\"Conditioning A\", \"Conditioning B\", \"Conditioning C\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Session saved with the profile's mode",
+     "attr": "record.mode = profile mode",
+     "expected": "stored mode athlete",
+     "actual": "athlete",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Analytics mode filter",
+     "attr": "overview ?mode=athlete / ?mode=gym",
+     "expected": "1 / 0 sessions",
+     "actual": "1 / 0",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Switch back to Gym",
+     "attr": "PATCH {gym} → exercise list",
+     "expected": "5 exercises incl. curl",
+     "actual": "{\"keys\": [\"squat\", \"dumbbell_bicep_curl\", \"dumbbell_bent_over_row\", \"dumbbell_side_bend\", \"pushup\"]}",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Earlier session keeps its mode",
+     "attr": "after switching to Gym",
+     "expected": "stored mode still athlete",
+     "actual": "athlete",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Unknown mode refused",
+     "attr": "PATCH {trainer}",
+     "expected": "422",
+     "actual": "422",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "IT-6",
+   "layer": "backend",
+   "level": "integration",
+   "number": 6,
+   "title": "Integration Testing 6: Offline save → Outbox → Sync → Session API → XP",
+   "interface": "createSessionOutbox (Node) ↔ HTTP POST /sessions/complete (uvicorn) ↔ xp_events",
+   "objective": "To ensure a workout finished offline is saved once when the connection returns and earns XP once, and the interface between module 'Frontend outbox (sessionOutbox.js)' and module 'Session API / Gamification' is running correctly.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Finish offline: record kept in the outbox",
+     "attr": "send fails (Network Error)",
+     "expected": "synced false, 1 pending",
+     "actual": "{\"synced\": false, \"pending\": 1}",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Back online: flush sends it",
+     "attr": "flush()",
+     "expected": "0 left, HTTP 201",
+     "actual": "{'left': 0, 'pending': 0}, http [{'cid': '834c3541', 'status': 201}]",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Second flush sends nothing",
+     "attr": "flush() again",
+     "expected": "0 left, no extra request",
+     "actual": "{'left': 0}, requests 3 so far",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Response lost after the server stored it",
+     "attr": "server saved r2, app saw a network error",
+     "expected": "record stays pending",
+     "actual": "{\"synced\": false, \"pending\": 1}",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Retry is idempotent",
+     "attr": "flush() → POST r2 again",
+     "expected": "HTTP 200 (existing), outbox empty",
+     "actual": "{'left': 0, 'pending': 0}, http [201, 201, 200]",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "One session per record, XP once each (SQL)",
+     "attr": "workout_sessions + xp_events",
+     "expected": "2 sessions, 2 session XP rows (1 each)",
+     "actual": "2 sessions, xp rows [1, 1]",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "IT-7",
+   "layer": "backend",
+   "level": "integration",
+   "number": 7,
+   "title": "Integration Testing 7: Delete session → Gamification revoke → Analytics / History",
+   "interface": "DELETE /sessions/{id} ↔ xp_events (revoke) / user_badges ↔ GET /analytics/overview, /sessions, /gamification/me",
+   "objective": "To ensure deleting a session removes it everywhere and takes back exactly what it earned, and the interface between module 'History (DELETE /sessions)' and module 'Gamification / Analytics' is running correctly.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Delete the only session",
+     "attr": "DELETE /sessions/{id}",
+     "expected": "204",
+     "actual": "204",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Revoke rows written, ledger untouched",
+     "attr": "SELECT revoke rows",
+     "expected": "negative rows summing to −290",
+     "actual": "[-190, -100]",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "XP back to 0 everywhere",
+     "attr": "SUM(xp_events), me.xp_points",
+     "expected": "0 / 0",
+     "actual": "0 / 0",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "first_session badge removed",
+     "attr": "user_badges + me.badges",
+     "expected": "0 rows, not earned",
+     "actual": "rows 0, earned [False]",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Analytics and History updated",
+     "attr": "overview + /sessions",
+     "expected": "0 sessions, 0 valid reps, no rows",
+     "actual": "0 / 0 / 0",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Deleted session is gone",
+     "attr": "GET / DELETE again",
+     "expected": "404 / 404",
+     "actual": "404 / 404",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Child rows removed (SQL)",
+     "attr": "exercise_sets / rep_data of the session",
+     "expected": "0 / 0",
+     "actual": "0 / 0",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Badge kept when another session still earns it",
+     "attr": "2 sessions, delete the 2nd",
+     "expected": "first_session still earned; XP = what the 1st earned",
+     "actual": "earned [True], xp 310 (ledger 310)",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "IT-8",
+   "layer": "backend",
+   "level": "integration",
+   "number": 8,
+   "title": "Integration Testing 8: Leaderboard ranking ↔ Privacy toggle ↔ Other users",
+   "interface": "GET /gamification/leaderboard ↔ PUT /users/me/leaderboard ↔ users.show_on_leaderboard",
+   "objective": "To ensure the leaderboard ranks users by XP with shared ranks for ties, shows only 'First L.' names and respects the privacy toggle, and the interface between module 'Gamification (leaderboard)' and module 'Users (privacy setting)' is running correctly.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Ranked by XP, ties share a rank",
+     "attr": "Alice 3 sessions, Bilal 2, Chen 2, Dua 1",
+     "expected": "ranks 1, 2, 2, 4",
+     "actual": "[[1, \"Alice K.\", 550], [2, \"Bilal A.\", 200], [2, \"Chen W.\", 200], [4, \"Dua R.\", 150]]",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Tie order: whoever reached the XP first",
+     "attr": "Bilal's sessions saved before Chen's",
+     "expected": "Bilal before Chen",
+     "actual": "[\"Bilal A.\", \"Chen W.\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Only 'First L.' names, no emails or ids",
+     "attr": "response body",
+     "expected": "names 'Alice K.' …; no '@', no user ids",
+     "actual": "names ['Alice K.', 'Bilal A.', 'Chen W.', 'Dua R.'], '@' in body False, user id in body False",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "No-workout and demo users not on the real board",
+     "attr": "Ehsan (0 sessions), demo@motionforge.local",
+     "expected": "absent",
+     "actual": "[\"Alice K.\", \"Bilal A.\", \"Chen W.\", \"Dua R.\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Hidden user disappears for others; ranks recomputed",
+     "attr": "Bilal: PUT /users/me/leaderboard {show:false}",
+     "expected": "Alice 1, Chen 2, Dua 3",
+     "actual": "200, [(1, 'Alice K.'), (2, 'Chen W.'), (3, 'Dua R.')]",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Hidden user's own card",
+     "attr": "Bilal's me",
+     "expected": "hidden true, rank null",
+     "actual": "hidden True, rank None",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Setting persisted",
+     "attr": "GET /auth/me",
+     "expected": "show_on_leaderboard false",
+     "actual": "False",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Shown again",
+     "attr": "{show:true}",
+     "expected": "Bilal back at rank 2",
+     "actual": "[\"Alice K.\", \"Bilal A.\", \"Chen W.\", \"Dua R.\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Fewer than 10 ranked → no percentile",
+     "attr": "4 ranked users",
+     "expected": "percentile null, '#1 of 4'",
+     "actual": "rank 1, ranked 4, percentile None",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Demo accounts see a separate demo board",
+     "attr": "demo user's leaderboard",
+     "expected": "demo true, only demo users",
+     "actual": "demo True, rows ['Demo P.']",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "IT-9",
+   "layer": "backend",
+   "level": "integration",
+   "number": 9,
+   "title": "Integration Testing 9: Authentication ↔ every data API (user isolation)",
+   "interface": "get_current_active_user ↔ /sessions, /profile, /analytics, /gamification, /users",
+   "objective": "To ensure one user can never read or change another user's data and invalid tokens are refused, and the interface between module 'Auth (JWT)' and module 'Sessions / Profile / Analytics / Gamification APIs' is running correctly.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "tester2 reads tester1's session",
+     "attr": "GET /sessions/{tester1 id} as tester2",
+     "expected": "404",
+     "actual": "404",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "tester2 deletes tester1's session",
+     "attr": "DELETE as tester2",
+     "expected": "404 and the session still exists",
+     "actual": "404, exists True",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "tester2's history",
+     "attr": "GET /sessions as tester2",
+     "expected": "0 rows",
+     "actual": "0",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "tester2's analytics",
+     "attr": "overview as tester2",
+     "expected": "0 sessions, 0 reps",
+     "actual": "0 / 0",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Profile is the caller's own",
+     "attr": "GET /profile/me as tester2",
+     "expected": "full_name 'Tester Two'",
+     "actual": "Tester Two",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Fine-grained endpoints isolated too",
+     "attr": "GET /sessions/{id}/sets as tester2",
+     "expected": "404",
+     "actual": "404",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "No token",
+     "attr": "GET /sessions without Authorization",
+     "expected": "401",
+     "actual": "401",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Expired token",
+     "attr": "exp 5 s ago",
+     "expected": "401",
+     "actual": "401",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Token signed with another key (impersonation)",
+     "attr": "sub = tester1, wrong secret",
+     "expected": "401",
+     "actual": "401",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Admin-only rebuild as a normal user",
+     "attr": "POST /gamification/rebuild/{id}",
+     "expected": "403",
+     "actual": "403",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Deleted account's token stops working",
+     "attr": "DELETE /users/me, then GET /sessions",
+     "expected": "200 then 401",
+     "actual": "200 then 401",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "IT-10",
+   "layer": "backend",
+   "level": "integration",
+   "number": 10,
+   "title": "Integration Testing 10: Athlete 60 s challenge → athlete_metrics → server personal best → History",
+   "interface": "record.athlete_metrics.challenge ↔ POST /sessions/complete ↔ GET /sessions/personal-best ↔ GET /sessions",
+   "objective": "To ensure the 60-second challenge score is stored with the session and the personal best is decided by the server, and the interface between module 'Live Workout (60 s challenge, athleteMetrics)' and module 'Session API (personal best) / History' is running correctly.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "No challenge yet",
+     "attr": "GET /sessions/personal-best?exercise=pushup",
+     "expected": "personal_best null",
+     "actual": "None",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "First challenge saved",
+     "attr": "athlete push-up, score 18 in 60 s",
+     "expected": "201, source challenge, no target",
+     "actual": "201, challenge, target None",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Server personal best",
+     "attr": "after score 18",
+     "expected": "18",
+     "actual": "18",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Lower score: server keeps the best (app's guess overridden)",
+     "attr": "score 15, app sent previous_best null",
+     "expected": "PB 18; stored challenge previous_best 18, personal_best 18",
+     "actual": "PB 18, stored {'score': 15, 'new_best': False, 'duration_s': 60, 'personal_best': 18, 'previous_best': 18}",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "New best",
+     "attr": "score 21",
+     "expected": "21",
+     "actual": "21",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Personal best is per exercise",
+     "attr": "squat PB",
+     "expected": "null",
+     "actual": "None",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "History rows carry the athlete stats",
+     "attr": "GET /sessions",
+     "expected": "3 rows with reps_per_min 21, 15, 18 and source challenge",
+     "actual": "[21.0, 15.0, 18.0], sources ['challenge', 'challenge', 'challenge']",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Challenges never advance plan sets",
+     "attr": "set-progress pushup plan 3 × 10",
+     "expected": "next_set 1",
+     "actual": "1",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+real-footage switches: 1255 | flagged ≤4 s 886 (70.6%) | flagged at all 1170 (93.2%) | named correctly 1032 (82.2%)
+  abs→push_up              n= 24  ≤4 s  75%  reps counted after switch 0
+  abs→back                 n= 24  ≤4 s  96%  reps counted after switch 0
+  abs→squat                n= 25  ≤4 s 100%  reps counted after switch 0
+  abs→bicep_curl           n= 25  ≤4 s  88%  reps counted after switch 0
+  back→push_up             n= 72  ≤4 s  64%  reps counted after switch 0
+  back→abs                 n= 72  ≤4 s  26%  reps counted after switch 4
+  back→squat               n= 72  ≤4 s  82%  reps counted after switch 13
+  back→bicep_curl          n= 71  ≤4 s  37%  reps counted after switch 21
+  bicep_curl→push_up       n= 71  ≤4 s  90%  reps counted after switch 0
+  bicep_curl→abs           n= 74  ≤4 s  42%  reps counted after switch 3
+  bicep_curl→back          n= 71  ≤4 s  89%  reps counted after switch 1
+  bicep_curl→squat         n= 74  ≤4 s  95%  reps counted after switch 0
+  push_up→abs              n= 72  ≤4 s  40%  reps counted after switch 0
+  push_up→back             n= 72  ≤4 s  86%  reps counted after switch 0
+  push_up→squat            n= 72  ≤4 s  93%  reps counted after switch 0
+  push_up→bicep_curl       n= 71  ≤4 s  56%  reps counted after switch 0
+  squat→push_up            n= 72  ≤4 s  88%  reps counted after switch 1
+  squat→abs                n= 75  ≤4 s  67%  reps counted after switch 0
+  squat→back               n= 72  ≤4 s  67%  reps counted after switch 11
+  squat→bicep_curl         n= 74  ≤4 s  82%  reps counted after switch 0

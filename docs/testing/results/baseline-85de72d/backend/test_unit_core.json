@@ -1,0 +1,1501 @@
+{
+ "file": "test_unit_core",
+ "layer": "backend",
+ "generated": "2026-10-17T04:12:50.122280+00:00",
+ "tables": [
+  {
+   "key": "UB-auth",
+   "layer": "backend",
+   "level": "unit",
+   "unit": "hash_password / verify_password / create_access_token / verify_token",
+   "file": "app/auth/service.py",
+   "title": "hash_password() / verify_token() password hashing and JWT checks",
+   "objective": "To verify that passwords are stored as salted bcrypt hashes, that only the right password verifies, and that expired, tampered, wrongly signed or unsigned tokens and access tokens used as reset tokens are rejected.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Correct password verifies",
+     "attr": "verify('Secret#2026', hash('Secret#2026'))",
+     "expected": "True",
+     "actual": "True",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Wrong password rejected",
+     "attr": "verify('secret#2026', hash('Secret#2026'))",
+     "expected": "False",
+     "actual": "False",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Hash is not the plain password and is salted",
+     "attr": "hash('abc123') twice",
+     "expected": "bcrypt $2b$, two different hashes",
+     "actual": "[true, true, true]",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Unicode password",
+     "attr": "verify('pässwörd✓', hash('pässwörd✓'))",
+     "expected": "True",
+     "actual": "True",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "72-byte password (bcrypt maximum)",
+     "attr": "'a' × 72",
+     "expected": "hashed and verifies",
+     "actual": "True",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "73-byte password",
+     "attr": "'a' × 73",
+     "expected": "hashed and verifies (or a clear validation error before hashing)",
+     "actual": "ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])",
+     "result": "Fail"
+    },
+    {
+     "no": 7,
+     "name": "Access token round trip",
+     "attr": "create_access_token({sub:'u1'})",
+     "expected": "payload sub 'u1' with exp",
+     "actual": "{\"sub\": \"u1\", \"exp\": 1792213929}",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Expiry is 60 minutes",
+     "attr": "exp − now",
+     "expected": "≈ 3600 s",
+     "actual": "3599",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Expired token",
+     "attr": "exp = now − 5 s",
+     "expected": "None",
+     "actual": "None",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Tampered signature",
+     "attr": "last 2 signature chars changed",
+     "expected": "None",
+     "actual": "None",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Signed with another secret",
+     "attr": "jwt.encode(…, 'other-secret')",
+     "expected": "None",
+     "actual": "None",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Unsigned token (alg none)",
+     "attr": "header {alg:none}",
+     "expected": "None",
+     "actual": "None",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Garbage token",
+     "attr": "'not.a.token'",
+     "expected": "None",
+     "actual": "None",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Reset token gives the email",
+     "attr": "create_reset_token('a@b.com')",
+     "expected": "'a@b.com'",
+     "actual": "a@b.com",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Access token is not a reset token",
+     "attr": "verify_reset_token(access token)",
+     "expected": "None",
+     "actual": "None",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UB-schemas",
+   "layer": "backend",
+   "level": "unit",
+   "unit": "RegisterRequest / LoginRequest / ProfileCreate / PreferencesUpdate / ModeUpdate",
+   "file": "app/auth/schemas.py, app/profiles/schemas.py",
+   "title": "Request schemas: field boundaries for register, login and profile",
+   "objective": "To verify each input boundary (email format, age 10–100, height 50–250 cm, weight 10–300 kg, fitness level, goal, 3–5 days, mode) accepts the limit and rejects one step past it.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Register: valid email",
+     "attr": "{\"email\": \"a@example.com\", \"password\": \"x\"}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Register: missing @",
+     "attr": "{\"email\": \"a.example.com\", \"password\": \"x\"}",
+     "expected": "rejected (422)",
+     "actual": "rejected: value is not a valid email address: An email address must have an @-sign.",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Register: reserved .local domain",
+     "attr": "{\"email\": \"demo@motionforge.local\", \"password\": \"x\"}",
+     "expected": "rejected (422)",
+     "actual": "rejected: value is not a valid email address: The part after the @-sign is a special-use o",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Login: demo .local account allowed",
+     "attr": "{\"email\": \"demo@motionforge.local\", \"password\": \"x\"}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Login: not an email",
+     "attr": "{\"email\": \"hello\", \"password\": \"x\"}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, value is not a valid email address",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Profile: age 10",
+     "attr": "{\"age\": 10}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Profile: age 9",
+     "attr": "{\"age\": 9}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Age must be between 10 and 100",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Profile: age 100",
+     "attr": "{\"age\": 100}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Profile: age 101",
+     "attr": "{\"age\": 101}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Age must be between 10 and 100",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Profile: height 50",
+     "attr": "{\"height_cm\": 50}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Profile: height 49.9",
+     "attr": "{\"height_cm\": 49.9}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Height must be between 50cm and 250cm",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Profile: height 250",
+     "attr": "{\"height_cm\": 250}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Profile: height 250.1",
+     "attr": "{\"height_cm\": 250.1}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Height must be between 50cm and 250cm",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Profile: weight 10",
+     "attr": "{\"weight_kg\": 10}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Profile: weight 9.9",
+     "attr": "{\"weight_kg\": 9.9}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Weight must be between 10kg and 300kg",
+     "result": "Pass"
+    },
+    {
+     "no": 16,
+     "name": "Profile: weight 300",
+     "attr": "{\"weight_kg\": 300}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 17,
+     "name": "Profile: weight 300.1",
+     "attr": "{\"weight_kg\": 300.1}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Weight must be between 10kg and 300kg",
+     "result": "Pass"
+    },
+    {
+     "no": 18,
+     "name": "Profile: fitness 'expert'",
+     "attr": "{\"fitness_level\": \"expert\"}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Must be one of: ['beginner', 'intermediate', 'advanced']",
+     "result": "Pass"
+    },
+    {
+     "no": 19,
+     "name": "Preferences: 3 days",
+     "attr": "{\"workout_goal\": \"strength\", \"days_per_week\": 3}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 20,
+     "name": "Preferences: 2 days",
+     "attr": "{\"workout_goal\": \"strength\", \"days_per_week\": 2}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Must be 3, 4, or 5",
+     "result": "Pass"
+    },
+    {
+     "no": 21,
+     "name": "Preferences: 5 days",
+     "attr": "{\"workout_goal\": \"stamina\", \"days_per_week\": 5}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 22,
+     "name": "Preferences: 6 days",
+     "attr": "{\"workout_goal\": \"stamina\", \"days_per_week\": 6}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Must be 3, 4, or 5",
+     "result": "Pass"
+    },
+    {
+     "no": 23,
+     "name": "Preferences: unknown goal",
+     "attr": "{\"workout_goal\": \"yoga\", \"days_per_week\": 4}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Must be one of: ['strength', 'muscle', 'weight', 'active', 'stamina",
+     "result": "Pass"
+    },
+    {
+     "no": 24,
+     "name": "Mode: gym",
+     "attr": "{\"preferred_mode\": \"gym\"}",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 25,
+     "name": "Mode: 'rehab' (not offered)",
+     "attr": "{\"preferred_mode\": \"rehab\"}",
+     "expected": "rejected (422)",
+     "actual": "rejected: Value error, Must be one of: ['gym', 'athlete', 'posture']",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UB-session-record",
+   "layer": "backend",
+   "level": "unit",
+   "unit": "SessionRecordIn / assert_no_raw_pose",
+   "file": "app/sessions/schemas.py, app/sessions/service.py",
+   "title": "SessionRecordIn() session record validation and raw-pose guard",
+   "objective": "To verify that the backend accepts a valid ~2 KB session summary and rejects out-of-range values, inconsistent counts, unknown fields, and anything that looks like landmarks / frames / video.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Valid record",
+     "attr": "baseline record",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "accuracy_avg 0",
+     "attr": "accuracy_avg=0",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "accuracy_avg 100",
+     "attr": "accuracy_avg=100",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "accuracy_avg −0.1",
+     "attr": "accuracy_avg=-0.1",
+     "expected": "rejected (422)",
+     "actual": "rejected: accuracy_avg Input should be greater than or equal to 0",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "accuracy_avg 100.1",
+     "attr": "accuracy_avg=100.1",
+     "expected": "rejected (422)",
+     "actual": "rejected: accuracy_avg Input should be less than or equal to 100",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "accuracy_avg null (no score)",
+     "attr": "accuracy_avg=None",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "500 reps",
+     "attr": "reps=[500 items], reps_valid=500, reps_rejected=0",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "501 reps",
+     "attr": "reps=[501 items], reps_valid=501, reps_rejected=0",
+     "expected": "rejected (422)",
+     "actual": "rejected: reps_valid Input should be less than or equal to 500",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Unknown exercise 'lunge'",
+     "attr": "exercise_type=lunge",
+     "expected": "rejected (422)",
+     "actual": "rejected: exercise_type Input should be 'squat', 'deadlift', 'dumbbell_bicep_curl', 'hip_thrus",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Hidden exercise 'deadlift' still accepted",
+     "attr": "exercise_type=deadlift",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Posture analysis",
+     "attr": "exercise_type=posture_analysis, mode=posture",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Unknown field 'landmarks'",
+     "attr": "landmarks=[1 items]",
+     "expected": "rejected (422)",
+     "actual": "rejected: landmarks Extra inputs are not permitted",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Unknown field inside a rep 'frames'",
+     "attr": "reps=[3 items]",
+     "expected": "rejected (422)",
+     "actual": "rejected: reps.0.frames Extra inputs are not permitted",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Unknown timezone",
+     "attr": "timezone=Mars/Base",
+     "expected": "rejected (422)",
+     "actual": "rejected: timezone Value error, unknown timezone 'Mars/Base'",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Ended before started",
+     "attr": "ended_at=2026-10-17T09:59:00Z",
+     "expected": "rejected (422)",
+     "actual": "rejected:  Value error, ended_at is before started_at",
+     "result": "Pass"
+    },
+    {
+     "no": 16,
+     "name": "Counts don't match the reps list",
+     "attr": "reps_valid=3",
+     "expected": "rejected (422)",
+     "actual": "rejected:  Value error, reps_valid / reps_rejected don't match the reps list",
+     "result": "Pass"
+    },
+    {
+     "no": 17,
+     "name": "Target 1 × 5 (minimum total)",
+     "attr": "target={\"sets\": 1, \"reps\": 5, \"rest_s\": 60}, set_number=1",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    },
+    {
+     "no": 18,
+     "name": "Target 1 × 4 (< 5 reps total)",
+     "attr": "target={\"sets\": 1, \"reps\": 4, \"rest_s\": 60}, set_number=1",
+     "expected": "rejected (422)",
+     "actual": "rejected: target Value error, a target needs at least 5 reps in total (sets × reps)",
+     "result": "Pass"
+    },
+    {
+     "no": 19,
+     "name": "Target 6 sets",
+     "attr": "target={\"sets\": 6, \"reps\": 10, \"rest_s\": 60}",
+     "expected": "rejected (422)",
+     "actual": "rejected: target.sets Input should be less than or equal to 5",
+     "result": "Pass"
+    },
+    {
+     "no": 20,
+     "name": "Target 71 reps",
+     "attr": "target={\"sets\": 1, \"reps\": 71, \"rest_s\": 60}",
+     "expected": "rejected (422)",
+     "actual": "rejected: target.reps Input should be less than or equal to 70",
+     "result": "Pass"
+    },
+    {
+     "no": 21,
+     "name": "Mode 'trainer'",
+     "attr": "mode=trainer",
+     "expected": "rejected (422)",
+     "actual": "rejected: mode Input should be 'gym', 'athlete', 'rehab' or 'posture'",
+     "result": "Pass"
+    },
+    {
+     "no": 22,
+     "name": "Rep duration 600 001 ms",
+     "attr": "reps=[3 items]",
+     "expected": "rejected (422)",
+     "actual": "rejected: reps.0.duration_ms Input should be less than or equal to 600000",
+     "result": "Pass"
+    },
+    {
+     "no": 101,
+     "name": "Raw-pose guard: Top-level 'pose_landmarks'",
+     "attr": "{\"pose_landmarks\": [1]}",
+     "expected": "rejected 422",
+     "actual": "rejected 422",
+     "result": "Pass"
+    },
+    {
+     "no": 102,
+     "name": "Raw-pose guard: Nested 'videoFrames'",
+     "attr": "{\"reps\": [{\"extra\": {\"videoFrames\": \"…\"}}]}",
+     "expected": "rejected 422",
+     "actual": "rejected 422",
+     "result": "Pass"
+    },
+    {
+     "no": 103,
+     "name": "Raw-pose guard: Nested 'keypoints'",
+     "attr": "{\"a\": {\"b\": {\"keypoints\": []}}}",
+     "expected": "rejected 422",
+     "actual": "rejected 422",
+     "result": "Pass"
+    },
+    {
+     "no": 104,
+     "name": "Raw-pose guard: 'angle_stream'",
+     "attr": "{\"angle_stream\": [120, 119]}",
+     "expected": "rejected 422",
+     "actual": "rejected 422",
+     "result": "Pass"
+    },
+    {
+     "no": 105,
+     "name": "Raw-pose guard: Normal summary keys",
+     "attr": "{\"reps\": [{\"key_metric\": 98.2, \"errors\": [{\"key\": \"knee_valgus\"}]}], \"error_counts\": {\"hip",
+     "expected": "accepted",
+     "actual": "accepted",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UB-status",
+   "layer": "backend",
+   "level": "unit",
+   "unit": "status_of / set_reached",
+   "file": "app/sessions/service.py",
+   "title": "status_of() completed vs incomplete session",
+   "objective": "To verify a session counts as completed only with outcome 'completed', ≥ 20 s active and ≥ 1 valid rep, or as a reached set (≥ 5 valid reps); a record can never count itself in with another outcome.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "20 s, 1 valid, completed",
+     "attr": "active 20 s, valid 1, outcome completed, set reached False",
+     "expected": "completed",
+     "actual": "completed",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "19 s, 2 valid",
+     "attr": "active 19 s, valid 2, outcome completed, set reached False",
+     "expected": "incomplete",
+     "actual": "incomplete",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "0 valid reps",
+     "attr": "active 55 s, valid 0, outcome needs_work, set reached False",
+     "expected": "incomplete",
+     "actual": "incomplete",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Outcome too_short even with reps",
+     "attr": "active 55 s, valid 2, outcome too_short, set reached False",
+     "expected": "incomplete",
+     "actual": "incomplete",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "No outcome (old record), base rule met",
+     "attr": "active 55 s, valid 2, outcome None, set reached False",
+     "expected": "completed",
+     "actual": "completed",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Reached set, 12 s, 8 valid",
+     "attr": "active 12 s, valid 8, outcome completed, set reached True",
+     "expected": "completed",
+     "actual": "completed",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Reached set of 4 reps (< 5), 12 s",
+     "attr": "active 12 s, valid 4, outcome completed, set reached False",
+     "expected": "incomplete",
+     "actual": "incomplete",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "target_reached but valid < target",
+     "attr": "active 12 s, valid 6, outcome completed, set reached False",
+     "expected": "incomplete",
+     "actual": "incomplete",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UB-level",
+   "layer": "backend",
+   "level": "unit",
+   "unit": "total_xp_for_level / level_for_xp / level_title",
+   "file": "app/gamification/catalog.py",
+   "title": "level_for_xp() level formula and titles",
+   "objective": "To verify that level N → N+1 costs 500 + (N−1) × 100 XP (L2 500, L3 1,100, L5 2,600, L10 8,100), that the level changes exactly at each threshold and that titles change at levels 5, 10, 15, 20 and 30.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "XP to reach level 1",
+     "attr": "total_xp_for_level(1)",
+     "expected": "0",
+     "actual": "0",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "XP to reach level 2",
+     "attr": "total_xp_for_level(2)",
+     "expected": "500",
+     "actual": "500",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "XP to reach level 3",
+     "attr": "total_xp_for_level(3)",
+     "expected": "1100",
+     "actual": "1100",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "XP to reach level 4",
+     "attr": "total_xp_for_level(4)",
+     "expected": "1800",
+     "actual": "1800",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "XP to reach level 5",
+     "attr": "total_xp_for_level(5)",
+     "expected": "2600",
+     "actual": "2600",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "XP to reach level 6",
+     "attr": "total_xp_for_level(6)",
+     "expected": "3500",
+     "actual": "3500",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "XP to reach level 10",
+     "attr": "total_xp_for_level(10)",
+     "expected": "8100",
+     "actual": "8100",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "XP to reach level 20",
+     "attr": "total_xp_for_level(20)",
+     "expected": "26600",
+     "actual": "26600",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Level at 0 XP",
+     "attr": "level_for_xp(0)",
+     "expected": "1",
+     "actual": "1",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Level at 499 XP",
+     "attr": "level_for_xp(499)",
+     "expected": "1",
+     "actual": "1",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Level at 500 XP",
+     "attr": "level_for_xp(500)",
+     "expected": "2",
+     "actual": "2",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Level at 1099 XP",
+     "attr": "level_for_xp(1099)",
+     "expected": "2",
+     "actual": "2",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Level at 1100 XP",
+     "attr": "level_for_xp(1100)",
+     "expected": "3",
+     "actual": "3",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Level at 8099 XP",
+     "attr": "level_for_xp(8099)",
+     "expected": "9",
+     "actual": "9",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Level at 8100 XP",
+     "attr": "level_for_xp(8100)",
+     "expected": "10",
+     "actual": "10",
+     "result": "Pass"
+    },
+    {
+     "no": 16,
+     "name": "Level at -50 XP",
+     "attr": "level_for_xp(-50)",
+     "expected": "1",
+     "actual": "1",
+     "result": "Pass"
+    },
+    {
+     "no": 17,
+     "name": "Level at 10000000 XP",
+     "attr": "level_for_xp(10000000)",
+     "expected": "level L with total(L) ≤ 10,000,000 < total(L+1)",
+     "actual": "443",
+     "result": "Pass"
+    },
+    {
+     "no": 18,
+     "name": "Title at level 1",
+     "attr": "level_title(1)",
+     "expected": "Beginner",
+     "actual": "Beginner",
+     "result": "Pass"
+    },
+    {
+     "no": 19,
+     "name": "Title at level 4",
+     "attr": "level_title(4)",
+     "expected": "Beginner",
+     "actual": "Beginner",
+     "result": "Pass"
+    },
+    {
+     "no": 20,
+     "name": "Title at level 5",
+     "attr": "level_title(5)",
+     "expected": "Active Mover",
+     "actual": "Active Mover",
+     "result": "Pass"
+    },
+    {
+     "no": 21,
+     "name": "Title at level 9",
+     "attr": "level_title(9)",
+     "expected": "Active Mover",
+     "actual": "Active Mover",
+     "result": "Pass"
+    },
+    {
+     "no": 22,
+     "name": "Title at level 10",
+     "attr": "level_title(10)",
+     "expected": "Fitness Enthusiast",
+     "actual": "Fitness Enthusiast",
+     "result": "Pass"
+    },
+    {
+     "no": 23,
+     "name": "Title at level 15",
+     "attr": "level_title(15)",
+     "expected": "Form Specialist",
+     "actual": "Form Specialist",
+     "result": "Pass"
+    },
+    {
+     "no": 24,
+     "name": "Title at level 19",
+     "attr": "level_title(19)",
+     "expected": "Form Specialist",
+     "actual": "Form Specialist",
+     "result": "Pass"
+    },
+    {
+     "no": 25,
+     "name": "Title at level 20",
+     "attr": "level_title(20)",
+     "expected": "Movement Master",
+     "actual": "Movement Master",
+     "result": "Pass"
+    },
+    {
+     "no": 26,
+     "name": "Title at level 29",
+     "attr": "level_title(29)",
+     "expected": "Movement Master",
+     "actual": "Movement Master",
+     "result": "Pass"
+    },
+    {
+     "no": 27,
+     "name": "Title at level 30",
+     "attr": "level_title(30)",
+     "expected": "MotionForge Elite",
+     "actual": "MotionForge Elite",
+     "result": "Pass"
+    },
+    {
+     "no": 28,
+     "name": "Title at level 99",
+     "attr": "level_title(99)",
+     "expected": "MotionForge Elite",
+     "actual": "MotionForge Elite",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UB-session-xp",
+   "layer": "backend",
+   "level": "unit",
+   "unit": "compute_session_xp",
+   "file": "app/gamification/engine.py",
+   "title": "compute_session_xp() XP for one session",
+   "objective": "To verify base 50 (set 1 only) + 5 per valid rep ≥ 90 % (max 50 reps) + 20 for a clean set of ≥ 5 valid reps + 100 for a score > 90 with ≥ 5 valid reps, the 1,500 XP daily cap, and that ineligible sessions earn nothing.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "SDS example: 8 reps ≥ 90 %, score 92, set had errors",
+     "attr": "8 valid, score 92, day used 0",
+     "expected": "190",
+     "actual": "190 (base 50 + reps 40 + set 0 + session 100)",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Clean set: 5 reps ≥ 90 %, score 95, no errors",
+     "attr": "5 valid, score 95, day used 0",
+     "expected": "195",
+     "actual": "195 (base 50 + reps 25 + set 20 + session 100)",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Score exactly 90 → no perfect-session bonus",
+     "attr": "5 valid, score 90, day used 0",
+     "expected": "95",
+     "actual": "95 (base 50 + reps 25 + set 20 + session 0)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "4 valid reps → no set / session bonus",
+     "attr": "4 valid, score 99, day used 0",
+     "expected": "70",
+     "actual": "70 (base 50 + reps 20 + set 0 + session 0)",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Rep at 89.9 % earns no rep XP",
+     "attr": "6 valid, score 80, day used 0",
+     "expected": "70",
+     "actual": "70 (base 50 + reps 0 + set 20 + session 0)",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "60 reps ≥ 90 % → rep XP capped at 250",
+     "attr": "60 valid, score 85, day used 0",
+     "expected": "300",
+     "actual": "300 (base 50 + reps 250 + set 0 + session 0)",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Set 2 of a group → no base XP",
+     "attr": "5 valid, score 95, day used 0, set 2",
+     "expected": "145",
+     "actual": "145 (base 0 + reps 25 + set 20 + session 100)",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Range error doesn't break a clean set",
+     "attr": "5 valid, score 85, day used 0",
+     "expected": "95",
+     "actual": "95 (base 50 + reps 25 + set 20 + session 0)",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Form error on a valid rep breaks it",
+     "attr": "5 valid, score 85, day used 0",
+     "expected": "75",
+     "actual": "75 (base 50 + reps 25 + set 0 + session 0)",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Rejected reps earn nothing",
+     "attr": "2 valid, score 70, day used 0",
+     "expected": "60",
+     "actual": "60 (base 50 + reps 10 + set 0 + session 0)",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Daily cap: 1,400 used, 195 earned",
+     "attr": "5 valid, score 95, day used 1400",
+     "expected": "100",
+     "actual": "100 (base 50 + reps 25 + set 20 + session 100, capped)",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Daily cap reached: 1,500 used",
+     "attr": "5 valid, score 95, day used 1500",
+     "expected": "0",
+     "actual": "0 (base 50 + reps 25 + set 20 + session 100, capped)",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Incomplete session earns nothing",
+     "attr": "5 valid, score 95, day used 0",
+     "expected": "0",
+     "actual": "0 (base 0 + reps 0 + set 0 + session 0)",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UB-badges",
+   "layer": "backend",
+   "level": "unit",
+   "unit": "badge_states",
+   "file": "app/gamification/engine.py",
+   "title": "badge_states() the 9 badges at their thresholds",
+   "objective": "To verify each badge is earned exactly at its threshold and not one step before, counting only valid reps and completed workouts (sets of one group = one workout).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "first_session: 1 completed session",
+     "attr": "1 completed session",
+     "expected": "earned",
+     "actual": "earned (progress 1/1)",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "first_session: no sessions",
+     "attr": "no sessions",
+     "expected": "not earned",
+     "actual": "not earned (progress 0/1)",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "ten_sessions: 10 sessions",
+     "attr": "10 sessions",
+     "expected": "earned",
+     "actual": "earned (progress 10/10)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "ten_sessions: 9 sessions",
+     "attr": "9 sessions",
+     "expected": "not earned",
+     "actual": "not earned (progress 9/10)",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "ten_sessions: 10 sessions = 3 sets × 3 groups + 1 → 4 workouts",
+     "attr": "10 sessions = 3 sets × 3 groups + 1 → 4 workouts",
+     "expected": "not earned",
+     "actual": "not earned (progress 4/10)",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "perfect_form: score 95, 5 valid",
+     "attr": "score 95, 5 valid",
+     "expected": "earned",
+     "actual": "earned (progress 95/95)",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "perfect_form: score 94.9, 5 valid",
+     "attr": "score 94.9, 5 valid",
+     "expected": "not earned",
+     "actual": "not earned (progress 95/95)",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "perfect_form: score 99, 4 valid",
+     "attr": "score 99, 4 valid",
+     "expected": "not earned",
+     "actual": "not earned (progress 0/95)",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "no_knee_valgus: 50 clean valid squat reps",
+     "attr": "50 clean valid squat reps",
+     "expected": "earned",
+     "actual": "earned (progress 50/50)",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "no_knee_valgus: 49 clean + 10 with knee_valgus_left",
+     "attr": "49 clean + 10 with knee_valgus_left",
+     "expected": "not earned",
+     "actual": "not earned (progress 49/50)",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "no_knee_valgus: 50 clean reps of push-ups",
+     "attr": "50 clean reps of push-ups",
+     "expected": "not earned",
+     "actual": "not earned (progress 0/50)",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "streak_master: 7 days in a row",
+     "attr": "7 days in a row",
+     "expected": "earned",
+     "actual": "earned (progress 7/7)",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "streak_master: 6 days, gap, 1 day",
+     "attr": "6 days, gap, 1 day",
+     "expected": "not earned",
+     "actual": "not earned (progress 1/7)",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "form_master: 7 sessions in a row > 85",
+     "attr": "7 sessions in a row > 85",
+     "expected": "earned",
+     "actual": "earned (progress 7/7)",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "form_master: 7 sessions, the 4th exactly 85",
+     "attr": "7 sessions, the 4th exactly 85",
+     "expected": "not earned",
+     "actual": "not earned (progress 3/7)",
+     "result": "Pass"
+    },
+    {
+     "no": 16,
+     "name": "week_warrior: 5 workouts Mon–Fri",
+     "attr": "5 workouts Mon–Fri",
+     "expected": "earned",
+     "actual": "earned (progress 5/5)",
+     "result": "Pass"
+    },
+    {
+     "no": 17,
+     "name": "week_warrior: 5 workouts Thu–Mon (2 weeks)",
+     "attr": "5 workouts Thu–Mon (2 weeks)",
+     "expected": "not earned",
+     "actual": "not earned (progress 4/5)",
+     "result": "Pass"
+    },
+    {
+     "no": 18,
+     "name": "century: 100 valid reps",
+     "attr": "100 valid reps",
+     "expected": "earned",
+     "actual": "earned (progress 100/100)",
+     "result": "Pass"
+    },
+    {
+     "no": 19,
+     "name": "century: 99 valid + 30 rejected",
+     "attr": "99 valid + 30 rejected",
+     "expected": "not earned",
+     "actual": "not earned (progress 99/100)",
+     "result": "Pass"
+    },
+    {
+     "no": 20,
+     "name": "all_rounder: all 5 selectable exercises",
+     "attr": "all 5 selectable exercises",
+     "expected": "earned",
+     "actual": "earned (progress 5/5)",
+     "result": "Pass"
+    },
+    {
+     "no": 21,
+     "name": "all_rounder: 4 selectable + deadlift",
+     "attr": "4 selectable + deadlift",
+     "expected": "not earned",
+     "actual": "not earned (progress 4/5)",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UB-challenges",
+   "layer": "backend",
+   "level": "unit",
+   "unit": "assign_week / challenge_progress / challenge_hint",
+   "file": "app/gamification/engine.py",
+   "title": "assign_week() weekly challenge assignment and progress",
+   "objective": "To verify 3 challenges per week (1 exercise, 1 consistency, 1 quality), deterministic per user and week, never the same set two weeks running, 60 % targets for new users, and progress / hint text.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "3 challenges: 1 exercise, 1 consistency, 1 quality",
+     "attr": "user u1, pool {squat}, 5 sessions before",
+     "expected": "3 keys, ≥ 1 exercise, 1 consistency, distinct",
+     "actual": "[\"perfect_squats_10\", \"volume_150\", \"quality_3\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Deterministic for the same user and week",
+     "attr": "assign twice",
+     "expected": "identical",
+     "actual": "[[{\"key\": \"perfect_squats_10\", \"target\": 10, \"xp_reward\": 300}, {\"key\": \"volume_150\", \"target\": 150, \"xp_reward\": 250}, {\"key\": \"quality_3\", \"target\": 3, \"xp_reward\": 250}], [{\"key\": \"perfect_squats_10\", \"target\": 10, \"xp_reward\": 300}, {\"key\": \"volume_150\", \"target\": 150, \"xp_reward\": 250}, {\"key\": \"quality_3\", \"target\": 3, \"xp_reward\": 250}]]",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Never the same set as last week",
+     "attr": "prev_keys = this week's own pick",
+     "expected": "a different set",
+     "actual": "[[\"perfect_squats_10\", \"volume_150\", \"quality_3\"], [\"clean_knees_30\", \"volume_150\", \"perfect_squats_10\"]]",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "New user (< 3 sessions) → 60 % targets",
+     "attr": "sessions_before 2",
+     "expected": "each target = round(0.6 × catalog target)",
+     "actual": "[[\"perfect_squats_10\", 6, 10], [\"volume_150\", 90, 150], [\"quality_3\", 2, 3]]",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "3 sessions before → full targets",
+     "attr": "sessions_before 3",
+     "expected": "catalog targets",
+     "actual": "[[\"perfect_squats_10\", 10, 10], [\"volume_150\", 150, 150], [\"quality_3\", 3, 3]]",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "No recent exercises → squat challenge",
+     "attr": "pool ∅",
+     "expected": "exercise challenge is a squat one",
+     "actual": "[\"squat\", null, \"squat\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Hidden exercise in the pool is not used",
+     "attr": "pool {deadlift}",
+     "expected": "no deadlift / hip-thrust challenge",
+     "actual": "[\"neutral_deadlift_20\", \"streak_3\", \"quality_3\"]",
+     "result": "Fail"
+    },
+    {
+     "no": 8,
+     "name": "Progress: consistency_5 counts workouts (sets of a group once)",
+     "attr": "3 sets of group g + 1 other session",
+     "expected": "2",
+     "actual": "2",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Progress: volume_150 counts valid reps only",
+     "attr": "2 sessions × 10 valid + 5 rejected",
+     "expected": "20",
+     "actual": "20",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Hint at 32 / 50",
+     "attr": "challenge_hint(32, 50, 'reps')",
+     "expected": "'18 more reps needed'",
+     "actual": "18 more reps needed",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Hint above 70 %",
+     "attr": "challenge_hint(40, 50, 'reps')",
+     "expected": "'Almost there — 10 more to go'",
+     "actual": "Almost there — 10 more to go",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Hint when done",
+     "attr": "challenge_hint(50, 50, 'reps')",
+     "expected": "'Completed'",
+     "actual": "Completed",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UB-leaderboard-names",
+   "layer": "backend",
+   "level": "unit",
+   "unit": "display_name / initials",
+   "file": "app/gamification/service.py",
+   "title": "display_name() leaderboard privacy: first name + last initial",
+   "objective": "To verify the leaderboard never shows an email or a full surname: 'First L.' or 'Athlete'.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Two names",
+     "attr": "full_name=Zain Hamza",
+     "expected": "'Zain H.'",
+     "actual": "Zain H.",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Three names → last initial",
+     "attr": "full_name=syed hamza ali",
+     "expected": "'Syed A.'",
+     "actual": "Syed A.",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "One name",
+     "attr": "full_name=zain",
+     "expected": "'Zain'",
+     "actual": "Zain",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Email as name",
+     "attr": "full_name=zain@gmail.com",
+     "expected": "'Athlete'",
+     "actual": "Athlete",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Empty",
+     "attr": "full_name=",
+     "expected": "'Athlete'",
+     "actual": "Athlete",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "None",
+     "attr": "full_name=None",
+     "expected": "'Athlete'",
+     "actual": "Athlete",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Very long first name cut to 20",
+     "attr": "full_name=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA Khan",
+     "expected": "'Aaaaaaaaaaaaaaaaaaaa K.'",
+     "actual": "Aaaaaaaaaaaaaaaaaaaa K.",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Initials",
+     "attr": "initials('Zain H.'), initials('Athlete')",
+     "expected": "['ZH', 'A']",
+     "actual": "[\"ZH\", \"A\"]",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UB-metrics",
+   "layer": "backend",
+   "level": "unit",
+   "unit": "weighted_accuracy / streaks / accuracy_delta / best_bucket / sessions_delta_text",
+   "file": "app/analytics/metrics.py",
+   "title": "Analytics metrics: accuracy, streaks and improvement text",
+   "objective": "To verify the rep-weighted accuracy, the local-day streak (today without a session doesn't break it), and that improvement text is only produced from real data.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Rep-weighted accuracy",
+     "attr": "(90, 10 reps), (60, 2 reps)",
+     "expected": "85.0",
+     "actual": "85",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Null accuracy ignored",
+     "attr": "(None, 5), (80, 5)",
+     "expected": "80.0",
+     "actual": "80",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "No reps → None (not 0, not 100)",
+     "attr": "[]",
+     "expected": "None",
+     "actual": "None",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Streak through today",
+     "attr": "days 15, 16, 17; today 17",
+     "expected": "(3, 3)",
+     "actual": "[3, 3]",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "No session yet today keeps the streak",
+     "attr": "days 15, 16; today 17",
+     "expected": "(2, 2)",
+     "actual": "[2, 2]",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Missed yesterday breaks it",
+     "attr": "days 14, 15; today 17",
+     "expected": "(0, 2)",
+     "actual": "[0, 2]",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Best run kept",
+     "attr": "days 1–5, 16, 17",
+     "expected": "(2, 5)",
+     "actual": "[2, 5]",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "No days",
+     "attr": "∅",
+     "expected": "(0, 0)",
+     "actual": "[0, 0]",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Accuracy delta",
+     "attr": "cur 82.5, prev 80.2",
+     "expected": "(2.3, '+2.3% vs last 30 days')",
+     "actual": "[2.3, \"+2.3% vs last 30 days\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "No previous period",
+     "attr": "cur 82.5, prev None",
+     "expected": "(None, 'First 30 days, keep going')",
+     "actual": "[null, \"First 30 days, keep going\"]",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "No sessions text",
+     "attr": "0, 0, total 0",
+     "expected": "'No sessions yet'",
+     "actual": "No sessions yet",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "First week text",
+     "attr": "this 3, prev 0, total 3",
+     "expected": "'First week, keep going'",
+     "actual": "First week, keep going",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Weekly delta text",
+     "attr": "this 3, prev 2, total 9",
+     "expected": "'+3 this week'",
+     "actual": "+3 this week",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Best bucket: tie → more valid reps",
+     "attr": "A 90 % / 10 reps, B 90 % / 25 reps",
+     "expected": "B",
+     "actual": "B",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Best bucket ignores empty buckets",
+     "attr": "A no sessions 99 %, B 70 %",
+     "expected": "B",
+     "actual": "B",
+     "result": "Pass"
+    },
+    {
+     "no": 16,
+     "name": "Error key left/right merged",
+     "attr": "error_base('knee_valgus_left')",
+     "expected": "('knee_valgus', 'left')",
+     "actual": "[\"knee_valgus\", \"left\"]",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

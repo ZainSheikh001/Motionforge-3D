@@ -1,0 +1,57 @@
+{
+ "file": "FT-analytics",
+ "layer": "e2e",
+ "generated": "2026-10-17T04:03:18.840Z",
+ "tables": [
+  {
+   "key": "FT-analytics",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 13,
+   "title": "Functional Testing 13: Performance and detailed analytics",
+   "objective": "To verify the analytics totals equal the backend, the Day / Week / Month tabs and Gym / Athlete filter work, and the exercise breakdown and most common errors reflect the saved sessions.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Week totals = backend",
+     "attr": "Week tab; GET /analytics/progress?period=week",
+     "expected": "3 sessions, 82.3%, 24 valid reps",
+     "actual": "{\"acc\":\"82.3%\",\"valid\":\"24\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Mode filter Athlete",
+     "attr": "Mode: Athlete",
+     "expected": "1 session, 6 valid reps (the Athlete push-ups only)",
+     "actual": "{\"valid\":\"6\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Day / Month tabs",
+     "attr": "Day, then Month",
+     "expected": "KPIs reload for each period (Day includes today's sessions)",
+     "actual": "{\"Day\":\"24\",\"Month\":\"24\"} (API day 24, month 24)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Exercise breakdown",
+     "attr": "Exercise Breakdown card",
+     "expected": "Squat and Push-up rows",
+     "actual": "\"EXERCISE BREAKDOWN Push-up2 sessions 82.1% Squat1 session 82.5%\"",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Most common errors",
+     "attr": "Detailed analytics",
+     "expected": "'Hip sag' and 'Knee valgus' listed",
+     "actual": "\"MOST COMMON ERRORS All exercises Push-up Squat 0 1 2 3 4 Knee valgus Hip sag\"",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

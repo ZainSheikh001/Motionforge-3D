@@ -1,0 +1,11 @@
+exercise,setup,views,clips,ref_reps,counted,rep_accuracy_pct,rep_error_per_10,good_rejected_pct,meets_rep_error,meets_good_rejected
+squat,supported,front,5,77,79,97.4,0.26,0.0,True,True
+squat,outside supported setup,other,10,157,155,96.2,0.38,1.9,True,True
+dumbbell_bicep_curl,supported,front,5,70,59,84.3,1.57,16.9,False,False
+dumbbell_bicep_curl,outside supported setup,other,10,78,81,93.6,0.64,2.4,True,True
+dumbbell_side_bend,supported,front,5,70,46,65.7,3.43,24.6,False,False
+dumbbell_side_bend,outside supported setup,other,10,138,12,8.7,9.13,29.4,False,False
+pushup,supported,side/diagonal,10,138,100,72.5,2.75,5.7,False,False
+pushup,outside supported setup,other,5,72,48,66.7,3.33,20.0,False,False
+dumbbell_bent_over_row,supported,side/diagonal,10,129,116,88.4,1.16,28.4,False,False
+dumbbell_bent_over_row,outside supported setup,other,5,78,43,55.1,4.49,55.7,False,False

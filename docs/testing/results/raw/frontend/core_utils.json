@@ -1,0 +1,639 @@
+{
+ "file": "core_utils",
+ "layer": "frontend",
+ "generated": "2026-10-17T08:40:30.178Z",
+ "tables": [
+  {
+   "key": "UF-angle",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "calculateAngle3D",
+   "file": "src/utils/angleCalculator3D.js",
+   "title": "calculateAngle3D() three-point 3-D joint angle",
+   "objective": "To verify that the joint angle at B between rays B→A and B→C is computed in 3-D (x, y, z) for normal, boundary, degenerate and invalid inputs.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Right angle in the image plane",
+     "attr": "A(1,0,0) B(0,0,0) C(0,1,0)",
+     "expected": "90°",
+     "actual": "90°",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Straight limb (collinear, opposite rays)",
+     "attr": "A(1,0,0) B(0,0,0) C(-1,0,0)",
+     "expected": "180°",
+     "actual": "180°",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Fully folded (collinear, same ray)",
+     "attr": "A(1,0,0) B(0,0,0) C(2,0,0)",
+     "expected": "0°",
+     "actual": "0°",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Depth (z) changes the angle",
+     "attr": "A(1,0,0) B(0,0,0) C(0,0,1)",
+     "expected": "90° (z included)",
+     "actual": "90°",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "45° in 3-D",
+     "attr": "A(1,0,0) B(0,0,0) C(1,1,0)",
+     "expected": "45°",
+     "actual": "45°",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Obtuse 135°",
+     "attr": "A(1,0,0) B(0,0,0) C(-1,1,0)",
+     "expected": "135°",
+     "actual": "135°",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Normalised image coordinates (0–1)",
+     "attr": "A(0.5,0.2,-0.1) B(0.5,0.5,-0.1) C(0.8,0.5,-0.1)",
+     "expected": "90°",
+     "actual": "90°",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Very large coordinates",
+     "attr": "A(1e6,0,0) B(0,0,0) C(0,1e6,0)",
+     "expected": "90°",
+     "actual": "90°",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Very small (non-zero) vectors",
+     "attr": "A(1e-9,0,0) B(0,0,0) C(0,1e-9,0)",
+     "expected": "90°",
+     "actual": "90°",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Missing z treated as 0",
+     "attr": "A{x:1,y:0} B{x:0,y:0} C{x:0,y:1}",
+     "expected": "90°",
+     "actual": "90°",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Identical points A = B (zero-length ray)",
+     "attr": "A(0,0,0) B(0,0,0) C(1,0,0)",
+     "expected": "null — not measurable, frame skipped (D-1 decision; was 0)",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "All three points identical",
+     "attr": "A = B = C = (0.3,0.3,0.3)",
+     "expected": "null — not measurable, frame skipped (D-1 decision; was 0)",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 13,
+     "name": "Missing landmark (null)",
+     "attr": "A = null",
+     "expected": "null (D-1 decision; was 0)",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 14,
+     "name": "Missing landmark (undefined)",
+     "attr": "C = undefined",
+     "expected": "null (D-1 decision; was 0)",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 15,
+     "name": "Numeric strings (wrong type)",
+     "attr": "A{x:'1',y:'0',z:'0'}",
+     "expected": "90° (coerced)",
+     "actual": "90°",
+     "result": "Pass"
+    },
+    {
+     "no": 16,
+     "name": "NaN coordinate",
+     "attr": "A(NaN,0,0)",
+     "expected": "null — invalid input not propagated as NaN, frame skipped (D-1 decision; was 0)",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 17,
+     "name": "Floating-point rounding near 180°",
+     "attr": "A(1,0,0) B(0,0,0) C(-1,1e-12,0)",
+     "expected": "180° (clamped, no NaN)",
+     "actual": "180°",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-midpoint",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "getMidpoint",
+   "file": "src/utils/angleCalculator3D.js",
+   "title": "getMidpoint() midpoint of two landmarks",
+   "objective": "To verify the 3-D midpoint of two landmarks and that its visibility is the weaker of the two.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Midpoint in 3-D",
+     "attr": "(0,0,0) & (2,2,2)",
+     "expected": "{1,1,1}",
+     "actual": "{\"x\":1,\"y\":1,\"z\":1,\"visibility\":1}",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Visibility = the lower of the two",
+     "attr": "vis 0.9 & 0.4",
+     "expected": "visibility 0.4",
+     "actual": "0.4",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Missing z treated as 0",
+     "attr": "{x:0,y:0} & {x:2,y:2,z:2}",
+     "expected": "z = 1",
+     "actual": "1",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Missing visibility treated as 0",
+     "attr": "no visibility fields",
+     "expected": "visibility 0",
+     "actual": "0",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Missing landmark",
+     "attr": "B = null",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-score-label",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "getScoreLabel / scoreLabel",
+   "file": "src/utils/accuracyScorer.js, sessionScoring.js",
+   "title": "getScoreLabel() / scoreLabel() score band labels",
+   "objective": "To verify the score bands (≥90 Excellent, ≥75 Good, ≥60 Needs Improvement, else Poor) at every boundary and that a null score is \"No score\", never a band.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Score 100",
+     "attr": "score = 100",
+     "expected": "Excellent",
+     "actual": "Excellent",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Score 90",
+     "attr": "score = 90",
+     "expected": "Excellent",
+     "actual": "Excellent",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Score 89.9",
+     "attr": "score = 89.9",
+     "expected": "Good",
+     "actual": "Good",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Score 75",
+     "attr": "score = 75",
+     "expected": "Good",
+     "actual": "Good",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Score 74.9",
+     "attr": "score = 74.9",
+     "expected": "Needs Improvement",
+     "actual": "Needs Improvement",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Score 60",
+     "attr": "score = 60",
+     "expected": "Needs Improvement",
+     "actual": "Needs Improvement",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Score 59.9",
+     "attr": "score = 59.9",
+     "expected": "Poor",
+     "actual": "Poor",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Score 0",
+     "attr": "score = 0",
+     "expected": "Poor",
+     "actual": "Poor",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Null score (no attempts)",
+     "attr": "score = null",
+     "expected": "No score",
+     "actual": "No score",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Undefined score",
+     "attr": "score = undefined",
+     "expected": "No score",
+     "actual": "No score",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-risk-level",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "getRiskLevel",
+   "file": "src/utils/accuracyScorer.js",
+   "title": "getRiskLevel() injury-risk band",
+   "objective": "To verify the risk bands 0–30 Low, 31–60 Moderate, 61–100 High at each boundary.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Risk 0",
+     "attr": "score = 0",
+     "expected": "Low",
+     "actual": "Low",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Risk 30",
+     "attr": "score = 30",
+     "expected": "Low",
+     "actual": "Low",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Risk 31",
+     "attr": "score = 31",
+     "expected": "Moderate",
+     "actual": "Moderate",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Risk 60",
+     "attr": "score = 60",
+     "expected": "Moderate",
+     "actual": "Moderate",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Risk 61",
+     "attr": "score = 61",
+     "expected": "High",
+     "actual": "High",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Risk 100",
+     "attr": "score = 100",
+     "expected": "High",
+     "actual": "High",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-flags",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "isEnabled",
+   "file": "src/utils/features.js",
+   "title": "isEnabled() feature flags for out-of-scope modules",
+   "objective": "To verify that Injury and Chatbot (final-evaluation modules) are switched off and that unknown flags are off.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Injury flag",
+     "attr": "isEnabled('injury')",
+     "expected": "false",
+     "actual": "false",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Chatbot flag",
+     "attr": "isEnabled('chatbot')",
+     "expected": "false",
+     "actual": "false",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Unknown flag",
+     "attr": "isEnabled('teleport')",
+     "expected": "false",
+     "actual": "false",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Empty / undefined name",
+     "attr": "isEnabled(undefined)",
+     "expected": "false",
+     "actual": "false",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Only boolean true enables",
+     "attr": "FEATURES has only injury / chatbot = false",
+     "expected": "{injury:false, chatbot:false}",
+     "actual": "{\"injury\":false,\"chatbot\":false}",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-onboarding",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "getRedirectPath / authRouteTarget",
+   "file": "src/utils/onboardingManager.js",
+   "title": "getRedirectPath() / authRouteTarget() onboarding routing",
+   "objective": "To verify that every onboarding step maps to the next page and that signed-in visitors of public pages go to their step (new account → onboarding, finished → Dashboard).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Step \"not_started\"",
+     "attr": "getRedirectPath('not_started')",
+     "expected": "/onboarding/profile",
+     "actual": "/onboarding/profile",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Step \"profile_done\"",
+     "attr": "getRedirectPath('profile_done')",
+     "expected": "/onboarding/mode",
+     "actual": "/onboarding/mode",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Step \"mode_done\"",
+     "attr": "getRedirectPath('mode_done')",
+     "expected": "/onboarding/preferences",
+     "actual": "/onboarding/preferences",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Step \"preferences_done\"",
+     "attr": "getRedirectPath('preferences_done')",
+     "expected": "/onboarding/workout-plan",
+     "actual": "/onboarding/workout-plan",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Step \"plan_done\"",
+     "attr": "getRedirectPath('plan_done')",
+     "expected": "/dashboard",
+     "actual": "/dashboard",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Step \"completed\"",
+     "attr": "getRedirectPath('completed')",
+     "expected": "/dashboard",
+     "actual": "/dashboard",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Step \"garbage\"",
+     "attr": "getRedirectPath('garbage')",
+     "expected": "/onboarding/profile",
+     "actual": "/onboarding/profile",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Signed out stays on the public page",
+     "attr": "authRouteTarget(false, 'completed')",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "New account goes to onboarding",
+     "attr": "authRouteTarget(true, 'not_started')",
+     "expected": "/onboarding/profile",
+     "actual": "/onboarding/profile",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-api-error",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "apiErrorMessage",
+   "file": "src/utils/apiError.js",
+   "title": "apiErrorMessage() readable API error text",
+   "objective": "To verify that string, list (422 validation) and missing error details always become a readable sentence, never a raw object.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "String detail",
+     "attr": "detail = 'Email already registered'",
+     "expected": "Email already registered",
+     "actual": "Email already registered",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "422 list detail",
+     "attr": "detail = [{msg:'Value error, bad email'}]",
+     "expected": "bad email",
+     "actual": "bad email",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Empty list",
+     "attr": "detail = []",
+     "expected": "fallback",
+     "actual": "fallback",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Network error (no response)",
+     "attr": "err = Error(\"Network Error\")",
+     "expected": "fallback",
+     "actual": "fallback",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Whitespace-only string",
+     "attr": "detail = '   '",
+     "expected": "fallback",
+     "actual": "fallback",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Unicode message kept",
+     "attr": "detail = 'ای میل پہلے سے رجسٹرڈ ہے'",
+     "expected": "same text",
+     "actual": "ای میل پہلے سے رجسٹرڈ ہے",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "UF-tone",
+   "layer": "frontend",
+   "level": "unit",
+   "unit": "tone",
+   "file": "src/theme/tone.js",
+   "title": "tone() legacy colour class → theme colour",
+   "objective": "To verify that colour classes returned by utils/ are mapped to the lime / white / red theme (orange never used as a warning) and other classes pass through.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Map \"text-green-400\"",
+     "attr": "tone(\"text-green-400\")",
+     "expected": "\"text-mf-lime\"",
+     "actual": "\"text-mf-lime\"",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Map \"bg-green-900/40\"",
+     "attr": "tone(\"bg-green-900/40\")",
+     "expected": "\"bg-mf-lime/10\"",
+     "actual": "\"bg-mf-lime/10\"",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Map \"text-brand\"",
+     "attr": "tone(\"text-brand\")",
+     "expected": "\"text-white\"",
+     "actual": "\"text-white\"",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Map \"text-amber-400\"",
+     "attr": "tone(\"text-amber-400\")",
+     "expected": "\"text-white\"",
+     "actual": "\"text-white\"",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Map \"text-red-400\"",
+     "attr": "tone(\"text-red-400\")",
+     "expected": "\"text-mf-danger\"",
+     "actual": "\"text-mf-danger\"",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Map \"hover:text-red-400\"",
+     "attr": "tone(\"hover:text-red-400\")",
+     "expected": "\"hover:text-mf-danger\"",
+     "actual": "\"hover:text-mf-danger\"",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Map \"text-white font-bold\"",
+     "attr": "tone(\"text-white font-bold\")",
+     "expected": "\"text-white font-bold\"",
+     "actual": "\"text-white font-bold\"",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Map \"\"",
+     "attr": "tone(\"\")",
+     "expected": "\"\"",
+     "actual": "\"\"",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Map null",
+     "attr": "tone(null)",
+     "expected": "null",
+     "actual": "null",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Map \"text-foo-400\"",
+     "attr": "tone(\"text-foo-400\")",
+     "expected": "\"text-foo-400\"",
+     "actual": "\"text-foo-400\"",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

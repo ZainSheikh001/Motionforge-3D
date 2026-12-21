@@ -1,0 +1,73 @@
+{
+ "file": "FT-gamification",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:58:26.715Z",
+ "tables": [
+  {
+   "key": "FT-gamification",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 14,
+   "title": "Functional Testing 14: Gamification, badges, challenges and leaderboard",
+   "objective": "To verify the level card and Next Goal show the backend numbers, badges and challenges are listed with progress, and the leaderboard privacy toggle persists and hides the user from others.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Level card = backend",
+     "attr": "GET /gamification/me",
+     "expected": "Level 2, \"470 / 600 XP\", total 970",
+     "actual": "\"LEVEL YOUR LEVEL 2 BEGINNER Level 2 470 / 600 XP 130 XP to Level 3 970 XP POINTS 1 DAY STREAK\"; XP box \"970\"",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Next Goal = backend",
+     "attr": "next_goal.message",
+     "expected": "\"Score 95%+ in a session with at least 5 valid reps to earn t…\"",
+     "actual": "\"Score 95%+ in a session with at least 5 valid reps to earn the Perfect Form badge and 250 XP\"",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Challenges listed",
+     "attr": "Active Challenges",
+     "expected": "3 challenge cards with progress",
+     "actual": "3 challenge card(s)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Badges page",
+     "attr": "/gamification/badges",
+     "expected": "1 earned, 8 locked (of 9)",
+     "actual": "\"1 Earned · 8 Locked\"",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Leaderboard tabs",
+     "attr": "This Week / This Month / All Time",
+     "expected": "each tab loads and shows your rank",
+     "actual": "This Week: #4; This Month: #4; All Time: #4",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Hide from leaderboard persists",
+     "attr": "toggle 'Show on leaderboard' off, reload",
+     "expected": "still off after reload; API show_on_leaderboard false",
+     "actual": "switch aria-checked false; API false",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Hidden user not visible to others",
+     "attr": "other user's All Time leaderboard",
+     "expected": "no 'Gus G.' row",
+     "actual": "[Sue S., Pam P., Dana D., Sam S., Ann A., Olga O.]",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

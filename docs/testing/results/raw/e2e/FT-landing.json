@@ -1,0 +1,49 @@
+{
+ "file": "FT-landing",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:53:34.382Z",
+ "tables": [
+  {
+   "key": "FT-landing",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 1,
+   "title": "Functional Testing 1: Landing page",
+   "objective": "To verify the public landing page loads for visitors, its calls to action lead to registration and login, and logged-in users go straight to the Dashboard.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Loads when logged out",
+     "attr": "GET /, no token",
+     "expected": "landing page with headline and sign-up button",
+     "actual": "/, h1 \"BUILT FOR EVERY PERFECT REP\"",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Primary call to action",
+     "attr": "click the first link to /register",
+     "expected": "/register",
+     "actual": "/register",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Login link",
+     "attr": "click a link to /login",
+     "expected": "/login",
+     "actual": "/login",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Logged-in visitor",
+     "attr": "valid session, open /",
+     "expected": "redirected to /dashboard",
+     "actual": "/dashboard",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

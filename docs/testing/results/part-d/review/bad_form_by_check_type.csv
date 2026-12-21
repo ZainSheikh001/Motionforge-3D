@@ -1,0 +1,6 @@
+exercise,bad_attempts,advisory_checks,rejecting_form_checks,flagged_any_pct,rejected_range_pct,rejected_form_pct,form_error_recorded_pct,flagged_by_rejecting_check_pct
+squat,247,"forward_lean, heel_lift_left, heel_lift_right, knee_asymmetry, knee_valgus",none (range / severe tier only),35.6,29.6,1.2,6.5,2.0
+dumbbell_bicep_curl,246,"body_swing, elbow_drift, elbow_flare, hips_moving, knees_moving, shrug, upper_arm_swing",none (range / severe tier only),34.6,24.8,6.5,8.9,6.9
+dumbbell_side_bend,87,none,all form checks,33.3,23.0,10.3,25.3,25.3
+pushup,138,none,all form checks,18.1,2.2,15.9,5.8,15.9
+dumbbell_bent_over_row,280,none,all form checks,51.1,23.2,27.1,8.6,29.3

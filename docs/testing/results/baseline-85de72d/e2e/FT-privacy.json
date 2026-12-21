@@ -1,0 +1,33 @@
+{
+ "file": "FT-privacy",
+ "layer": "e2e",
+ "generated": "2026-10-17T04:03:51.469Z",
+ "tables": [
+  {
+   "key": "FT-privacy",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 16,
+   "title": "Functional Testing 16: Privacy & Security page",
+   "objective": "To verify the privacy page states the camera rule and its \"Export My Data\" button downloads the user's data.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Camera statement",
+     "attr": "/settings/privacy",
+     "expected": "'Your Camera Feed is Never Stored'",
+     "actual": "shown",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Export My Data",
+     "attr": "click 'Export My Data'",
+     "expected": "a JSON file with the profile and sessions downloads",
+     "actual": "GET /users/me/export → no request; download none",
+     "result": "Fail"
+    }
+   ]
+  }
+ ]
+}

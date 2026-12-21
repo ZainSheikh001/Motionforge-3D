@@ -1,0 +1,134 @@
+........................................................................ [ 24%]
+........................................................................ [ 49%]
+........................................................................ [ 74%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+============================== warnings summary ===============================
+app\config.py:4
+  D:\MotionForge-3D\motionforge-backend\app\config.py:4: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class Settings(BaseSettings):
+
+app\profiles\schemas.py:106
+  D:\MotionForge-3D\motionforge-backend\app\profiles\schemas.py:106: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ProfileResponse(BaseModel):
+
+tests/qa/test_functional_api.py: 23 warnings
+tests/qa/test_integration.py: 36 warnings
+tests/test_analytics.py: 14 warnings
+tests/test_auth_login.py: 6 warnings
+tests/test_e2e_oct14.py: 11 warnings
+tests/test_email_case.py: 11 warnings
+tests/test_export.py: 4 warnings
+tests/test_frontend_record.py: 2 warnings
+tests/test_gamification.py: 68 warnings
+tests/test_modes.py: 14 warnings
+tests/test_password_length.py: 4 warnings
+tests/test_profiles.py: 4 warnings
+tests/test_save_cost.py: 4 warnings
+tests/test_seed.py: 10 warnings
+tests/test_sessions.py: 22 warnings
+tests/test_targets.py: 14 warnings
+tests/test_timezones.py: 6 warnings
+  D:\MotionForge-3D\motionforge-backend\venv\Lib\site-packages\sqlalchemy\sql\schema.py:3624: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/qa/test_functional_api.py: 13 warnings
+tests/qa/test_integration.py: 18 warnings
+tests/qa/test_unit_core.py: 4 warnings
+tests/test_analytics.py: 7 warnings
+tests/test_auth_login.py: 3 warnings
+tests/test_e2e_oct14.py: 5 warnings
+tests/test_email_case.py: 5 warnings
+tests/test_export.py: 2 warnings
+tests/test_frontend_record.py: 1 warning
+tests/test_gamification.py: 33 warnings
+tests/test_modes.py: 7 warnings
+tests/test_password_length.py: 2 warnings
+tests/test_profiles.py: 2 warnings
+tests/test_save_cost.py: 2 warnings
+tests/test_seed.py: 1 warning
+tests/test_sessions.py: 11 warnings
+tests/test_targets.py: 7 warnings
+tests/test_timezones.py: 3 warnings
+  D:\MotionForge-3D\motionforge-backend\app\auth\service.py:23: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    payload["exp"] = datetime.utcnow() + timedelta(minutes=settings.access_token_expire_minutes)
+
+tests/qa/test_functional_api.py::test_password
+tests/qa/test_functional_api.py::test_password
+tests/qa/test_functional_api.py::test_password
+tests/qa/test_unit_core.py::test_auth[Reset token gives the email]
+tests/test_email_case.py::test_login_and_reset_ignore_case
+tests/test_password_length.py::test_change_reset_and_login_never_500
+  D:\MotionForge-3D\motionforge-backend\app\auth\service.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "exp": datetime.utcnow() + timedelta(minutes=settings.reset_token_expire_minutes),
+
+tests/qa/test_integration.py::test_it6_offline_outbox
+  D:\MotionForge-3D\motionforge-backend\venv\Lib\site-packages\websockets\legacy\__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/qa/test_integration.py::test_it6_offline_outbox
+  D:\MotionForge-3D\motionforge-backend\venv\Lib\site-packages\uvicorn\protocols\websockets\websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+tests/qa/test_unit_core.py::test_auth[Expired token]
+  D:\MotionForge-3D\motionforge-backend\tests\qa\test_unit_core.py:43: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return jwt.encode({"sub": "u1", "exp": datetime.utcnow() - timedelta(seconds=5)}, settings.secret_key, algorithm=settings.algorithm)
+
+tests/qa/test_unit_core.py::test_auth[Signed with another secret]
+  D:\MotionForge-3D\motionforge-backend\tests\qa\test_unit_core.py:77: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    lambda: A.verify_token(jwt.encode({"sub": "u1", "exp": datetime.utcnow() + timedelta(minutes=5)}, "other-secret-xyz", algorithm="HS256")),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+---------- coverage: platform win32, python 3.12.4-final-0 -----------
+Name                           Stmts   Miss  Cover
+--------------------------------------------------
+app\__init__.py                    0      0   100%
+app\analytics\__init__.py          0      0   100%
+app\analytics\metrics.py          58      0   100%
+app\analytics\router.py           30      1    97%
+app\analytics\schemas.py           0      0   100%
+app\analytics\service.py         160      6    96%
+app\auth\__init__.py               0      0   100%
+app\auth\dependencies.py          38     12    68%
+app\auth\router.py                77      1    99%
+app\auth\schemas.py               75      0   100%
+app\auth\service.py               52     16    69%
+app\chatbot\__init__.py            0      0   100%
+app\chatbot\router.py              2      0   100%
+app\chatbot\schemas.py             1      1     0%
+app\chatbot\service.py             0      0   100%
+app\config.py                     26      0   100%
+app\database.py                   17      0   100%
+app\gamification\__init__.py       0      0   100%
+app\gamification\catalog.py       53      2    96%
+app\gamification\engine.py       221      8    96%
+app\gamification\models.py        51      0   100%
+app\gamification\router.py        26      6    77%
+app\gamification\schemas.py        4      0   100%
+app\gamification\service.py      361      9    98%
+app\injury\__init__.py             0      0   100%
+app\injury\models.py               1      1     0%
+app\injury\router.py               2      0   100%
+app\injury\schemas.py              1      1     0%
+app\main.py                       34      2    94%
+app\profiles\__init__.py           0      0   100%
+app\profiles\models.py            23      0   100%
+app\profiles\router.py            65      1    98%
+app\profiles\schemas.py          101      4    96%
+app\sessions\__init__.py           0      0   100%
+app\sessions\models.py            90      0   100%
+app\sessions\router.py           129     48    63%
+app\sessions\schemas.py          183      0   100%
+app\sessions\service.py          149      9    94%
+app\timeutil.py                   12      1    92%
+app\users\__init__.py              0      0   100%
+app\users\export.py               19      0   100%
+app\users\models.py               19      0   100%
+app\users\router.py               32      0   100%
+app\users\schemas.py               1      1     0%
+--------------------------------------------------
+TOTAL                           2113    130    94%
+Coverage XML written to file ../docs/testing/results/coverage/backend-coverage.xml
+
+289 passed, 391 warnings in 76.04s (0:01:16)

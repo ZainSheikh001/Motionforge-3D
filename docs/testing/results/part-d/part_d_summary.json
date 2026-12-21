@@ -1,0 +1,30 @@
+{
+ "da": {
+  "runs": 157,
+  "ok": 157,
+  "errors": []
+ },
+ "db": {
+  "rows": 5024,
+  "clips": 157
+ },
+ "dc": {
+  "runs": 30
+ },
+ "switch_live": {
+  "runs": 10,
+  "detected": 7,
+  "no_wrong_rep_counted": 10,
+  "detect_s_median": 10.8,
+  "within_5s": 0
+ },
+ "autoend": {
+  "runs": 3,
+  "auto_ended": 3,
+  "counted": [
+   5,
+   5,
+   5
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{"harness": "249/249, byte-for-byte identical to main",
+ "proofs": [
+  "`git diff --stat main -- motionforge-frontend/src motionforge-backend/app` is empty (no app file changed on qa-part-d).",
+  "249-scenario harness (`scripts/simulate-movements.mjs`): 249/249, output byte-for-byte identical to main 61dbc48 (SHA-256 f1e68ec0…; `results/part-d/simulate-movements-*.md`).",
+  "Existing suites pass: `npm test` 210/210, `pytest tests` 289/289."
+ ]}

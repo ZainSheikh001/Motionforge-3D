@@ -1,0 +1,3386 @@
+TAP version 13
+# Subtest: string detail is shown as is
+ok 1 - string detail is shown as is
+  ---
+  duration_ms: 1.5127
+  ...
+# Subtest: 422 validation list → its first message (never the raw objects)
+ok 2 - 422 validation list → its first message (never the raw objects)
+  ---
+  duration_ms: 0.3504
+  ...
+# Subtest: no detail / network error → fallback
+ok 3 - no detail / network error → fallback
+  ---
+  duration_ms: 0.2084
+  ...
+# Subtest: signed out: stay on the public page
+ok 4 - signed out: stay on the public page
+  ---
+  duration_ms: 1.5337
+  ...
+# Subtest: new account (Register sets not_started) → onboarding profile, never the Dashboard
+ok 5 - new account (Register sets not_started) → onboarding profile, never the Dashboard
+  ---
+  duration_ms: 0.2722
+  ...
+# Subtest: mid-onboarding → the next unfinished step; finished → Dashboard
+ok 6 - mid-onboarding → the next unfinished step; finished → Dashboard
+  ---
+  duration_ms: 0.2031
+  ...
+# Subtest: AuthRoute and Login / Register use the same mapping
+ok 7 - AuthRoute and Login / Register use the same mapping
+  ---
+  duration_ms: 0.3074
+  ...
+# Subtest: neutral standing: arms by the sides, facing the camera
+ok 8 - neutral standing: arms by the sides, facing the camera
+  ---
+  duration_ms: 6.9687
+  ...
+# Subtest: front raise reads as shoulder flexion, lateral raise as abduction
+ok 9 - front raise reads as shoulder flexion, lateral raise as abduction
+  ---
+  duration_ms: 2.0998
+  ...
+# Subtest: row pull: shoulder extension with the elbow behind the torso
+ok 10 - row pull: shoulder extension with the elbow behind the torso
+  ---
+  duration_ms: 0.8603
+  ...
+# Subtest: curl keeps the upper arm pinned; elbow angle follows the bend
+ok 11 - curl keeps the upper arm pinned; elbow angle follows the bend
+  ---
+  duration_ms: 0.7999
+  ...
+# Subtest: shrug lowers shoulder elevation (ear-to-shoulder gap)
+ok 12 - shrug lowers shoulder elevation (ear-to-shoulder gap)
+  ---
+  duration_ms: 3.0094
+  ...
+# Subtest: knee valgus is positive when the knee caves inward, on both sides
+ok 13 - knee valgus is positive when the knee caves inward, on both sides
+  ---
+  duration_ms: 0.6443
+  ...
+# Subtest: heel lift is positive when the heel rises
+ok 14 - heel lift is positive when the heel rises
+  ---
+  duration_ms: 0.668
+  ...
+# Subtest: body-frame fields do not depend on camera angle
+ok 15 - body-frame fields do not depend on camera angle
+  ---
+  duration_ms: 1.8189
+  ...
+# Subtest: mirrored camera: sides swap but flexion vs extension keeps its sign
+ok 16 - mirrored camera: sides swap but flexion vs extension keeps its sign
+  ---
+  duration_ms: 2.798
+  ...
+# Subtest: trunk twist and side bend are measured
+ok 17 - trunk twist and side bend are measured
+  ---
+  duration_ms: 1.0219
+  ...
+# Subtest: forward lean component excludes sideways bend
+ok 18 - forward lean component excludes sideways bend
+  ---
+  duration_ms: 0.7507
+  ...
+# Subtest: row arm against world vertical: hanging ≈ 0°, reaching forward > 0, pulling back < 0
+ok 19 - row arm against world vertical: hanging ≈ 0°, reaching forward > 0, pulling back < 0
+  ---
+  duration_ms: 1.1888
+  ...
+# Subtest: chest facing: up when lying back, sideways standing, down in a plank
+ok 20 - chest facing: up when lying back, sideways standing, down in a plank
+  ---
+  duration_ms: 1.4526
+  ...
+# Subtest: knee/ankle width ratio narrows when both knees cave in, regardless of slight turn
+ok 21 - knee/ankle width ratio narrows when both knees cave in, regardless of slight turn
+  ---
+  duration_ms: 0.8151
+  ...
+# Subtest: a reached set counts even under 20 s (as on the server)
+ok 22 - a reached set counts even under 20 s (as on the server)
+  ---
+  duration_ms: 1.5791
+  ...
+# Subtest: not reached, fewer than 5 reps, or another outcome → incomplete
+ok 23 - not reached, fewer than 5 reps, or another outcome → incomplete
+  ---
+  duration_ms: 0.3078
+  ...
+# Subtest: the base rule is unchanged
+ok 24 - the base rule is unchanged
+  ---
+  duration_ms: 0.2109
+  ...
+# Subtest: 1: a timestamp without an offset is UTC, never local time ("5 h ago" in PKT)
+ok 25 - 1: a timestamp without an offset is UTC, never local time ("5 h ago" in PKT)
+  ---
+  duration_ms: 42.4987
+  ...
+# Subtest: 5: the Next Goal card takes title, XP, progress and message from ONE goal
+ok 26 - 5: the Next Goal card takes title, XP, progress and message from ONE goal
+  ---
+  duration_ms: 48.9505
+  ...
+# Subtest: 6a: plans and the picker never offer a hidden exercise
+ok 27 - 6a: plans and the picker never offer a hidden exercise
+  ---
+  duration_ms: 5.4625
+  ...
+# Subtest: 6b: the day override exists only behind ?debug=1; dates are local
+ok 28 - 6b: the day override exists only behind ?debug=1; dates are local
+  ---
+  duration_ms: 0.4621
+  ...
+# Subtest: 6c: plan progress sums valid reps of today's COMPLETED sessions only, once each
+ok 29 - 6c: plan progress sums valid reps of today's COMPLETED sessions only, once each
+  ---
+  duration_ms: 1.4584
+  ...
+# Subtest: 8: too_short / no_movement / wrong_exercise rows show "No score", never 100 %
+ok 30 - 8: too_short / no_movement / wrong_exercise rows show "No score", never 100 %
+  ---
+  duration_ms: 1.4788
+  ...
+# Subtest: 9: hidden → "You're hidden" and no rank anywhere on the card
+ok 31 - 9: hidden → "You're hidden" and no rank anywhere on the card
+  ---
+  duration_ms: 0.5437
+  ...
+# Subtest: 10: 8 knee-valgus errors → a running score of 80 (HIGH), not the 20 shown at End
+ok 32 - 10: 8 knee-valgus errors → a running score of 80 (HIGH), not the 20 shown at End
+  ---
+  duration_ms: 1.9882
+  ...
+# Subtest: 10: the live indicator and the saved record use the same running score
+ok 33 - 10: the live indicator and the saved record use the same running score
+  ---
+  duration_ms: 1166.0177
+  ...
+# Subtest: 11: a completed session below 75 gets a neutral icon and no celebration
+ok 34 - 11: a completed session below 75 gets a neutral icon and no celebration
+  ---
+  duration_ms: 2.6967
+  ...
+# Subtest: setup: walking about in front of the camera before the first squat is not a mismatch
+ok 35 - setup: walking about in front of the camera before the first squat is not a mismatch
+  ---
+  duration_ms: 2097.8477
+  ...
+# Subtest: orientation gate: an upright body is never called a push-up, whatever the classifier says
+ok 36 - orientation gate: an upright body is never called a push-up, whatever the classifier says
+  ---
+  duration_ms: 1672.1231
+  ...
+# Subtest: a horizontal body can still be named a push-up
+ok 37 - a horizontal body can still be named a push-up
+  ---
+  duration_ms: 1702.3883
+  ...
+# Subtest: mismatch time = time active: resting after a different movement is not counted
+ok 38 - mismatch time = time active: resting after a different movement is not counted
+  ---
+  duration_ms: 1309.4747
+  ...
+# Subtest: genuine squat sessions still have zero mismatch, and a real switch is still caught
+ok 39 - genuine squat sessions still have zero mismatch, and a real switch is still caught
+  ---
+  duration_ms: 2110.9927
+  ...
+# Subtest: row elbow_wide / forearm_path: advisory front-on (cue, never reject), strict side-on
+ok 40 - row elbow_wide / forearm_path: advisory front-on (cue, never reject), strict side-on
+  ---
+  duration_ms: 3483.9162
+  ...
+# Subtest: row camera hint asks for side-on or 45°
+ok 41 - row camera hint asks for side-on or 45°
+  ---
+  duration_ms: 0.3376
+  ...
+# Subtest: squat knee valgus front-on: never cued or recorded in the standing start pose
+ok 42 - squat knee valgus front-on: never cued or recorded in the standing start pose
+  ---
+  duration_ms: 1326.8001
+  ...
+# Subtest: minimum duration: a blip shorter than SHOW_MS is not recorded and costs no accuracy; a sustained fault is
+ok 43 - minimum duration: a blip shorter than SHOW_MS is not recorded and costs no accuracy; a sustained fault is
+  ---
+  duration_ms: 1006.6483
+  ...
+# Subtest: store: cached for 60 s, invalidated after a session syncs, events kept per session
+ok 44 - store: cached for 60 s, invalidated after a session syncs, events kept per session
+  ---
+  duration_ms: 9.3716
+  ...
+# Subtest: store: a failed send does not invalidate or record anything
+ok 45 - store: a failed send does not invalidate or record anything
+  ---
+  duration_ms: 0.791
+  ...
+# Subtest: summary renders level-up, new badges and completed challenges from gamification_events
+ok 46 - summary renders level-up, new badges and completed challenges from gamification_events
+  ---
+  duration_ms: 206.4277
+  ...
+# Subtest: summary: pending sync → "XP will be added when your session syncs", no numbers
+ok 47 - summary: pending sync → "XP will be added when your session syncs", no numbers
+  ---
+  duration_ms: 70.0371
+  ...
+# Subtest: summary: not completed → "No XP: no valid reps", even if events exist
+ok 48 - summary: not completed → "No XP: no valid reps", even if events exist
+  ---
+  duration_ms: 9.1975
+  ...
+# Subtest: level card: progress within the level, numbers from the API
+ok 49 - level card: progress within the level, numbers from the API
+  ---
+  duration_ms: 8.3553
+  ...
+# Subtest: next goal card renders the API goal; no sample data without one
+ok 50 - next goal card renders the API goal; no sample data without one
+  ---
+  duration_ms: 6.2048
+  ...
+# Subtest: badges: locked progress label, earned date
+ok 51 - badges: locked progress label, earned date
+  ---
+  duration_ms: 4.5111
+  ...
+# Subtest: challenge card: hint, progress and "Ends in"
+ok 52 - challenge card: hint, progress and "Ends in"
+  ---
+  duration_ms: 3.2486
+  ...
+# Subtest: ranking preview: top 5, else top 4 + … + you; hidden / not ranked notes
+ok 53 - ranking preview: top 5, else top 4 + … + you; hidden / not ranked notes
+  ---
+  duration_ms: 5.6295
+  ...
+# Subtest: rank card text per tab: \#N of M, Top X%, hidden, no XP yet
+ok 54 - rank card text per tab: \#N of M, Top X%, hidden, no XP yet
+  ---
+  duration_ms: 0.6146
+  ...
+# Subtest: toasts follow the notification settings
+ok 55 - toasts follow the notification settings
+  ---
+  duration_ms: 0.4908
+  ...
+# Subtest: summary XP updates in place once the outbox syncs — a timed-out first send included
+ok 56 - summary XP updates in place once the outbox syncs — a timed-out first send included
+  ---
+  duration_ms: 1.1615
+  ...
+# Subtest: a flush while the save is still in flight never sends the record twice
+ok 57 - a flush while the save is still in flight never sends the record twice
+  ---
+  duration_ms: 31.9705
+  ...
+# Subtest: 30 fps · Squat — knees cave in from mid-descent of rep 2
+ok 58 - 30 fps · Squat — knees cave in from mid-descent of rep 2
+  ---
+  duration_ms: 621.6807
+  ...
+# Subtest: 30 fps · Squat — rep 2 too shallow (cue at the turnaround)
+ok 59 - 30 fps · Squat — rep 2 too shallow (cue at the turnaround)
+  ---
+  duration_ms: 630.4927
+  ...
+# Subtest: 30 fps · Curl — elbows drift forward on the way up, rep 1
+ok 60 - 30 fps · Curl — elbows drift forward on the way up, rep 1
+  ---
+  duration_ms: 485.7732
+  ...
+# Subtest: 30 fps · Curl — starts with elbows already forward
+ok 61 - 30 fps · Curl — starts with elbows already forward
+  ---
+  duration_ms: 401.0176
+  ...
+# Subtest: 30 fps · Row — stands up mid-pull, rep 2
+ok 62 - 30 fps · Row — stands up mid-pull, rep 2
+  ---
+  duration_ms: 592.5977
+  ...
+# Subtest: 30 fps · Row — arms go out sideways with the hinge held, rep 2
+ok 63 - 30 fps · Row — arms go out sideways with the hinge held, rep 2
+  ---
+  duration_ms: 685.8272
+  ...
+# Subtest: 30 fps · Push-up — hips sag on the way down, rep 3
+ok 64 - 30 fps · Push-up — hips sag on the way down, rep 3
+  ---
+  duration_ms: 721.374
+  ...
+# Subtest: 30 fps · Deadlift — arms bend mid-rep 2
+ok 65 - 30 fps · Deadlift — arms bend mid-rep 2
+  ---
+  duration_ms: 884.0668
+  ...
+# Subtest: 30 fps · Hip thrust — knees straighten mid-rep 2
+ok 66 - 30 fps · Hip thrust — knees straighten mid-rep 2
+  ---
+  duration_ms: 390.3935
+  ...
+# Subtest: 30 fps · Side bend — leans forward mid-rep 2
+ok 67 - 30 fps · Side bend — leans forward mid-rep 2
+  ---
+  duration_ms: 498.1829
+  ...
+# Subtest: 30 fps · near-threshold jitter doesn't flicker
+ok 68 - 30 fps · near-threshold jitter doesn't flicker
+  ---
+  duration_ms: 835.7487
+  ...
+# Subtest: 15 fps · Squat — knees cave in from mid-descent of rep 2
+ok 69 - 15 fps · Squat — knees cave in from mid-descent of rep 2
+  ---
+  duration_ms: 153.4464
+  ...
+# Subtest: 15 fps · Squat — rep 2 too shallow (cue at the turnaround)
+ok 70 - 15 fps · Squat — rep 2 too shallow (cue at the turnaround)
+  ---
+  duration_ms: 169.8291
+  ...
+# Subtest: 15 fps · Curl — elbows drift forward on the way up, rep 1
+ok 71 - 15 fps · Curl — elbows drift forward on the way up, rep 1
+  ---
+  duration_ms: 116.3514
+  ...
+# Subtest: 15 fps · Curl — starts with elbows already forward
+ok 72 - 15 fps · Curl — starts with elbows already forward
+  ---
+  duration_ms: 125.268
+  ...
+# Subtest: 15 fps · Row — stands up mid-pull, rep 2
+ok 73 - 15 fps · Row — stands up mid-pull, rep 2
+  ---
+  duration_ms: 146.918
+  ...
+# Subtest: 15 fps · Row — arms go out sideways with the hinge held, rep 2
+ok 74 - 15 fps · Row — arms go out sideways with the hinge held, rep 2
+  ---
+  duration_ms: 167.9327
+  ...
+# Subtest: 15 fps · Push-up — hips sag on the way down, rep 3
+ok 75 - 15 fps · Push-up — hips sag on the way down, rep 3
+  ---
+  duration_ms: 187.251
+  ...
+# Subtest: 15 fps · Deadlift — arms bend mid-rep 2
+ok 76 - 15 fps · Deadlift — arms bend mid-rep 2
+  ---
+  duration_ms: 148.5845
+  ...
+# Subtest: 15 fps · Hip thrust — knees straighten mid-rep 2
+ok 77 - 15 fps · Hip thrust — knees straighten mid-rep 2
+  ---
+  duration_ms: 183.7172
+  ...
+# Subtest: 15 fps · Side bend — leans forward mid-rep 2
+ok 78 - 15 fps · Side bend — leans forward mid-rep 2
+  ---
+  duration_ms: 276.6329
+  ...
+# Subtest: 15 fps · near-threshold jitter doesn't flicker
+ok 79 - 15 fps · near-threshold jitter doesn't flicker
+  ---
+  duration_ms: 432.3056
+  ...
+# Subtest: catalog: Gym = exactly 5, Athlete = exactly 4 (no curl), all visible, metadata defined once
+ok 80 - catalog: Gym = exactly 5, Athlete = exactly 4 (no curl), all visible, metadata defined once
+  ---
+  duration_ms: 2.9874
+  ...
+# Subtest: plan: valid Gym and Athlete days for every level, goal and days-per-week; no hidden exercise; sets × reps · rest
+ok 81 - plan: valid Gym and Athlete days for every level, goal and days-per-week; no hidden exercise; sets × reps · rest
+  ---
+  duration_ms: 6.94
+  ...
+# Subtest: a squat session in Athlete stores mode "athlete"; in Gym, "gym"
+ok 82 - a squat session in Athlete stores mode "athlete"; in Gym, "gym"
+  ---
+  duration_ms: 2730.839
+  ...
+# Subtest: reps per minute = valid reps / active minutes
+ok 83 - reps per minute = valid reps / active minutes
+  ---
+  duration_ms: 0.3504
+  ...
+# Subtest: consistency: share of valid reps within ±10% of the median key metric
+ok 84 - consistency: share of valid reps within ±10% of the median key metric
+  ---
+  duration_ms: 0.4366
+  ...
+# Subtest: fatigue: clear drop → message; no drop → no message; too few reps → hidden
+ok 85 - fatigue: clear drop → message; no drop → no message; too few reps → hidden
+  ---
+  duration_ms: 0.371
+  ...
+# Subtest: athlete metrics use valid reps only
+ok 86 - athlete metrics use valid reps only
+  ---
+  duration_ms: 0.39
+  ...
+# Subtest: 60-s challenge ends at 60 s; the device result is provisional, the personal best cache is per user + exercise
+ok 87 - 60-s challenge ends at 60 s; the device result is provisional, the personal best cache is per user + exercise
+  ---
+  duration_ms: 0.6791
+  ...
+# Subtest: Session Summary: "Athlete stats" card for Athlete sessions only
+ok 88 - Session Summary: "Athlete stats" card for Athlete sessions only
+  ---
+  duration_ms: 2331.4956
+  ...
+# Subtest: a correct first rep does not switch detection off: switching later is still caught
+ok 89 - a correct first rep does not switch detection off: switching later is still caught
+  ---
+  duration_ms: 1118.1261
+  ...
+# Subtest: switching back clears the alert after a valid rep
+ok 90 - switching back clears the alert after a valid rep
+  ---
+  duration_ms: 1043.3978
+  ...
+# Subtest: clean sessions, standing still and resting never raise an alert
+ok 91 - clean sessions, standing still and resting never raise an alert
+  ---
+  duration_ms: 7031.988
+  ...
+# Subtest: never names a non-selectable exercise, even when the classifier says so
+ok 92 - never names a non-selectable exercise, even when the classifier says so
+  ---
+  duration_ms: 416.5917
+  ...
+# Subtest: names the exercise when another spec completes valid reps
+ok 93 - names the exercise when another spec completes valid reps
+  ---
+  duration_ms: 432.3506
+  ...
+# Subtest: telemetry counts episodes and their duration
+ok 94 - telemetry counts episodes and their duration
+  ---
+  duration_ms: 607.8456
+  ...
+# Subtest: clean reps of every exercise are all counted
+ok 95 - clean reps of every exercise are all counted
+  ---
+  duration_ms: 982.927
+  ...
+# Subtest: half reps after full reps are rejected as partial range, not counted
+ok 96 - half reps after full reps are rejected as partial range, not counted
+  ---
+  duration_ms: 945.1171
+  ...
+# Subtest: a bounce at the bottom and pauses still count as one rep each
+ok 97 - a bounce at the bottom and pauses still count as one rep each
+  ---
+  duration_ms: 168.4663
+  ...
+# Subtest: curl: brief stabilizer fault is recorded but the rep counts (advisory)
+ok 98 - curl: brief stabilizer fault is recorded but the rep counts (advisory)
+  ---
+  duration_ms: 186.2249
+  ...
+# Subtest: curl: stabilizer off for most of the rep still rejects it, with the matching reason
+ok 99 - curl: stabilizer off for most of the rep still rejects it, with the matching reason
+  ---
+  duration_ms: 257.9037
+  ...
+# Subtest: curl partial range is still rejected
+ok 100 - curl partial range is still rejected
+  ---
+  duration_ms: 103.7401
+  ...
+# Subtest: row: arm moving forward or sideways while hinged is never counted and turns the arm red
+ok 101 - row: arm moving forward or sideways while hinged is never counted and turns the arm red
+  ---
+  duration_ms: 590.6156
+  ...
+# Subtest: alternating curls count one rep per arm cycle; two-arm curls count once
+ok 102 - alternating curls count one rep per arm cycle; two-arm curls count once
+  ---
+  duration_ms: 650.8909
+  ...
+# Subtest: hidden joints pause counting and are never shown green
+ok 103 - hidden joints pause counting and are never shown green
+  ---
+  duration_ms: 157.6449
+  ...
+# Subtest: side bends from a side-on camera pause with a view hint instead of counting
+ok 104 - side bends from a side-on camera pause with a view hint instead of counting
+  ---
+  duration_ms: 78.7336
+  ...
+# Subtest: mirrored camera and 15 fps give the same counts
+ok 105 - mirrored camera and 15 fps give the same counts
+  ---
+  duration_ms: 596.9857
+  ...
+# Subtest: view estimate from the shoulder facing ratio
+ok 106 - view estimate from the shoulder facing ratio
+  ---
+  duration_ms: 0.3359
+  ...
+# Subtest: 72 bytes is fine, 73 is too long; accents and emoji count as several bytes
+ok 107 - 72 bytes is fine, 73 is too long; accents and emoji count as several bytes
+  ---
+  duration_ms: 1.4536
+  ...
+# Subtest: the saved profile wins over an older local copy
+ok 108 - the saved profile wins over an older local copy
+  ---
+  duration_ms: 2.5397
+  ...
+# Subtest: new browser: profile cached from the server, no local prefs
+ok 109 - new browser: profile cached from the server, no local prefs
+  ---
+  duration_ms: 0.2744
+  ...
+# Subtest: offline fallback: only the local copy
+ok 110 - offline fallback: only the local copy
+  ---
+  duration_ms: 0.2631
+  ...
+# Subtest: prefsFromProfile needs a goal and days
+ok 111 - prefsFromProfile needs a goal and days
+  ---
+  duration_ms: 0.2095
+  ...
+# Subtest: fresh init: loading → warming → ready, with the first model
+ok 112 - fresh init: loading → warming → ready, with the first model
+  ---
+  duration_ms: 3.6334
+  ...
+# Subtest: re-init after the webcam: a matching Pose is reused, a different one is replaced and closed
+ok 113 - re-init after the webcam: a matching Pose is reused, a different one is replaced and closed
+  ---
+  duration_ms: 1.0755
+  ...
+# Subtest: timeout → error (never an infinite spinner) → retry succeeds
+ok 114 - timeout → error (never an infinite spinner) → retry succeeds
+  ---
+  duration_ms: 67.3627
+  ...
+# Subtest: a download that hangs times out too
+ok 115 - a download that hangs times out too
+  ---
+  duration_ms: 58.7433
+  ...
+# Subtest: fallback: heavy hangs → full; heavy + full fail → lite; the failed Poses are closed
+ok 116 - fallback: heavy hangs → full; heavy + full fail → lite; the failed Poses are closed
+  ---
+  duration_ms: 51.7799
+  ...
+# Subtest: a warm-up failure also falls back
+ok 117 - a warm-up failure also falls back
+  ---
+  duration_ms: 1.0004
+  ...
+# Subtest: cancelled by a newer init / stop: throws PoseInitCancelled and closes what it created
+ok 118 - cancelled by a newer init / stop: throws PoseInitCancelled and closes what it created
+  ---
+  duration_ms: 39.1239
+  ...
+# Subtest: withTimeout resolves normally and clears its timer
+ok 119 - withTimeout resolves normally and clears its timer
+  ---
+  duration_ms: 51.508
+  ...
+# Subtest: prefetchFiles reports real byte progress
+ok 120 - prefetchFiles reports real byte progress
+  ---
+  duration_ms: 1.7269
+  ...
+# Subtest: stage text: real MB, warming, fallback (no fixed "~40 MB")
+ok 121 - stage text: real MB, warming, fallback (no fixed "~40 MB")
+  ---
+  duration_ms: 0.4667
+  ...
+# Subtest: [UF-angle] 1. Right angle in the image plane
+ok 122 - [UF-angle] 1. Right angle in the image plane
+  ---
+  duration_ms: 2.9921
+  ...
+# Subtest: [UF-angle] 2. Straight limb (collinear, opposite rays)
+ok 123 - [UF-angle] 2. Straight limb (collinear, opposite rays)
+  ---
+  duration_ms: 0.2778
+  ...
+# Subtest: [UF-angle] 3. Fully folded (collinear, same ray)
+ok 124 - [UF-angle] 3. Fully folded (collinear, same ray)
+  ---
+  duration_ms: 0.1968
+  ...
+# Subtest: [UF-angle] 4. Depth (z) changes the angle
+ok 125 - [UF-angle] 4. Depth (z) changes the angle
+  ---
+  duration_ms: 0.1843
+  ...
+# Subtest: [UF-angle] 5. 45° in 3-D
+ok 126 - [UF-angle] 5. 45° in 3-D
+  ---
+  duration_ms: 0.2546
+  ...
+# Subtest: [UF-angle] 6. Obtuse 135°
+ok 127 - [UF-angle] 6. Obtuse 135°
+  ---
+  duration_ms: 0.1724
+  ...
+# Subtest: [UF-angle] 7. Normalised image coordinates (0–1)
+ok 128 - [UF-angle] 7. Normalised image coordinates (0–1)
+  ---
+  duration_ms: 0.1473
+  ...
+# Subtest: [UF-angle] 8. Very large coordinates
+ok 129 - [UF-angle] 8. Very large coordinates
+  ---
+  duration_ms: 0.1393
+  ...
+# Subtest: [UF-angle] 9. Very small (non-zero) vectors
+ok 130 - [UF-angle] 9. Very small (non-zero) vectors
+  ---
+  duration_ms: 0.296
+  ...
+# Subtest: [UF-angle] 10. Missing z treated as 0
+ok 131 - [UF-angle] 10. Missing z treated as 0
+  ---
+  duration_ms: 0.1668
+  ...
+# Subtest: [UF-angle] 11. Identical points A = B (zero-length ray)
+ok 132 - [UF-angle] 11. Identical points A = B (zero-length ray)
+  ---
+  duration_ms: 0.2215
+  ...
+# Subtest: [UF-angle] 12. All three points identical
+ok 133 - [UF-angle] 12. All three points identical
+  ---
+  duration_ms: 0.1494
+  ...
+# Subtest: [UF-angle] 13. Missing landmark (null)
+ok 134 - [UF-angle] 13. Missing landmark (null)
+  ---
+  duration_ms: 0.1274
+  ...
+# Subtest: [UF-angle] 14. Missing landmark (undefined)
+ok 135 - [UF-angle] 14. Missing landmark (undefined)
+  ---
+  duration_ms: 0.1229
+  ...
+# Subtest: [UF-angle] 15. Numeric strings (wrong type)
+ok 136 - [UF-angle] 15. Numeric strings (wrong type)
+  ---
+  duration_ms: 0.1347
+  ...
+# Subtest: [UF-angle] 16. NaN coordinate
+ok 137 - [UF-angle] 16. NaN coordinate
+  ---
+  duration_ms: 0.1286
+  ...
+# Subtest: [UF-angle] 17. Floating-point rounding near 180°
+ok 138 - [UF-angle] 17. Floating-point rounding near 180°
+  ---
+  duration_ms: 0.1298
+  ...
+# Subtest: [UF-midpoint] 1. Midpoint in 3-D
+ok 139 - [UF-midpoint] 1. Midpoint in 3-D
+  ---
+  duration_ms: 0.3449
+  ...
+# Subtest: [UF-midpoint] 2. Visibility = the lower of the two
+ok 140 - [UF-midpoint] 2. Visibility = the lower of the two
+  ---
+  duration_ms: 0.2528
+  ...
+# Subtest: [UF-midpoint] 3. Missing z treated as 0
+ok 141 - [UF-midpoint] 3. Missing z treated as 0
+  ---
+  duration_ms: 0.2357
+  ...
+# Subtest: [UF-midpoint] 4. Missing visibility treated as 0
+ok 142 - [UF-midpoint] 4. Missing visibility treated as 0
+  ---
+  duration_ms: 0.218
+  ...
+# Subtest: [UF-midpoint] 5. Missing landmark
+ok 143 - [UF-midpoint] 5. Missing landmark
+  ---
+  duration_ms: 0.2131
+  ...
+# Subtest: [UF-score-label] 1. Score 100
+ok 144 - [UF-score-label] 1. Score 100
+  ---
+  duration_ms: 0.2628
+  ...
+# Subtest: [UF-score-label] 2. Score 90
+ok 145 - [UF-score-label] 2. Score 90
+  ---
+  duration_ms: 0.134
+  ...
+# Subtest: [UF-score-label] 3. Score 89.9
+ok 146 - [UF-score-label] 3. Score 89.9
+  ---
+  duration_ms: 0.1543
+  ...
+# Subtest: [UF-score-label] 4. Score 75
+ok 147 - [UF-score-label] 4. Score 75
+  ---
+  duration_ms: 0.1377
+  ...
+# Subtest: [UF-score-label] 5. Score 74.9
+ok 148 - [UF-score-label] 5. Score 74.9
+  ---
+  duration_ms: 0.2191
+  ...
+# Subtest: [UF-score-label] 6. Score 60
+ok 149 - [UF-score-label] 6. Score 60
+  ---
+  duration_ms: 0.125
+  ...
+# Subtest: [UF-score-label] 7. Score 59.9
+ok 150 - [UF-score-label] 7. Score 59.9
+  ---
+  duration_ms: 0.1246
+  ...
+# Subtest: [UF-score-label] 8. Score 0
+ok 151 - [UF-score-label] 8. Score 0
+  ---
+  duration_ms: 0.13
+  ...
+# Subtest: [UF-score-label] 9. Null score (no attempts)
+ok 152 - [UF-score-label] 9. Null score (no attempts)
+  ---
+  duration_ms: 0.2711
+  ...
+# Subtest: [UF-score-label] 10. Undefined score
+ok 153 - [UF-score-label] 10. Undefined score
+  ---
+  duration_ms: 0.2117
+  ...
+# Subtest: [UF-risk-level] 1. Risk 0
+ok 154 - [UF-risk-level] 1. Risk 0
+  ---
+  duration_ms: 0.3887
+  ...
+# Subtest: [UF-risk-level] 2. Risk 30
+ok 155 - [UF-risk-level] 2. Risk 30
+  ---
+  duration_ms: 0.1638
+  ...
+# Subtest: [UF-risk-level] 3. Risk 31
+ok 156 - [UF-risk-level] 3. Risk 31
+  ---
+  duration_ms: 0.1242
+  ...
+# Subtest: [UF-risk-level] 4. Risk 60
+ok 157 - [UF-risk-level] 4. Risk 60
+  ---
+  duration_ms: 0.1408
+  ...
+# Subtest: [UF-risk-level] 5. Risk 61
+ok 158 - [UF-risk-level] 5. Risk 61
+  ---
+  duration_ms: 0.1394
+  ...
+# Subtest: [UF-risk-level] 6. Risk 100
+ok 159 - [UF-risk-level] 6. Risk 100
+  ---
+  duration_ms: 0.1238
+  ...
+# Subtest: [UF-flags] 1. Injury flag
+ok 160 - [UF-flags] 1. Injury flag
+  ---
+  duration_ms: 0.2442
+  ...
+# Subtest: [UF-flags] 2. Chatbot flag
+ok 161 - [UF-flags] 2. Chatbot flag
+  ---
+  duration_ms: 0.175
+  ...
+# Subtest: [UF-flags] 3. Unknown flag
+ok 162 - [UF-flags] 3. Unknown flag
+  ---
+  duration_ms: 0.2031
+  ...
+# Subtest: [UF-flags] 4. Empty / undefined name
+ok 163 - [UF-flags] 4. Empty / undefined name
+  ---
+  duration_ms: 0.1967
+  ...
+# Subtest: [UF-flags] 5. Only boolean true enables
+ok 164 - [UF-flags] 5. Only boolean true enables
+  ---
+  duration_ms: 0.4011
+  ...
+# Subtest: [UF-onboarding] 1. Step "not_started"
+ok 165 - [UF-onboarding] 1. Step "not_started"
+  ---
+  duration_ms: 0.2664
+  ...
+# Subtest: [UF-onboarding] 2. Step "profile_done"
+ok 166 - [UF-onboarding] 2. Step "profile_done"
+  ---
+  duration_ms: 0.123
+  ...
+# Subtest: [UF-onboarding] 3. Step "mode_done"
+ok 167 - [UF-onboarding] 3. Step "mode_done"
+  ---
+  duration_ms: 0.1193
+  ...
+# Subtest: [UF-onboarding] 4. Step "preferences_done"
+ok 168 - [UF-onboarding] 4. Step "preferences_done"
+  ---
+  duration_ms: 0.1897
+  ...
+# Subtest: [UF-onboarding] 5. Step "plan_done"
+ok 169 - [UF-onboarding] 5. Step "plan_done"
+  ---
+  duration_ms: 0.1396
+  ...
+# Subtest: [UF-onboarding] 6. Step "completed"
+ok 170 - [UF-onboarding] 6. Step "completed"
+  ---
+  duration_ms: 0.1519
+  ...
+# Subtest: [UF-onboarding] 7. Step "garbage"
+ok 171 - [UF-onboarding] 7. Step "garbage"
+  ---
+  duration_ms: 0.1218
+  ...
+# Subtest: [UF-onboarding] 8. Signed out stays on the public page
+ok 172 - [UF-onboarding] 8. Signed out stays on the public page
+  ---
+  duration_ms: 0.2245
+  ...
+# Subtest: [UF-onboarding] 9. New account goes to onboarding
+ok 173 - [UF-onboarding] 9. New account goes to onboarding
+  ---
+  duration_ms: 0.1906
+  ...
+# Subtest: [UF-api-error] 1. String detail
+ok 174 - [UF-api-error] 1. String detail
+  ---
+  duration_ms: 0.3257
+  ...
+# Subtest: [UF-api-error] 2. 422 list detail
+ok 175 - [UF-api-error] 2. 422 list detail
+  ---
+  duration_ms: 0.3068
+  ...
+# Subtest: [UF-api-error] 3. Empty list
+ok 176 - [UF-api-error] 3. Empty list
+  ---
+  duration_ms: 0.1769
+  ...
+# Subtest: [UF-api-error] 4. Network error (no response)
+ok 177 - [UF-api-error] 4. Network error (no response)
+  ---
+  duration_ms: 0.1648
+  ...
+# Subtest: [UF-api-error] 5. Whitespace-only string
+ok 178 - [UF-api-error] 5. Whitespace-only string
+  ---
+  duration_ms: 0.1554
+  ...
+# Subtest: [UF-api-error] 6. Unicode message kept
+ok 179 - [UF-api-error] 6. Unicode message kept
+  ---
+  duration_ms: 0.1628
+  ...
+# Subtest: [UF-tone] 1. Map "text-green-400"
+ok 180 - [UF-tone] 1. Map "text-green-400"
+  ---
+  duration_ms: 0.488
+  ...
+# Subtest: [UF-tone] 2. Map "bg-green-900/40"
+ok 181 - [UF-tone] 2. Map "bg-green-900/40"
+  ---
+  duration_ms: 0.2881
+  ...
+# Subtest: [UF-tone] 3. Map "text-brand"
+ok 182 - [UF-tone] 3. Map "text-brand"
+  ---
+  duration_ms: 0.1959
+  ...
+# Subtest: [UF-tone] 4. Map "text-amber-400"
+ok 183 - [UF-tone] 4. Map "text-amber-400"
+  ---
+  duration_ms: 1.555
+  ...
+# Subtest: [UF-tone] 5. Map "text-red-400"
+ok 184 - [UF-tone] 5. Map "text-red-400"
+  ---
+  duration_ms: 0.1596
+  ...
+# Subtest: [UF-tone] 6. Map "hover:text-red-400"
+ok 185 - [UF-tone] 6. Map "hover:text-red-400"
+  ---
+  duration_ms: 0.1282
+  ...
+# Subtest: [UF-tone] 7. Map "text-white font-bold"
+ok 186 - [UF-tone] 7. Map "text-white font-bold"
+  ---
+  duration_ms: 0.1283
+  ...
+# Subtest: [UF-tone] 8. Map ""
+ok 187 - [UF-tone] 8. Map ""
+  ---
+  duration_ms: 0.1269
+  ...
+# Subtest: [UF-tone] 9. Map null
+ok 188 - [UF-tone] 9. Map null
+  ---
+  duration_ms: 0.1195
+  ...
+# Subtest: [UF-tone] 10. Map "text-foo-400"
+ok 189 - [UF-tone] 10. Map "text-foo-400"
+  ---
+  duration_ms: 0.1192
+  ...
+# Subtest: [UF-bound-end-squat] 1. knee angle = 110° − 10°
+ok 190 - [UF-bound-end-squat] 1. knee angle = 110° − 10°
+  ---
+  duration_ms: 449.7096
+  ...
+# Subtest: [UF-bound-end-squat] 2. knee angle = 110° − 5°
+ok 191 - [UF-bound-end-squat] 2. knee angle = 110° − 5°
+  ---
+  duration_ms: 345.1427
+  ...
+# Subtest: [UF-bound-end-squat] 3. knee angle = 110° − 1°
+ok 192 - [UF-bound-end-squat] 3. knee angle = 110° − 1°
+  ---
+  duration_ms: 328.7528
+  ...
+# Subtest: [UF-bound-end-squat] 4. knee angle = 110° + 0°
+not ok 193 - [UF-bound-end-squat] 4. knee angle = 110° + 0°
+  ---
+  duration_ms: 224.4373
+  location: 'D:\\MotionForge-3D\\motionforge-frontend\\tests\\qa\\harness.mjs:44:7'
+  failureType: 'testCodeFailure'
+  error: 'UF-bound-end-squat #4 knee angle = 110° + 0° — expected: end reached — actual: measured 110° → end not reached (rejected partial_range)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///D:/MotionForge-3D/motionforge-frontend/tests/qa/harness.mjs:51:16)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: [UF-bound-end-squat] 5. knee angle = 110° + 1°
+ok 194 - [UF-bound-end-squat] 5. knee angle = 110° + 1°
+  ---
+  duration_ms: 374.8475
+  ...
+# Subtest: [UF-bound-end-squat] 6. knee angle = 110° + 5°
+ok 195 - [UF-bound-end-squat] 6. knee angle = 110° + 5°
+  ---
+  duration_ms: 174.4619
+  ...
+# Subtest: [UF-bound-end-squat] 7. knee angle = 110° + 10°
+ok 196 - [UF-bound-end-squat] 7. knee angle = 110° + 10°
+  ---
+  duration_ms: 200.9596
+  ...
+# Subtest: [UF-bound-end-pushup] 1. elbow angle = 128° − 10°
+ok 197 - [UF-bound-end-pushup] 1. elbow angle = 128° − 10°
+  ---
+  duration_ms: 176.0794
+  ...
+# Subtest: [UF-bound-end-pushup] 2. elbow angle = 128° − 5°
+ok 198 - [UF-bound-end-pushup] 2. elbow angle = 128° − 5°
+  ---
+  duration_ms: 233.7887
+  ...
+# Subtest: [UF-bound-end-pushup] 3. elbow angle = 128° − 1°
+ok 199 - [UF-bound-end-pushup] 3. elbow angle = 128° − 1°
+  ---
+  duration_ms: 350.4631
+  ...
+# Subtest: [UF-bound-end-pushup] 4. elbow angle = 128° + 0°
+ok 200 - [UF-bound-end-pushup] 4. elbow angle = 128° + 0°
+  ---
+  duration_ms: 275.7439
+  ...
+# Subtest: [UF-bound-end-pushup] 5. elbow angle = 128° + 1°
+ok 201 - [UF-bound-end-pushup] 5. elbow angle = 128° + 1°
+  ---
+  duration_ms: 452.615
+  ...
+# Subtest: [UF-bound-end-pushup] 6. elbow angle = 128° + 5°
+ok 202 - [UF-bound-end-pushup] 6. elbow angle = 128° + 5°
+  ---
+  duration_ms: 355.0351
+  ...
+# Subtest: [UF-bound-end-pushup] 7. elbow angle = 128° + 10°
+ok 203 - [UF-bound-end-pushup] 7. elbow angle = 128° + 10°
+  ---
+  duration_ms: 279.5991
+  ...
+# Subtest: [UF-bound-end-dumbbell_bicep_curl] 1. elbow angle = 112° − 10°
+ok 204 - [UF-bound-end-dumbbell_bicep_curl] 1. elbow angle = 112° − 10°
+  ---
+  duration_ms: 403.9696
+  ...
+# Subtest: [UF-bound-end-dumbbell_bicep_curl] 2. elbow angle = 112° − 5°
+ok 205 - [UF-bound-end-dumbbell_bicep_curl] 2. elbow angle = 112° − 5°
+  ---
+  duration_ms: 310.6319
+  ...
+# Subtest: [UF-bound-end-dumbbell_bicep_curl] 3. elbow angle = 112° − 1°
+ok 206 - [UF-bound-end-dumbbell_bicep_curl] 3. elbow angle = 112° − 1°
+  ---
+  duration_ms: 256.6061
+  ...
+# Subtest: [UF-bound-end-dumbbell_bicep_curl] 4. elbow angle = 112° + 0°
+not ok 207 - [UF-bound-end-dumbbell_bicep_curl] 4. elbow angle = 112° + 0°
+  ---
+  duration_ms: 375.9249
+  location: 'D:\\MotionForge-3D\\motionforge-frontend\\tests\\qa\\harness.mjs:44:7'
+  failureType: 'testCodeFailure'
+  error: 'UF-bound-end-dumbbell_bicep_curl #4 elbow angle = 112° + 0° — expected: end reached — actual: measured 111.99° → end not reached (rejected partial_range)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///D:/MotionForge-3D/motionforge-frontend/tests/qa/harness.mjs:51:16)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: [UF-bound-end-dumbbell_bicep_curl] 5. elbow angle = 112° + 1°
+ok 208 - [UF-bound-end-dumbbell_bicep_curl] 5. elbow angle = 112° + 1°
+  ---
+  duration_ms: 252.7199
+  ...
+# Subtest: [UF-bound-end-dumbbell_bicep_curl] 6. elbow angle = 112° + 5°
+ok 209 - [UF-bound-end-dumbbell_bicep_curl] 6. elbow angle = 112° + 5°
+  ---
+  duration_ms: 198.3238
+  ...
+# Subtest: [UF-bound-end-dumbbell_bicep_curl] 7. elbow angle = 112° + 10°
+ok 210 - [UF-bound-end-dumbbell_bicep_curl] 7. elbow angle = 112° + 10°
+  ---
+  duration_ms: 159.0721
+  ...
+# Subtest: [UF-bound-end-dumbbell_bent_over_row] 1. elbow angle = 138° − 10°
+ok 211 - [UF-bound-end-dumbbell_bent_over_row] 1. elbow angle = 138° − 10°
+  ---
+  duration_ms: 194.1264
+  ...
+# Subtest: [UF-bound-end-dumbbell_bent_over_row] 2. elbow angle = 138° − 5°
+ok 212 - [UF-bound-end-dumbbell_bent_over_row] 2. elbow angle = 138° − 5°
+  ---
+  duration_ms: 233.0488
+  ...
+# Subtest: [UF-bound-end-dumbbell_bent_over_row] 3. elbow angle = 138° − 1°
+ok 213 - [UF-bound-end-dumbbell_bent_over_row] 3. elbow angle = 138° − 1°
+  ---
+  duration_ms: 225.5418
+  ...
+# Subtest: [UF-bound-end-dumbbell_bent_over_row] 4. elbow angle = 138° + 0°
+not ok 214 - [UF-bound-end-dumbbell_bent_over_row] 4. elbow angle = 138° + 0°
+  ---
+  duration_ms: 268.5461
+  location: 'D:\\MotionForge-3D\\motionforge-frontend\\tests\\qa\\harness.mjs:44:7'
+  failureType: 'testCodeFailure'
+  error: 'UF-bound-end-dumbbell_bent_over_row #4 elbow angle = 138° + 0° — expected: end reached — actual: measured 137.99° → end not reached (rejected partial_range)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///D:/MotionForge-3D/motionforge-frontend/tests/qa/harness.mjs:51:16)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: [UF-bound-end-dumbbell_bent_over_row] 5. elbow angle = 138° + 1°
+ok 215 - [UF-bound-end-dumbbell_bent_over_row] 5. elbow angle = 138° + 1°
+  ---
+  duration_ms: 159.5969
+  ...
+# Subtest: [UF-bound-end-dumbbell_bent_over_row] 6. elbow angle = 138° + 5°
+ok 216 - [UF-bound-end-dumbbell_bent_over_row] 6. elbow angle = 138° + 5°
+  ---
+  duration_ms: 254.9925
+  ...
+# Subtest: [UF-bound-end-dumbbell_bent_over_row] 7. elbow angle = 138° + 10°
+ok 217 - [UF-bound-end-dumbbell_bent_over_row] 7. elbow angle = 138° + 10°
+  ---
+  duration_ms: 213.3887
+  ...
+# Subtest: [UF-bound-end-dumbbell_side_bend] 1. side-bend angle = 11° − 10°
+ok 218 - [UF-bound-end-dumbbell_side_bend] 1. side-bend angle = 11° − 10°
+  ---
+  duration_ms: 214.7355
+  ...
+# Subtest: [UF-bound-end-dumbbell_side_bend] 2. side-bend angle = 11° − 5°
+ok 219 - [UF-bound-end-dumbbell_side_bend] 2. side-bend angle = 11° − 5°
+  ---
+  duration_ms: 181.6745
+  ...
+# Subtest: [UF-bound-end-dumbbell_side_bend] 3. side-bend angle = 11° − 1°
+ok 220 - [UF-bound-end-dumbbell_side_bend] 3. side-bend angle = 11° − 1°
+  ---
+  duration_ms: 143.5372
+  ...
+# Subtest: [UF-bound-end-dumbbell_side_bend] 4. side-bend angle = 11° + 0°
+not ok 221 - [UF-bound-end-dumbbell_side_bend] 4. side-bend angle = 11° + 0°
+  ---
+  duration_ms: 135.4223
+  location: 'D:\\MotionForge-3D\\motionforge-frontend\\tests\\qa\\harness.mjs:44:7'
+  failureType: 'testCodeFailure'
+  error: 'UF-bound-end-dumbbell_side_bend #4 side-bend angle = 11° + 0° — expected: end reached — actual: measured 11° → end not reached (rejected partial_range)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///D:/MotionForge-3D/motionforge-frontend/tests/qa/harness.mjs:51:16)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: [UF-bound-end-dumbbell_side_bend] 5. side-bend angle = 11° + 1°
+ok 222 - [UF-bound-end-dumbbell_side_bend] 5. side-bend angle = 11° + 1°
+  ---
+  duration_ms: 153.4929
+  ...
+# Subtest: [UF-bound-end-dumbbell_side_bend] 6. side-bend angle = 11° + 5°
+ok 223 - [UF-bound-end-dumbbell_side_bend] 6. side-bend angle = 11° + 5°
+  ---
+  duration_ms: 137.8641
+  ...
+# Subtest: [UF-bound-end-dumbbell_side_bend] 7. side-bend angle = 11° + 10°
+ok 224 - [UF-bound-end-dumbbell_side_bend] 7. side-bend angle = 11° + 10°
+  ---
+  duration_ms: 116.0853
+  ...
+# Subtest: [UF-bound-count-squat] 1. hip angle = 102° − 10°
+ok 225 - [UF-bound-count-squat] 1. hip angle = 102° − 10°
+  ---
+  duration_ms: 169.4755
+  ...
+# Subtest: [UF-bound-count-squat] 2. hip angle = 102° − 5°
+ok 226 - [UF-bound-count-squat] 2. hip angle = 102° − 5°
+  ---
+  duration_ms: 147.0847
+  ...
+# Subtest: [UF-bound-count-squat] 3. hip angle = 102° − 1°
+ok 227 - [UF-bound-count-squat] 3. hip angle = 102° − 1°
+  ---
+  duration_ms: 125.6804
+  ...
+# Subtest: [UF-bound-count-squat] 4. hip angle = 102° + 0°
+ok 228 - [UF-bound-count-squat] 4. hip angle = 102° + 0°
+  ---
+  duration_ms: 147.0371
+  ...
+# Subtest: [UF-bound-count-squat] 5. hip angle = 102° + 1°
+ok 229 - [UF-bound-count-squat] 5. hip angle = 102° + 1°
+  ---
+  duration_ms: 155.5961
+  ...
+# Subtest: [UF-bound-count-squat] 6. hip angle = 102° + 5°
+ok 230 - [UF-bound-count-squat] 6. hip angle = 102° + 5°
+  ---
+  duration_ms: 133.613
+  ...
+# Subtest: [UF-bound-count-squat] 7. hip angle = 102° + 10°
+ok 231 - [UF-bound-count-squat] 7. hip angle = 102° + 10°
+  ---
+  duration_ms: 120.2751
+  ...
+# Subtest: [UF-bound-count-dumbbell_bicep_curl] 1. range = 53.2° − 10°
+ok 232 - [UF-bound-count-dumbbell_bicep_curl] 1. range = 53.2° − 10°
+  ---
+  duration_ms: 1205.9301
+  ...
+# Subtest: [UF-bound-count-dumbbell_bicep_curl] 2. range = 53.2° − 5°
+ok 233 - [UF-bound-count-dumbbell_bicep_curl] 2. range = 53.2° − 5°
+  ---
+  duration_ms: 276.1383
+  ...
+# Subtest: [UF-bound-count-dumbbell_bicep_curl] 3. range = 53.2° − 1°
+ok 234 - [UF-bound-count-dumbbell_bicep_curl] 3. range = 53.2° − 1°
+  ---
+  duration_ms: 1192.2589
+  ...
+# Subtest: [UF-bound-count-dumbbell_bicep_curl] 4. range = 53.2° + 0°
+ok 235 - [UF-bound-count-dumbbell_bicep_curl] 4. range = 53.2° + 0°
+  ---
+  duration_ms: 1166.313
+  ...
+# Subtest: [UF-bound-count-dumbbell_bicep_curl] 5. range = 53.2° + 1°
+ok 236 - [UF-bound-count-dumbbell_bicep_curl] 5. range = 53.2° + 1°
+  ---
+  duration_ms: 308.4116
+  ...
+# Subtest: [UF-bound-count-dumbbell_bicep_curl] 6. range = 53.2° + 5°
+ok 237 - [UF-bound-count-dumbbell_bicep_curl] 6. range = 53.2° + 5°
+  ---
+  duration_ms: 279.5458
+  ...
+# Subtest: [UF-bound-count-dumbbell_bicep_curl] 7. range = 53.2° + 10°
+ok 238 - [UF-bound-count-dumbbell_bicep_curl] 7. range = 53.2° + 10°
+  ---
+  duration_ms: 136.7643
+  ...
+# Subtest: [UF-bound-count-dumbbell_bent_over_row] 1. range = 27.3° − 10°
+ok 239 - [UF-bound-count-dumbbell_bent_over_row] 1. range = 27.3° − 10°
+  ---
+  duration_ms: 254.872
+  ...
+# Subtest: [UF-bound-count-dumbbell_bent_over_row] 2. range = 27.3° − 5°
+ok 240 - [UF-bound-count-dumbbell_bent_over_row] 2. range = 27.3° − 5°
+  ---
+  duration_ms: 1186.5367
+  ...
+# Subtest: [UF-bound-count-dumbbell_bent_over_row] 3. range = 27.3° − 1°
+ok 241 - [UF-bound-count-dumbbell_bent_over_row] 3. range = 27.3° − 1°
+  ---
+  duration_ms: 282.0372
+  ...
+# Subtest: [UF-bound-count-dumbbell_bent_over_row] 4. range = 27.3° + 0°
+ok 242 - [UF-bound-count-dumbbell_bent_over_row] 4. range = 27.3° + 0°
+  ---
+  duration_ms: 231.7259
+  ...
+# Subtest: [UF-bound-count-dumbbell_bent_over_row] 5. range = 27.3° + 1°
+ok 243 - [UF-bound-count-dumbbell_bent_over_row] 5. range = 27.3° + 1°
+  ---
+  duration_ms: 1018.1572
+  ...
+# Subtest: [UF-bound-count-dumbbell_bent_over_row] 6. range = 27.3° + 5°
+ok 244 - [UF-bound-count-dumbbell_bent_over_row] 6. range = 27.3° + 5°
+  ---
+  duration_ms: 324.782
+  ...
+# Subtest: [UF-bound-count-dumbbell_bent_over_row] 7. range = 27.3° + 10°
+ok 245 - [UF-bound-count-dumbbell_bent_over_row] 7. range = 27.3° + 10°
+  ---
+  duration_ms: 221.8815
+  ...
+# Subtest: [UF-bound-count-dumbbell_side_bend] 1. range = 7.7° − 10°
+ok 246 - [UF-bound-count-dumbbell_side_bend] 1. range = 7.7° − 10°
+  ---
+  duration_ms: 731.3212
+  ...
+# Subtest: [UF-bound-count-dumbbell_side_bend] 2. range = 7.7° − 5°
+ok 247 - [UF-bound-count-dumbbell_side_bend] 2. range = 7.7° − 5°
+  ---
+  duration_ms: 180.3018
+  ...
+# Subtest: [UF-bound-count-dumbbell_side_bend] 3. range = 7.7° − 1°
+ok 248 - [UF-bound-count-dumbbell_side_bend] 3. range = 7.7° − 1°
+  ---
+  duration_ms: 777.269
+  ...
+# Subtest: [UF-bound-count-dumbbell_side_bend] 4. range = 7.7° + 0°
+ok 249 - [UF-bound-count-dumbbell_side_bend] 4. range = 7.7° + 0°
+  ---
+  duration_ms: 141.2414
+  ...
+# Subtest: [UF-bound-count-dumbbell_side_bend] 5. range = 7.7° + 1°
+ok 250 - [UF-bound-count-dumbbell_side_bend] 5. range = 7.7° + 1°
+  ---
+  duration_ms: 635.1869
+  ...
+# Subtest: [UF-bound-count-dumbbell_side_bend] 6. range = 7.7° + 5°
+ok 251 - [UF-bound-count-dumbbell_side_bend] 6. range = 7.7° + 5°
+  ---
+  duration_ms: 659.7526
+  ...
+# Subtest: [UF-bound-count-dumbbell_side_bend] 7. range = 7.7° + 10°
+ok 252 - [UF-bound-count-dumbbell_side_bend] 7. range = 7.7° + 10°
+  ---
+  duration_ms: 124.3061
+  ...
+# Subtest: [UF-validator] 1. Squat: 5 clean reps, side view
+ok 253 - [UF-validator] 1. Squat: 5 clean reps, side view
+  ---
+  duration_ms: 54.5208
+  ...
+# Subtest: [UF-validator] 2. Squat: 5 clean reps, diagonal view
+ok 254 - [UF-validator] 2. Squat: 5 clean reps, diagonal view
+  ---
+  duration_ms: 66.9597
+  ...
+# Subtest: [UF-validator] 3. Squat: 5 clean reps, front view
+ok 255 - [UF-validator] 3. Squat: 5 clean reps, front view
+  ---
+  duration_ms: 60.5579
+  ...
+# Subtest: [UF-validator] 4. Push-up: 5 clean reps, side view
+ok 256 - [UF-validator] 4. Push-up: 5 clean reps, side view
+  ---
+  duration_ms: 55.9513
+  ...
+# Subtest: [UF-validator] 5. Push-up: 5 clean reps, diagonal view
+ok 257 - [UF-validator] 5. Push-up: 5 clean reps, diagonal view
+  ---
+  duration_ms: 67.503
+  ...
+# Subtest: [UF-validator] 6. Bicep curl: 5 clean reps, side view
+ok 258 - [UF-validator] 6. Bicep curl: 5 clean reps, side view
+  ---
+  duration_ms: 123.6371
+  ...
+# Subtest: [UF-validator] 7. Bicep curl: 5 clean reps, diagonal view
+ok 259 - [UF-validator] 7. Bicep curl: 5 clean reps, diagonal view
+  ---
+  duration_ms: 112.4853
+  ...
+# Subtest: [UF-validator] 8. Bicep curl: 5 clean reps, front view
+ok 260 - [UF-validator] 8. Bicep curl: 5 clean reps, front view
+  ---
+  duration_ms: 74.9337
+  ...
+# Subtest: [UF-validator] 9. Bent-over row: 5 clean reps, side view
+ok 261 - [UF-validator] 9. Bent-over row: 5 clean reps, side view
+  ---
+  duration_ms: 73.603
+  ...
+# Subtest: [UF-validator] 10. Bent-over row: 5 clean reps, diagonal view
+ok 262 - [UF-validator] 10. Bent-over row: 5 clean reps, diagonal view
+  ---
+  duration_ms: 83.7661
+  ...
+# Subtest: [UF-validator] 11. Bent-over row: 5 clean reps, front view
+ok 263 - [UF-validator] 11. Bent-over row: 5 clean reps, front view
+  ---
+  duration_ms: 75.4885
+  ...
+# Subtest: [UF-validator] 12. Side bend: 5 clean reps, front view
+ok 264 - [UF-validator] 12. Side bend: 5 clean reps, front view
+  ---
+  duration_ms: 42.2027
+  ...
+# Subtest: [UF-validator] 13. Squat: 2 full + 3 half reps
+ok 265 - [UF-validator] 13. Squat: 2 full + 3 half reps
+  ---
+  duration_ms: 35.0636
+  ...
+# Subtest: [UF-validator] 14. Push-up: 2 full + 3 half reps
+ok 266 - [UF-validator] 14. Push-up: 2 full + 3 half reps
+  ---
+  duration_ms: 40.2693
+  ...
+# Subtest: [UF-validator] 15. Bicep curl: 2 full + 3 half reps
+ok 267 - [UF-validator] 15. Bicep curl: 2 full + 3 half reps
+  ---
+  duration_ms: 96.6048
+  ...
+# Subtest: [UF-validator] 16. Bent-over row: 2 full + 3 half reps
+ok 268 - [UF-validator] 16. Bent-over row: 2 full + 3 half reps
+  ---
+  duration_ms: 73.6693
+  ...
+# Subtest: [UF-validator] 17. Side bend: 2 full + 3 half reps
+ok 269 - [UF-validator] 17. Side bend: 2 full + 3 half reps
+  ---
+  duration_ms: 59.6706
+  ...
+# Subtest: [UF-validator] 18. Side bend: twitch past the start band (< 500 ms) is not logged
+ok 270 - [UF-validator] 18. Side bend: twitch past the start band (< 500 ms) is not logged
+  ---
+  duration_ms: 55.3612
+  ...
+# Subtest: [UF-validator] 19. Squat: fault knee_valgus on every rep
+ok 271 - [UF-validator] 19. Squat: fault knee_valgus on every rep
+  ---
+  duration_ms: 37.7375
+  ...
+# Subtest: [UF-validator] 20. Squat: fault heel_lift on every rep
+ok 272 - [UF-validator] 20. Squat: fault heel_lift on every rep
+  ---
+  duration_ms: 37.8608
+  ...
+# Subtest: [UF-validator] 21. Squat: fault excess_lean on every rep
+ok 273 - [UF-validator] 21. Squat: fault excess_lean on every rep
+  ---
+  duration_ms: 43.7873
+  ...
+# Subtest: [UF-validator] 22. Push-up: fault hip_sag on every rep
+ok 274 - [UF-validator] 22. Push-up: fault hip_sag on every rep
+  ---
+  duration_ms: 32.1947
+  ...
+# Subtest: [UF-validator] 23. Push-up: fault hip_pike on every rep
+ok 275 - [UF-validator] 23. Push-up: fault hip_pike on every rep
+  ---
+  duration_ms: 30.4603
+  ...
+# Subtest: [UF-validator] 24. Push-up: fault knees_down on every rep
+ok 276 - [UF-validator] 24. Push-up: fault knees_down on every rep
+  ---
+  duration_ms: 41.069
+  ...
+# Subtest: [UF-validator] 25. Push-up: fault elbow_flare on every rep
+ok 277 - [UF-validator] 25. Push-up: fault elbow_flare on every rep
+  ---
+  duration_ms: 41.5446
+  ...
+# Subtest: [UF-validator] 26. Bicep curl: fault body_swing on every rep
+ok 278 - [UF-validator] 26. Bicep curl: fault body_swing on every rep
+  ---
+  duration_ms: 67.3127
+  ...
+# Subtest: [UF-validator] 27. Bicep curl: fault elbow_drift on every rep
+ok 279 - [UF-validator] 27. Bicep curl: fault elbow_drift on every rep
+  ---
+  duration_ms: 62.0404
+  ...
+# Subtest: [UF-validator] 28. Bicep curl: fault shrug on every rep
+ok 280 - [UF-validator] 28. Bicep curl: fault shrug on every rep
+  ---
+  duration_ms: 66.0183
+  ...
+# Subtest: [UF-validator] 29. Bicep curl: fault squat_legs on every rep
+ok 281 - [UF-validator] 29. Bicep curl: fault squat_legs on every rep
+  ---
+  duration_ms: 54.9197
+  ...
+# Subtest: [UF-validator] 30. Bent-over row: fault arm_forward on every rep
+ok 282 - [UF-validator] 30. Bent-over row: fault arm_forward on every rep
+  ---
+  duration_ms: 51.6298
+  ...
+# Subtest: [UF-validator] 31. Bent-over row: fault arm_sideways on every rep
+ok 283 - [UF-validator] 31. Bent-over row: fault arm_sideways on every rep
+  ---
+  duration_ms: 65.9459
+  ...
+# Subtest: [UF-validator] 32. Bent-over row: fault wrist_forward on every rep
+ok 284 - [UF-validator] 32. Bent-over row: fault wrist_forward on every rep
+  ---
+  duration_ms: 65.77
+  ...
+# Subtest: [UF-validator] 33. Bent-over row: fault stand_up on every rep
+ok 285 - [UF-validator] 33. Bent-over row: fault stand_up on every rep
+  ---
+  duration_ms: 64.2697
+  ...
+# Subtest: [UF-validator] 34. Side bend: fault forward_lean on every rep
+ok 286 - [UF-validator] 34. Side bend: fault forward_lean on every rep
+  ---
+  duration_ms: 46.0225
+  ...
+# Subtest: [UF-validator] 35. Side bend: fault arm_drift on every rep
+ok 287 - [UF-validator] 35. Side bend: fault arm_drift on every rep
+  ---
+  duration_ms: 63.1907
+  ...
+# Subtest: [UF-validator] 36. Side bend: fault elbow_curl on every rep
+ok 288 - [UF-validator] 36. Side bend: fault elbow_curl on every rep
+  ---
+  duration_ms: 49.1119
+  ...
+# Subtest: [UF-validator] 37. Squat: knee valgus not judged from the side (front-view check)
+ok 289 - [UF-validator] 37. Squat: knee valgus not judged from the side (front-view check)
+  ---
+  duration_ms: 32.6838
+  ...
+# Subtest: [UF-validator] 38. Squat: forward lean in front view is advisory (cue, rep still counts)
+ok 290 - [UF-validator] 38. Squat: forward lean in front view is advisory (cue, rep still counts)
+  ---
+  duration_ms: 35.1943
+  ...
+# Subtest: [UF-validator] 39. Curl: brief elbow drift late in rep 2 (advisory)
+ok 291 - [UF-validator] 39. Curl: brief elbow drift late in rep 2 (advisory)
+  ---
+  duration_ms: 62.0723
+  ...
+# Subtest: [UF-validator] 40. Curl: arm raised past 60° is not an attempt (attempt gate)
+ok 292 - [UF-validator] 40. Curl: arm raised past 60° is not an attempt (attempt gate)
+  ---
+  duration_ms: 66.2366
+  ...
+# Subtest: [UF-validator] 41. Row: arm circles are not an attempt
+ok 293 - [UF-validator] 41. Row: arm circles are not an attempt
+  ---
+  duration_ms: 60.6263
+  ...
+# Subtest: [UF-validator] 42. Curl: alternating arms = one rep per arm cycle
+ok 294 - [UF-validator] 42. Curl: alternating arms = one rep per arm cycle
+  ---
+  duration_ms: 111.4621
+  ...
+# Subtest: [UF-validator] 43. Side bend from the side view is not judged
+ok 295 - [UF-validator] 43. Side bend from the side view is not judged
+  ---
+  duration_ms: 17.8757
+  ...
+# Subtest: [UF-validator] 44. Walking in front of the camera logs nothing (squat)
+ok 296 - [UF-validator] 44. Walking in front of the camera logs nothing (squat)
+  ---
+  duration_ms: 22.1583
+  ...
+# Subtest: [UF-validator] 45. Standing still logs nothing (push-up)
+ok 297 - [UF-validator] 45. Standing still logs nothing (push-up)
+  ---
+  duration_ms: 32.8164
+  ...
+# Subtest: [UF-validator] 46. Squat at 15 fps
+ok 298 - [UF-validator] 46. Squat at 15 fps
+  ---
+  duration_ms: 27.6781
+  ...
+# Subtest: [UF-validator] 47. Push-up with landmark noise (σ 0.004)
+ok 299 - [UF-validator] 47. Push-up with landmark noise (σ 0.004)
+  ---
+  duration_ms: 70.542
+  ...
+# Subtest: [UF-validator] 48. Body lost > 500 ms mid-rep: that rep is not counted
+ok 300 - [UF-validator] 48. Body lost > 500 ms mid-rep: that rep is not counted
+  ---
+  duration_ms: 28.934
+  ...
+# Subtest: [UF-validator] 49. Body lost 100 ms mid-rep (short gap): rep still counts
+ok 301 - [UF-validator] 49. Body lost 100 ms mid-rep (short gap): rep still counts
+  ---
+  duration_ms: 38.0811
+  ...
+# Subtest: [UF-validator] 50. Pause at the top and bottom: one rep each
+ok 302 - [UF-validator] 50. Pause at the top and bottom: one rep each
+  ---
+  duration_ms: 42.2042
+  ...
+# Subtest: [UF-validator] 51. Bounce at the bottom: still one rep
+ok 303 - [UF-validator] 51. Bounce at the bottom: still one rep
+  ---
+  duration_ms: 40.6037
+  ...
+# Subtest: [UF-rep-event] 1. Clean squat rep accuracy
+ok 304 - [UF-rep-event] 1. Clean squat rep accuracy
+  ---
+  duration_ms: 11.9381
+  ...
+# Subtest: [UF-rep-event] 2. Key metric = turnaround knee angle
+ok 305 - [UF-rep-event] 2. Key metric = turnaround knee angle
+  ---
+  duration_ms: 18.3969
+  ...
+# Subtest: [UF-rep-event] 3. Advisory fault lowers accuracy
+ok 306 - [UF-rep-event] 3. Advisory fault lowers accuracy
+  ---
+  duration_ms: 14.647
+  ...
+# Subtest: [UF-rep-event] 4. Fault in rep 3 only is attributed to rep 3
+ok 307 - [UF-rep-event] 4. Fault in rep 3 only is attributed to rep 3
+  ---
+  duration_ms: 34.4008
+  ...
+# Subtest: [UF-rep-event] 5. Rejected rep carries a reason
+ok 308 - [UF-rep-event] 5. Rejected rep carries a reason
+  ---
+  duration_ms: 26.6355
+  ...
+# Subtest: [UF-mismatch] 1. Squat: clean session
+ok 309 - [UF-mismatch] 1. Squat: clean session
+  ---
+  duration_ms: 312.3657
+  ...
+# Subtest: [UF-mismatch] 2. Squat: resting / fidgeting
+ok 310 - [UF-mismatch] 2. Squat: resting / fidgeting
+  ---
+  duration_ms: 184.2548
+  ...
+# Subtest: [UF-mismatch] 3. Push-up: clean session
+ok 311 - [UF-mismatch] 3. Push-up: clean session
+  ---
+  duration_ms: 329.3158
+  ...
+# Subtest: [UF-mismatch] 4. Push-up: resting / fidgeting
+ok 312 - [UF-mismatch] 4. Push-up: resting / fidgeting
+  ---
+  duration_ms: 216.8578
+  ...
+# Subtest: [UF-mismatch] 5. Bicep curl: clean session
+ok 313 - [UF-mismatch] 5. Bicep curl: clean session
+  ---
+  duration_ms: 271.1194
+  ...
+# Subtest: [UF-mismatch] 6. Bicep curl: resting / fidgeting
+ok 314 - [UF-mismatch] 6. Bicep curl: resting / fidgeting
+  ---
+  duration_ms: 198.6067
+  ...
+# Subtest: [UF-mismatch] 7. Bent-over row: clean session
+ok 315 - [UF-mismatch] 7. Bent-over row: clean session
+  ---
+  duration_ms: 318.0858
+  ...
+# Subtest: [UF-mismatch] 8. Bent-over row: resting / fidgeting
+ok 316 - [UF-mismatch] 8. Bent-over row: resting / fidgeting
+  ---
+  duration_ms: 204.2918
+  ...
+# Subtest: [UF-mismatch] 9. Side bend: clean session
+ok 317 - [UF-mismatch] 9. Side bend: clean session
+  ---
+  duration_ms: 288.962
+  ...
+# Subtest: [UF-mismatch] 10. Side bend: resting / fidgeting
+ok 318 - [UF-mismatch] 10. Side bend: resting / fidgeting
+  ---
+  duration_ms: 233.4686
+  ...
+# Subtest: [UF-mismatch] 11. Curl → squat switch flagged within 4 s
+ok 319 - [UF-mismatch] 11. Curl → squat switch flagged within 4 s
+  ---
+  duration_ms: 455.9422
+  ...
+# Subtest: [UF-mismatch] 12. Squat → curl switch is named
+ok 320 - [UF-mismatch] 12. Squat → curl switch is named
+  ---
+  duration_ms: 537.5758
+  ...
+# Subtest: [UF-mismatch] 13. Alert clears after returning to the exercise
+ok 321 - [UF-mismatch] 13. Alert clears after returning to the exercise
+  ---
+  duration_ms: 698.7009
+  ...
+# Subtest: [UF-mismatch] 14. Hidden exercise never named (classifier says deadlift)
+ok 322 - [UF-mismatch] 14. Hidden exercise never named (classifier says deadlift)
+  ---
+  duration_ms: 419.8906
+  ...
+# Subtest: [UF-mismatch] 15. Walking into place does not arm the detector
+ok 323 - [UF-mismatch] 15. Walking into place does not arm the detector
+  ---
+  duration_ms: 321.8376
+  ...
+(node:27752) ExperimentalWarning: glob is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: [UF-catalog] 1. Selectable exercises
+ok 324 - [UF-catalog] 1. Selectable exercises
+  ---
+  duration_ms: 3.8141
+  ...
+# Subtest: [UF-catalog] 2. Gym mode list
+ok 325 - [UF-catalog] 2. Gym mode list
+  ---
+  duration_ms: 0.4059
+  ...
+# Subtest: [UF-catalog] 3. Athlete mode list
+ok 326 - [UF-catalog] 3. Athlete mode list
+  ---
+  duration_ms: 0.4155
+  ...
+# Subtest: [UF-catalog] 4. Posture mode list
+ok 327 - [UF-catalog] 4. Posture mode list
+  ---
+  duration_ms: 0.3629
+  ...
+# Subtest: [UF-catalog] 5. Unknown / missing mode falls back to Gym
+ok 328 - [UF-catalog] 5. Unknown / missing mode falls back to Gym
+  ---
+  duration_ms: 0.3935
+  ...
+# Subtest: [UF-catalog] 6. deadlift hidden
+ok 329 - [UF-catalog] 6. deadlift hidden
+  ---
+  duration_ms: 0.3349
+  ...
+# Subtest: [UF-catalog] 7. hip_thrust hidden
+ok 330 - [UF-catalog] 7. hip_thrust hidden
+  ---
+  duration_ms: 0.2666
+  ...
+# Subtest: [UF-catalog] 8. Every selectable exercise has metadata
+ok 331 - [UF-catalog] 8. Every selectable exercise has metadata
+  ---
+  duration_ms: 0.2398
+  ...
+# Subtest: [UF-plan-generator] 1. gym / strength / beginner / 3 days
+ok 332 - [UF-plan-generator] 1. gym / strength / beginner / 3 days
+  ---
+  duration_ms: 1.1345
+  ...
+# Subtest: [UF-plan-generator] 2. gym / strength / beginner / 4 days
+ok 333 - [UF-plan-generator] 2. gym / strength / beginner / 4 days
+  ---
+  duration_ms: 0.2963
+  ...
+# Subtest: [UF-plan-generator] 3. gym / strength / beginner / 5 days
+ok 334 - [UF-plan-generator] 3. gym / strength / beginner / 5 days
+  ---
+  duration_ms: 0.2279
+  ...
+# Subtest: [UF-plan-generator] 4. gym / strength / intermediate / 3 days
+ok 335 - [UF-plan-generator] 4. gym / strength / intermediate / 3 days
+  ---
+  duration_ms: 0.2683
+  ...
+# Subtest: [UF-plan-generator] 5. gym / strength / intermediate / 4 days
+ok 336 - [UF-plan-generator] 5. gym / strength / intermediate / 4 days
+  ---
+  duration_ms: 0.2342
+  ...
+# Subtest: [UF-plan-generator] 6. gym / strength / intermediate / 5 days
+ok 337 - [UF-plan-generator] 6. gym / strength / intermediate / 5 days
+  ---
+  duration_ms: 0.2197
+  ...
+# Subtest: [UF-plan-generator] 7. gym / strength / advanced / 3 days
+ok 338 - [UF-plan-generator] 7. gym / strength / advanced / 3 days
+  ---
+  duration_ms: 1.5489
+  ...
+# Subtest: [UF-plan-generator] 8. gym / strength / advanced / 4 days
+ok 339 - [UF-plan-generator] 8. gym / strength / advanced / 4 days
+  ---
+  duration_ms: 0.3329
+  ...
+# Subtest: [UF-plan-generator] 9. gym / strength / advanced / 5 days
+ok 340 - [UF-plan-generator] 9. gym / strength / advanced / 5 days
+  ---
+  duration_ms: 0.2201
+  ...
+# Subtest: [UF-plan-generator] 10. gym / muscle / beginner / 3 days
+ok 341 - [UF-plan-generator] 10. gym / muscle / beginner / 3 days
+  ---
+  duration_ms: 0.3418
+  ...
+# Subtest: [UF-plan-generator] 11. gym / muscle / beginner / 4 days
+ok 342 - [UF-plan-generator] 11. gym / muscle / beginner / 4 days
+  ---
+  duration_ms: 0.3529
+  ...
+# Subtest: [UF-plan-generator] 12. gym / muscle / beginner / 5 days
+ok 343 - [UF-plan-generator] 12. gym / muscle / beginner / 5 days
+  ---
+  duration_ms: 10.2221
+  ...
+# Subtest: [UF-plan-generator] 13. gym / muscle / intermediate / 3 days
+ok 344 - [UF-plan-generator] 13. gym / muscle / intermediate / 3 days
+  ---
+  duration_ms: 0.3504
+  ...
+# Subtest: [UF-plan-generator] 14. gym / muscle / intermediate / 4 days
+ok 345 - [UF-plan-generator] 14. gym / muscle / intermediate / 4 days
+  ---
+  duration_ms: 0.4056
+  ...
+# Subtest: [UF-plan-generator] 15. gym / muscle / intermediate / 5 days
+ok 346 - [UF-plan-generator] 15. gym / muscle / intermediate / 5 days
+  ---
+  duration_ms: 0.3162
+  ...
+# Subtest: [UF-plan-generator] 16. gym / muscle / advanced / 3 days
+ok 347 - [UF-plan-generator] 16. gym / muscle / advanced / 3 days
+  ---
+  duration_ms: 0.2497
+  ...
+# Subtest: [UF-plan-generator] 17. gym / muscle / advanced / 4 days
+ok 348 - [UF-plan-generator] 17. gym / muscle / advanced / 4 days
+  ---
+  duration_ms: 0.3124
+  ...
+# Subtest: [UF-plan-generator] 18. gym / muscle / advanced / 5 days
+ok 349 - [UF-plan-generator] 18. gym / muscle / advanced / 5 days
+  ---
+  duration_ms: 0.2415
+  ...
+# Subtest: [UF-plan-generator] 19. gym / weight / beginner / 3 days
+ok 350 - [UF-plan-generator] 19. gym / weight / beginner / 3 days
+  ---
+  duration_ms: 0.2187
+  ...
+# Subtest: [UF-plan-generator] 20. gym / weight / beginner / 4 days
+ok 351 - [UF-plan-generator] 20. gym / weight / beginner / 4 days
+  ---
+  duration_ms: 0.2048
+  ...
+# Subtest: [UF-plan-generator] 21. gym / weight / beginner / 5 days
+ok 352 - [UF-plan-generator] 21. gym / weight / beginner / 5 days
+  ---
+  duration_ms: 0.204
+  ...
+# Subtest: [UF-plan-generator] 22. gym / weight / intermediate / 3 days
+ok 353 - [UF-plan-generator] 22. gym / weight / intermediate / 3 days
+  ---
+  duration_ms: 0.1703
+  ...
+# Subtest: [UF-plan-generator] 23. gym / weight / intermediate / 4 days
+ok 354 - [UF-plan-generator] 23. gym / weight / intermediate / 4 days
+  ---
+  duration_ms: 0.1848
+  ...
+# Subtest: [UF-plan-generator] 24. gym / weight / intermediate / 5 days
+ok 355 - [UF-plan-generator] 24. gym / weight / intermediate / 5 days
+  ---
+  duration_ms: 0.3085
+  ...
+# Subtest: [UF-plan-generator] 25. gym / weight / advanced / 3 days
+ok 356 - [UF-plan-generator] 25. gym / weight / advanced / 3 days
+  ---
+  duration_ms: 0.2059
+  ...
+# Subtest: [UF-plan-generator] 26. gym / weight / advanced / 4 days
+ok 357 - [UF-plan-generator] 26. gym / weight / advanced / 4 days
+  ---
+  duration_ms: 0.2507
+  ...
+# Subtest: [UF-plan-generator] 27. gym / weight / advanced / 5 days
+ok 358 - [UF-plan-generator] 27. gym / weight / advanced / 5 days
+  ---
+  duration_ms: 0.2908
+  ...
+# Subtest: [UF-plan-generator] 28. gym / active / beginner / 3 days
+ok 359 - [UF-plan-generator] 28. gym / active / beginner / 3 days
+  ---
+  duration_ms: 0.2043
+  ...
+# Subtest: [UF-plan-generator] 29. gym / active / beginner / 4 days
+ok 360 - [UF-plan-generator] 29. gym / active / beginner / 4 days
+  ---
+  duration_ms: 1.0723
+  ...
+# Subtest: [UF-plan-generator] 30. gym / active / beginner / 5 days
+ok 361 - [UF-plan-generator] 30. gym / active / beginner / 5 days
+  ---
+  duration_ms: 7.6401
+  ...
+# Subtest: [UF-plan-generator] 31. gym / active / intermediate / 3 days
+ok 362 - [UF-plan-generator] 31. gym / active / intermediate / 3 days
+  ---
+  duration_ms: 0.2895
+  ...
+# Subtest: [UF-plan-generator] 32. gym / active / intermediate / 4 days
+ok 363 - [UF-plan-generator] 32. gym / active / intermediate / 4 days
+  ---
+  duration_ms: 0.2101
+  ...
+# Subtest: [UF-plan-generator] 33. gym / active / intermediate / 5 days
+ok 364 - [UF-plan-generator] 33. gym / active / intermediate / 5 days
+  ---
+  duration_ms: 0.1889
+  ...
+# Subtest: [UF-plan-generator] 34. gym / active / advanced / 3 days
+ok 365 - [UF-plan-generator] 34. gym / active / advanced / 3 days
+  ---
+  duration_ms: 0.1669
+  ...
+# Subtest: [UF-plan-generator] 35. gym / active / advanced / 4 days
+ok 366 - [UF-plan-generator] 35. gym / active / advanced / 4 days
+  ---
+  duration_ms: 0.1768
+  ...
+# Subtest: [UF-plan-generator] 36. gym / active / advanced / 5 days
+ok 367 - [UF-plan-generator] 36. gym / active / advanced / 5 days
+  ---
+  duration_ms: 0.1963
+  ...
+# Subtest: [UF-plan-generator] 37. athlete / stamina / beginner / 3 days
+ok 368 - [UF-plan-generator] 37. athlete / stamina / beginner / 3 days
+  ---
+  duration_ms: 0.1893
+  ...
+# Subtest: [UF-plan-generator] 38. athlete / stamina / beginner / 4 days
+ok 369 - [UF-plan-generator] 38. athlete / stamina / beginner / 4 days
+  ---
+  duration_ms: 0.18
+  ...
+# Subtest: [UF-plan-generator] 39. athlete / stamina / beginner / 5 days
+ok 370 - [UF-plan-generator] 39. athlete / stamina / beginner / 5 days
+  ---
+  duration_ms: 0.1707
+  ...
+# Subtest: [UF-plan-generator] 40. athlete / stamina / intermediate / 3 days
+ok 371 - [UF-plan-generator] 40. athlete / stamina / intermediate / 3 days
+  ---
+  duration_ms: 0.396
+  ...
+# Subtest: [UF-plan-generator] 41. athlete / stamina / intermediate / 4 days
+ok 372 - [UF-plan-generator] 41. athlete / stamina / intermediate / 4 days
+  ---
+  duration_ms: 13.3481
+  ...
+# Subtest: [UF-plan-generator] 42. athlete / stamina / intermediate / 5 days
+ok 373 - [UF-plan-generator] 42. athlete / stamina / intermediate / 5 days
+  ---
+  duration_ms: 0.3564
+  ...
+# Subtest: [UF-plan-generator] 43. athlete / stamina / advanced / 3 days
+ok 374 - [UF-plan-generator] 43. athlete / stamina / advanced / 3 days
+  ---
+  duration_ms: 0.3696
+  ...
+# Subtest: [UF-plan-generator] 44. athlete / stamina / advanced / 4 days
+ok 375 - [UF-plan-generator] 44. athlete / stamina / advanced / 4 days
+  ---
+  duration_ms: 0.2736
+  ...
+# Subtest: [UF-plan-generator] 45. athlete / stamina / advanced / 5 days
+ok 376 - [UF-plan-generator] 45. athlete / stamina / advanced / 5 days
+  ---
+  duration_ms: 0.2594
+  ...
+# Subtest: [UF-plan-generator] 46. athlete / calories / beginner / 3 days
+ok 377 - [UF-plan-generator] 46. athlete / calories / beginner / 3 days
+  ---
+  duration_ms: 0.2445
+  ...
+# Subtest: [UF-plan-generator] 47. athlete / calories / beginner / 4 days
+ok 378 - [UF-plan-generator] 47. athlete / calories / beginner / 4 days
+  ---
+  duration_ms: 0.2214
+  ...
+# Subtest: [UF-plan-generator] 48. athlete / calories / beginner / 5 days
+ok 379 - [UF-plan-generator] 48. athlete / calories / beginner / 5 days
+  ---
+  duration_ms: 0.2671
+  ...
+# Subtest: [UF-plan-generator] 49. athlete / calories / intermediate / 3 days
+ok 380 - [UF-plan-generator] 49. athlete / calories / intermediate / 3 days
+  ---
+  duration_ms: 0.2261
+  ...
+# Subtest: [UF-plan-generator] 50. athlete / calories / intermediate / 4 days
+ok 381 - [UF-plan-generator] 50. athlete / calories / intermediate / 4 days
+  ---
+  duration_ms: 0.2415
+  ...
+# Subtest: [UF-plan-generator] 51. athlete / calories / intermediate / 5 days
+ok 382 - [UF-plan-generator] 51. athlete / calories / intermediate / 5 days
+  ---
+  duration_ms: 3.2255
+  ...
+# Subtest: [UF-plan-generator] 52. athlete / calories / advanced / 3 days
+ok 383 - [UF-plan-generator] 52. athlete / calories / advanced / 3 days
+  ---
+  duration_ms: 2.0707
+  ...
+# Subtest: [UF-plan-generator] 53. athlete / calories / advanced / 4 days
+ok 384 - [UF-plan-generator] 53. athlete / calories / advanced / 4 days
+  ---
+  duration_ms: 0.3023
+  ...
+# Subtest: [UF-plan-generator] 54. athlete / calories / advanced / 5 days
+ok 385 - [UF-plan-generator] 54. athlete / calories / advanced / 5 days
+  ---
+  duration_ms: 0.2581
+  ...
+# Subtest: [UF-plan-generator] 55. athlete / agility / beginner / 3 days
+ok 386 - [UF-plan-generator] 55. athlete / agility / beginner / 3 days
+  ---
+  duration_ms: 0.2418
+  ...
+# Subtest: [UF-plan-generator] 56. athlete / agility / beginner / 4 days
+ok 387 - [UF-plan-generator] 56. athlete / agility / beginner / 4 days
+  ---
+  duration_ms: 0.2306
+  ...
+# Subtest: [UF-plan-generator] 57. athlete / agility / beginner / 5 days
+ok 388 - [UF-plan-generator] 57. athlete / agility / beginner / 5 days
+  ---
+  duration_ms: 0.2382
+  ...
+# Subtest: [UF-plan-generator] 58. athlete / agility / intermediate / 3 days
+ok 389 - [UF-plan-generator] 58. athlete / agility / intermediate / 3 days
+  ---
+  duration_ms: 0.2816
+  ...
+# Subtest: [UF-plan-generator] 59. athlete / agility / intermediate / 4 days
+ok 390 - [UF-plan-generator] 59. athlete / agility / intermediate / 4 days
+  ---
+  duration_ms: 0.235
+  ...
+# Subtest: [UF-plan-generator] 60. athlete / agility / intermediate / 5 days
+ok 391 - [UF-plan-generator] 60. athlete / agility / intermediate / 5 days
+  ---
+  duration_ms: 0.2178
+  ...
+# Subtest: [UF-plan-generator] 61. athlete / agility / advanced / 3 days
+ok 392 - [UF-plan-generator] 61. athlete / agility / advanced / 3 days
+  ---
+  duration_ms: 0.2202
+  ...
+# Subtest: [UF-plan-generator] 62. athlete / agility / advanced / 4 days
+ok 393 - [UF-plan-generator] 62. athlete / agility / advanced / 4 days
+  ---
+  duration_ms: 0.2692
+  ...
+# Subtest: [UF-plan-generator] 63. athlete / agility / advanced / 5 days
+ok 394 - [UF-plan-generator] 63. athlete / agility / advanced / 5 days
+  ---
+  duration_ms: 0.2215
+  ...
+# Subtest: [UF-plan-extra] 1. Gym split
+ok 395 - [UF-plan-extra] 1. Gym split
+  ---
+  duration_ms: 0.3127
+  ...
+# Subtest: [UF-plan-extra] 2. Athlete split
+ok 396 - [UF-plan-extra] 2. Athlete split
+  ---
+  duration_ms: 0.256
+  ...
+# Subtest: [UF-plan-extra] 3. Unknown goal → default rotation
+ok 397 - [UF-plan-extra] 3. Unknown goal → default rotation
+  ---
+  duration_ms: 0.2726
+  ...
+# Subtest: [UF-plan-extra] 4. Gym beginner week 1
+ok 398 - [UF-plan-extra] 4. Gym beginner week 1
+  ---
+  duration_ms: 0.2112
+  ...
+# Subtest: [UF-plan-extra] 5. Gym beginner week 2
+ok 399 - [UF-plan-extra] 5. Gym beginner week 2
+  ---
+  duration_ms: 0.1253
+  ...
+# Subtest: [UF-plan-extra] 6. Gym beginner week 3
+ok 400 - [UF-plan-extra] 6. Gym beginner week 3
+  ---
+  duration_ms: 0.1178
+  ...
+# Subtest: [UF-plan-extra] 7. Gym beginner week 4
+ok 401 - [UF-plan-extra] 7. Gym beginner week 4
+  ---
+  duration_ms: 0.1202
+  ...
+# Subtest: [UF-plan-extra] 8. Week out of range → week 1
+ok 402 - [UF-plan-extra] 8. Week out of range → week 1
+  ---
+  duration_ms: 1.0345
+  ...
+# Subtest: [UF-plan-extra] 9. Volume text
+ok 403 - [UF-plan-extra] 9. Volume text
+  ---
+  duration_ms: 0.2459
+  ...
+# Subtest: [UF-plan-extra] 10. Day override ?debug=1&day=3
+ok 404 - [UF-plan-extra] 10. Day override ?debug=1&day=3
+  ---
+  duration_ms: 0.3804
+  ...
+# Subtest: [UF-plan-extra] 11. Day override ?day=3
+ok 405 - [UF-plan-extra] 11. Day override ?day=3
+  ---
+  duration_ms: 0.1251
+  ...
+# Subtest: [UF-plan-extra] 12. Day override ?debug=1&day=7
+ok 406 - [UF-plan-extra] 12. Day override ?debug=1&day=7
+  ---
+  duration_ms: 0.1274
+  ...
+# Subtest: [UF-plan-extra] 13. Day override ?debug=1&day=-1
+ok 407 - [UF-plan-extra] 13. Day override ?debug=1&day=-1
+  ---
+  duration_ms: 0.1205
+  ...
+# Subtest: [UF-plan-extra] 14. Day override ?debug=1&day=2.5
+ok 408 - [UF-plan-extra] 14. Day override ?debug=1&day=2.5
+  ---
+  duration_ms: 0.1203
+  ...
+# Subtest: [UF-plan-extra] 15. Local date, not UTC
+ok 409 - [UF-plan-extra] 15. Local date, not UTC
+  ---
+  duration_ms: 1.6523
+  ...
+# Subtest: [UF-plan-completion] 1. Set 1 of 3 reached → partial 1/3
+ok 410 - [UF-plan-completion] 1. Set 1 of 3 reached → partial 1/3
+  ---
+  duration_ms: 50.3361
+  ...
+# Subtest: [UF-plan-completion] 2. All 3 sets reached → full
+ok 411 - [UF-plan-completion] 2. All 3 sets reached → full
+  ---
+  duration_ms: 1.4144
+  ...
+# Subtest: [UF-plan-completion] 3. Sets 1 and 3 reached (2 missing) → not done
+ok 412 - [UF-plan-completion] 3. Sets 1 and 3 reached (2 missing) → not done
+  ---
+  duration_ms: 0.8615
+  ...
+# Subtest: [UF-plan-completion] 4. Incomplete session adds nothing
+ok 413 - [UF-plan-completion] 4. Incomplete session adds nothing
+  ---
+  duration_ms: 0.2731
+  ...
+# Subtest: [UF-plan-completion] 5. Custom set never counts toward the plan
+ok 414 - [UF-plan-completion] 5. Custom set never counts toward the plan
+  ---
+  duration_ms: 0.2377
+  ...
+# Subtest: [UF-plan-completion] 6. 60 s challenge never counts
+ok 415 - [UF-plan-completion] 6. 60 s challenge never counts
+  ---
+  duration_ms: 0.2238
+  ...
+# Subtest: [UF-plan-completion] 7. Synced record + its outbox copy counted once
+ok 416 - [UF-plan-completion] 7. Synced record + its outbox copy counted once
+  ---
+  duration_ms: 0.5771
+  ...
+# Subtest: [UF-plan-completion] 8. Session before the plan week started is ignored
+ok 417 - [UF-plan-completion] 8. Session before the plan week started is ignored
+  ---
+  duration_ms: 0.2293
+  ...
+# Subtest: [UF-plan-completion] 9. Exercise not planned that day
+ok 418 - [UF-plan-completion] 9. Exercise not planned that day
+  ---
+  duration_ms: 0.5153
+  ...
+# Subtest: [UF-plan-completion] 10. 00:30 Karachi belongs to the Karachi day
+ok 419 - [UF-plan-completion] 10. 00:30 Karachi belongs to the Karachi day
+  ---
+  duration_ms: 0.5425
+  ...
+# Subtest: [UF-plan-completion] 11. Local date of an instant (Karachi)
+ok 420 - [UF-plan-completion] 11. Local date of an instant (Karachi)
+  ---
+  duration_ms: 0.3791
+  ...
+# Subtest: [UF-plan-completion] 12. Offset-less timestamp parsed as UTC
+ok 421 - [UF-plan-completion] 12. Offset-less timestamp parsed as UTC
+  ---
+  duration_ms: 0.3871
+  ...
+# Subtest: [UF-plan-completion] 13. Invalid timestamp
+ok 422 - [UF-plan-completion] 13. Invalid timestamp
+  ---
+  duration_ms: 0.1726
+  ...
+# Subtest: [UF-plan-completion] 14. Older session without sets marks the exercise done
+ok 423 - [UF-plan-completion] 14. Older session without sets marks the exercise done
+  ---
+  duration_ms: 0.2913
+  ...
+# Subtest: [UF-outbox] 1. Online save is sent and leaves the outbox
+ok 424 - [UF-outbox] 1. Online save is sent and leaves the outbox
+  ---
+  duration_ms: 1.3299
+  ...
+# Subtest: [UF-outbox] 2. Offline save is kept
+ok 425 - [UF-outbox] 2. Offline save is kept
+  ---
+  duration_ms: 0.6297
+  ...
+# Subtest: [UF-outbox] 3. Back online: flush sends it
+ok 426 - [UF-outbox] 3. Back online: flush sends it
+  ---
+  duration_ms: 0.6488
+  ...
+# Subtest: [UF-outbox] 4. 422 refused → failed, not retried
+ok 427 - [UF-outbox] 4. 422 refused → failed, not retried
+  ---
+  duration_ms: 0.5438
+  ...
+# Subtest: [UF-outbox] 5. 401 → kept for retry
+ok 428 - [UF-outbox] 5. 401 → kept for retry
+  ---
+  duration_ms: 0.3667
+  ...
+# Subtest: [UF-outbox] 6. 408 → kept for retry
+ok 429 - [UF-outbox] 6. 408 → kept for retry
+  ---
+  duration_ms: 1.8372
+  ...
+# Subtest: [UF-outbox] 7. 429 → kept for retry
+ok 430 - [UF-outbox] 7. 429 → kept for retry
+  ---
+  duration_ms: 0.2547
+  ...
+# Subtest: [UF-outbox] 8. 500 → kept for retry
+ok 431 - [UF-outbox] 8. 500 → kept for retry
+  ---
+  duration_ms: 0.2449
+  ...
+# Subtest: [UF-outbox] 9. Never sent twice at once
+ok 432 - [UF-outbox] 9. Never sent twice at once
+  ---
+  duration_ms: 144.6871
+  ...
+# Subtest: [UF-outbox] 10. Saving the same record twice keeps one copy
+ok 433 - [UF-outbox] 10. Saving the same record twice keeps one copy
+  ---
+  duration_ms: 0.6785
+  ...
+# Subtest: [UF-outbox] 11. Corrupt storage reads as empty
+ok 434 - [UF-outbox] 11. Corrupt storage reads as empty
+  ---
+  duration_ms: 0.6445
+  ...
+# Subtest: [UF-outbox] 12. Outbox is per user
+ok 435 - [UF-outbox] 12. Outbox is per user
+  ---
+  duration_ms: 0.399
+  ...
+# Subtest: [UF-one-euro] 1. First sample passes through
+ok 436 - [UF-one-euro] 1. First sample passes through
+  ---
+  duration_ms: 0.4071
+  ...
+# Subtest: [UF-one-euro] 2. Constant signal unchanged
+ok 437 - [UF-one-euro] 2. Constant signal unchanged
+  ---
+  duration_ms: 0.3226
+  ...
+# Subtest: [UF-one-euro] 3. Step is smoothed
+ok 438 - [UF-one-euro] 3. Step is smoothed
+  ---
+  duration_ms: 0.1821
+  ...
+# Subtest: [UF-one-euro] 4. Converges to a held step
+ok 439 - [UF-one-euro] 4. Converges to a held step
+  ---
+  duration_ms: 0.3342
+  ...
+# Subtest: [UF-one-euro] 5. Faster motion, less lag (higher beta)
+ok 440 - [UF-one-euro] 5. Faster motion, less lag (higher beta)
+  ---
+  duration_ms: 0.2279
+  ...
+# Subtest: [UF-one-euro] 6. Non-number passes through
+ok 441 - [UF-one-euro] 6. Non-number passes through
+  ---
+  duration_ms: 0.2004
+  ...
+# Subtest: [UF-one-euro] 7. Gap > 500 ms restarts
+ok 442 - [UF-one-euro] 7. Gap > 500 ms restarts
+  ---
+  duration_ms: 0.1425
+  ...
+# Subtest: [UF-one-euro] 8. Time going backwards restarts
+ok 443 - [UF-one-euro] 8. Time going backwards restarts
+  ---
+  duration_ms: 0.1424
+  ...
+# Subtest: [UF-gamification-display] 1. Level progress
+ok 444 - [UF-gamification-display] 1. Level progress
+  ---
+  duration_ms: 5.0864
+  ...
+# Subtest: [UF-gamification-display] 2. XP to next level, thousands separator
+ok 445 - [UF-gamification-display] 2. XP to next level, thousands separator
+  ---
+  duration_ms: 0.3356
+  ...
+# Subtest: [UF-gamification-display] 3. Badge progress
+ok 446 - [UF-gamification-display] 3. Badge progress
+  ---
+  duration_ms: 0.2369
+  ...
+# Subtest: [UF-gamification-display] 4. Perfect form badge progress
+ok 447 - [UF-gamification-display] 4. Perfect form badge progress
+  ---
+  duration_ms: 0.1777
+  ...
+# Subtest: [UF-gamification-display] 5. Challenge ends in -1 ms
+ok 448 - [UF-gamification-display] 5. Challenge ends in -1 ms
+  ---
+  duration_ms: 0.4567
+  ...
+# Subtest: [UF-gamification-display] 6. Challenge ends in 1800000 ms
+ok 449 - [UF-gamification-display] 6. Challenge ends in 1800000 ms
+  ---
+  duration_ms: 0.1143
+  ...
+# Subtest: [UF-gamification-display] 7. Challenge ends in 3600000 ms
+ok 450 - [UF-gamification-display] 7. Challenge ends in 3600000 ms
+  ---
+  duration_ms: 0.103
+  ...
+# Subtest: [UF-gamification-display] 8. Challenge ends in 18000000 ms
+ok 451 - [UF-gamification-display] 8. Challenge ends in 18000000 ms
+  ---
+  duration_ms: 0.1055
+  ...
+# Subtest: [UF-gamification-display] 9. Challenge ends in 86400000 ms
+ok 452 - [UF-gamification-display] 9. Challenge ends in 86400000 ms
+  ---
+  duration_ms: 0.1153
+  ...
+# Subtest: [UF-gamification-display] 10. Challenge ends in 259199999 ms
+ok 453 - [UF-gamification-display] 10. Challenge ends in 259199999 ms
+  ---
+  duration_ms: 0.0974
+  ...
+# Subtest: [UF-gamification-display] 11. Rank card: Hidden from leaderboard
+ok 454 - [UF-gamification-display] 11. Rank card: Hidden from leaderboard
+  ---
+  duration_ms: 0.2034
+  ...
+# Subtest: [UF-gamification-display] 12. Rank card: Not ranked this week
+ok 455 - [UF-gamification-display] 12. Rank card: Not ranked this week
+  ---
+  duration_ms: 0.0959
+  ...
+# Subtest: [UF-gamification-display] 13. Rank card: Not ranked all time
+ok 456 - [UF-gamification-display] 13. Rank card: Not ranked all time
+  ---
+  duration_ms: 0.0855
+  ...
+# Subtest: [UF-gamification-display] 14. Rank card: Fewer than 10 ranked → \#N of M
+ok 457 - [UF-gamification-display] 14. Rank card: Fewer than 10 ranked → \#N of M
+  ---
+  duration_ms: 0.0917
+  ...
+# Subtest: [UF-gamification-display] 15. Rank card: 10+ ranked → percentile
+ok 458 - [UF-gamification-display] 15. Rank card: 10+ ranked → percentile
+  ---
+  duration_ms: 0.0799
+  ...
+# Subtest: [UF-gamification-display] 16. Ranking preview: you are \#12
+ok 459 - [UF-gamification-display] 16. Ranking preview: you are \#12
+  ---
+  duration_ms: 0.428
+  ...
+# Subtest: [UF-gamification-display] 17. Ranking preview: you are in the top 5
+ok 460 - [UF-gamification-display] 17. Ranking preview: you are in the top 5
+  ---
+  duration_ms: 0.2564
+  ...
+# Subtest: [UF-gamification-display] 18. Full list pins your row
+ok 461 - [UF-gamification-display] 18. Full list pins your row
+  ---
+  duration_ms: 0.2769
+  ...
+# Subtest: [UF-gamification-display] 19. Toasts: all on
+ok 462 - [UF-gamification-display] 19. Toasts: all on
+  ---
+  duration_ms: 40.3625
+  ...
+# Subtest: [UF-gamification-display] 20. Toasts honour settings
+ok 463 - [UF-gamification-display] 20. Toasts honour settings
+  ---
+  duration_ms: 0.2584
+  ...
+# Subtest: [UF-gamification-display] 21. No toasts unless awarded
+ok 464 - [UF-gamification-display] 21. No toasts unless awarded
+  ---
+  duration_ms: 0.2166
+  ...
+# Subtest: [UF-gamification-display] 22. Summary XP: awarded
+ok 465 - [UF-gamification-display] 22. Summary XP: awarded
+  ---
+  duration_ms: 0.5139
+  ...
+# Subtest: [UF-gamification-display] 23. Summary XP: offline
+ok 466 - [UF-gamification-display] 23. Summary XP: offline
+  ---
+  duration_ms: 0.1913
+  ...
+# Subtest: [UF-gamification-display] 24. Summary XP: not eligible
+ok 467 - [UF-gamification-display] 24. Summary XP: not eligible
+  ---
+  duration_ms: 0.1721
+  ...
+# Subtest: [UF-gamification-display] 25. Summary XP: daily cap shown
+ok 468 - [UF-gamification-display] 25. Summary XP: daily cap shown
+  ---
+  duration_ms: 1.3067
+  ...
+# Subtest: [UF-rep-score] 1. Valid rep keeps its accuracy
+ok 469 - [UF-rep-score] 1. Valid rep keeps its accuracy
+  ---
+  duration_ms: 2.9143
+  ...
+# Subtest: [UF-rep-score] 2. Valid rep 100
+ok 470 - [UF-rep-score] 2. Valid rep 100
+  ---
+  duration_ms: 0.197
+  ...
+# Subtest: [UF-rep-score] 3. Rejected rep above the cap
+ok 471 - [UF-rep-score] 3. Rejected rep above the cap
+  ---
+  duration_ms: 0.1355
+  ...
+# Subtest: [UF-rep-score] 4. Rejected rep exactly at the cap
+ok 472 - [UF-rep-score] 4. Rejected rep exactly at the cap
+  ---
+  duration_ms: 0.1058
+  ...
+# Subtest: [UF-rep-score] 5. Rejected rep below the cap
+ok 473 - [UF-rep-score] 5. Rejected rep below the cap
+  ---
+  duration_ms: 0.1072
+  ...
+# Subtest: [UF-rep-score] 6. Different movement scores 0
+ok 474 - [UF-rep-score] 6. Different movement scores 0
+  ---
+  duration_ms: 0.0981
+  ...
+# Subtest: [UF-rep-score] 7. Missing accuracy → 0
+ok 475 - [UF-rep-score] 7. Missing accuracy → 0
+  ---
+  duration_ms: 0.129
+  ...
+# Subtest: [UF-rep-score] 8. Non-numeric accuracy → 0
+ok 476 - [UF-rep-score] 8. Non-numeric accuracy → 0
+  ---
+  duration_ms: 0.2235
+  ...
+# Subtest: [UF-score-session] 1. No attempts → null, never a default
+ok 477 - [UF-score-session] 1. No attempts → null, never a default
+  ---
+  duration_ms: 0.4126
+  ...
+# Subtest: [UF-score-session] 2. All valid 90
+ok 478 - [UF-score-session] 2. All valid 90
+  ---
+  duration_ms: 0.2495
+  ...
+# Subtest: [UF-score-session] 3. 8 valid at 90 + 2 rejected at 30 (every attempt counts)
+ok 479 - [UF-score-session] 3. 8 valid at 90 + 2 rejected at 30 (every attempt counts)
+  ---
+  duration_ms: 0.1645
+  ...
+# Subtest: [UF-score-session] 4. Rejected rep capped at 50 inside the mean
+ok 480 - [UF-score-session] 4. Rejected rep capped at 50 inside the mean
+  ---
+  duration_ms: 0.1461
+  ...
+# Subtest: [UF-score-session] 5. Different movement counts as 0
+ok 481 - [UF-score-session] 5. Different movement counts as 0
+  ---
+  duration_ms: 0.134
+  ...
+# Subtest: [UF-score-session] 6. Mismatch share exactly 25 % → no cap
+ok 482 - [UF-score-session] 6. Mismatch share exactly 25 % → no cap
+  ---
+  duration_ms: 0.1784
+  ...
+# Subtest: [UF-score-session] 7. Mismatch share 60 % → capped at 40
+ok 483 - [UF-score-session] 7. Mismatch share 60 % → capped at 40
+  ---
+  duration_ms: 0.1622
+  ...
+# Subtest: [UF-score-session] 8. Mismatch longer than active time → share 1, score 0
+ok 484 - [UF-score-session] 8. Mismatch longer than active time → share 1, score 0
+  ---
+  duration_ms: 0.1292
+  ...
+# Subtest: [UF-score-session] 9. Zero active time → share 0
+ok 485 - [UF-score-session] 9. Zero active time → share 0
+  ---
+  duration_ms: 0.2163
+  ...
+# Subtest: [UF-score-session] 10. Rounded to one decimal
+ok 486 - [UF-score-session] 10. Rounded to one decimal
+  ---
+  duration_ms: 0.1596
+  ...
+# Subtest: [UF-session-outcome] 1. 1 valid rep, 20 s active → completed
+ok 487 - [UF-session-outcome] 1. 1 valid rep, 20 s active → completed
+  ---
+  duration_ms: 0.3248
+  ...
+# Subtest: [UF-session-outcome] 2. 19 s active → too_short
+ok 488 - [UF-session-outcome] 2. 19 s active → too_short
+  ---
+  duration_ms: 0.1035
+  ...
+# Subtest: [UF-session-outcome] 3. Completed with a low score keeps counting (low_score)
+ok 489 - [UF-session-outcome] 3. Completed with a low score keeps counting (low_score)
+  ---
+  duration_ms: 0.0997
+  ...
+# Subtest: [UF-session-outcome] 4. Score exactly 60 is not low
+ok 490 - [UF-session-outcome] 4. Score exactly 60 is not low
+  ---
+  duration_ms: 0.1008
+  ...
+# Subtest: [UF-session-outcome] 5. 0 valid, mismatch 51 % → wrong_exercise
+ok 491 - [UF-session-outcome] 5. 0 valid, mismatch 51 % → wrong_exercise
+  ---
+  duration_ms: 0.2097
+  ...
+# Subtest: [UF-session-outcome] 6. 0 attempts, moving 10 % → no_movement (still)
+ok 492 - [UF-session-outcome] 6. 0 attempts, moving 10 % → no_movement (still)
+  ---
+  duration_ms: 0.1187
+  ...
+# Subtest: [UF-session-outcome] 7. 0 attempts, moving 60 % → wrong_exercise (no_attempts)
+ok 493 - [UF-session-outcome] 7. 0 attempts, moving 60 % → wrong_exercise (no_attempts)
+  ---
+  duration_ms: 0.1003
+  ...
+# Subtest: [UF-session-outcome] 8. Out of frame 70 % with 0 attempts → no_movement
+ok 494 - [UF-session-outcome] 8. Out of frame 70 % with 0 attempts → no_movement
+  ---
+  duration_ms: 0.1147
+  ...
+# Subtest: [UF-session-outcome] 9. Attempts but 0 valid → needs_work
+ok 495 - [UF-session-outcome] 9. Attempts but 0 valid → needs_work
+  ---
+  duration_ms: 0.1035
+  ...
+# Subtest: [UF-shown-score] 1. too_short: stored score hidden
+ok 496 - [UF-shown-score] 1. too_short: stored score hidden
+  ---
+  duration_ms: 0.3667
+  ...
+# Subtest: [UF-shown-score] 2. no_movement: stored score hidden
+ok 497 - [UF-shown-score] 2. no_movement: stored score hidden
+  ---
+  duration_ms: 0.1165
+  ...
+# Subtest: [UF-shown-score] 3. wrong_exercise: stored score hidden
+ok 498 - [UF-shown-score] 3. wrong_exercise: stored score hidden
+  ---
+  duration_ms: 0.1
+  ...
+# Subtest: [UF-shown-score] 4. completed: score shown
+ok 499 - [UF-shown-score] 4. completed: score shown
+  ---
+  duration_ms: 0.1615
+  ...
+# Subtest: [UF-shown-score] 5. Completed with valid reps is XP-eligible
+ok 500 - [UF-shown-score] 5. Completed with valid reps is XP-eligible
+  ---
+  duration_ms: 0.2146
+  ...
+# Subtest: [UF-shown-score] 6. needs_work is not XP-eligible
+ok 501 - [UF-shown-score] 6. needs_work is not XP-eligible
+  ---
+  duration_ms: 0.1936
+  ...
+# Subtest: [UF-set-tracker] 1. Valid reps advance the set
+ok 502 - [UF-set-tracker] 1. Valid reps advance the set
+  ---
+  duration_ms: 0.539
+  ...
+# Subtest: [UF-set-tracker] 2. Rejected reps do not advance (count unchanged)
+ok 503 - [UF-set-tracker] 2. Rejected reps do not advance (count unchanged)
+  ---
+  duration_ms: 0.2024
+  ...
+# Subtest: [UF-set-tracker] 3. Revoked rep follows the engine down
+ok 504 - [UF-set-tracker] 3. Revoked rep follows the engine down
+  ---
+  duration_ms: 0.3328
+  ...
+# Subtest: [UF-set-tracker] 4. Set completes at the target
+ok 505 - [UF-set-tracker] 4. Set completes at the target
+  ---
+  duration_ms: 0.2655
+  ...
+# Subtest: [UF-set-tracker] 5. Finish fires once, after 2 s
+ok 506 - [UF-set-tracker] 5. Finish fires once, after 2 s
+  ---
+  duration_ms: 0.3347
+  ...
+# Subtest: [UF-set-tracker] 6. Extra reps after the target are not counted in the set
+ok 507 - [UF-set-tracker] 6. Extra reps after the target are not counted in the set
+  ---
+  duration_ms: 0.201
+  ...
+# Subtest: [UF-set-tracker] 7. No target (60 s challenge) never auto-ends
+ok 508 - [UF-set-tracker] 7. No target (60 s challenge) never auto-ends
+  ---
+  duration_ms: 0.295
+  ...
+# Subtest: [UF-set-tracker] 8. Invalid target (0 reps) behaves as free
+ok 509 - [UF-set-tracker] 8. Invalid target (0 reps) behaves as free
+  ---
+  duration_ms: 0.1871
+  ...
+# Subtest: [UF-set-tracker] 9. Negative / fractional engine counts are sanitised
+ok 510 - [UF-set-tracker] 9. Negative / fractional engine counts are sanitised
+  ---
+  duration_ms: 0.5031
+  ...
+# Subtest: [UF-validate-custom] 1. 1 × 5
+ok 511 - [UF-validate-custom] 1. 1 × 5
+  ---
+  duration_ms: 0.3264
+  ...
+# Subtest: [UF-validate-custom] 2. 5 × 50
+ok 512 - [UF-validate-custom] 2. 5 × 50
+  ---
+  duration_ms: 0.1399
+  ...
+# Subtest: [UF-validate-custom] 3. 3 × 10
+ok 513 - [UF-validate-custom] 3. 3 × 10
+  ---
+  duration_ms: 0.1147
+  ...
+# Subtest: [UF-validate-custom] 4. 0 × 10
+ok 514 - [UF-validate-custom] 4. 0 × 10
+  ---
+  duration_ms: 0.2136
+  ...
+# Subtest: [UF-validate-custom] 5. 6 × 10
+ok 515 - [UF-validate-custom] 5. 6 × 10
+  ---
+  duration_ms: 0.1041
+  ...
+# Subtest: [UF-validate-custom] 6. 3 × 4
+ok 516 - [UF-validate-custom] 6. 3 × 4
+  ---
+  duration_ms: 0.0979
+  ...
+# Subtest: [UF-validate-custom] 7. 3 × 51
+ok 517 - [UF-validate-custom] 7. 3 × 51
+  ---
+  duration_ms: 0.1099
+  ...
+# Subtest: [UF-validate-custom] 8. -1 × 10
+ok 518 - [UF-validate-custom] 8. -1 × 10
+  ---
+  duration_ms: 0.0954
+  ...
+# Subtest: [UF-validate-custom] 9. 2.5 × 10
+ok 519 - [UF-validate-custom] 9. 2.5 × 10
+  ---
+  duration_ms: 0.157
+  ...
+# Subtest: [UF-validate-custom] 10. 3 × 10
+ok 520 - [UF-validate-custom] 10. 3 × 10
+  ---
+  duration_ms: 0.1269
+  ...
+# Subtest: [UF-validate-custom] 11. 3 × NaN
+ok 521 - [UF-validate-custom] 11. 3 × NaN
+  ---
+  duration_ms: 0.1088
+  ...
+# Subtest: [UF-validate-custom] 12. null × null
+ok 522 - [UF-validate-custom] 12. null × null
+  ---
+  duration_ms: 0.1336
+  ...
+# Subtest: [UF-validate-custom] 13. Missing target object
+ok 523 - [UF-validate-custom] 13. Missing target object
+  ---
+  duration_ms: 0.1939
+  ...
+# Subtest: [UF-setup-choices] 1. Gym, exercise in plan
+ok 524 - [UF-setup-choices] 1. Gym, exercise in plan
+  ---
+  duration_ms: 0.2931
+  ...
+# Subtest: [UF-setup-choices] 2. Gym ignores a stored challenge choice
+ok 525 - [UF-setup-choices] 2. Gym ignores a stored challenge choice
+  ---
+  duration_ms: 0.189
+  ...
+# Subtest: [UF-setup-choices] 3. Athlete, not in plan
+ok 526 - [UF-setup-choices] 3. Athlete, not in plan
+  ---
+  duration_ms: 0.1844
+  ...
+# Subtest: [UF-setup-choices] 4. Valid stored spec
+ok 527 - [UF-setup-choices] 4. Valid stored spec
+  ---
+  duration_ms: 0.3896
+  ...
+# Subtest: [UF-setup-choices] 5. Set number beyond the target
+ok 528 - [UF-setup-choices] 5. Set number beyond the target
+  ---
+  duration_ms: 0.2165
+  ...
+# Subtest: [UF-setup-choices] 6. Corrupt JSON
+ok 529 - [UF-setup-choices] 6. Corrupt JSON
+  ---
+  duration_ms: 24.5909
+  ...
+# Subtest: [UF-setup-choices] 7. Unknown source
+ok 530 - [UF-setup-choices] 7. Unknown source
+  ---
+  duration_ms: 0.304
+  ...
+# Subtest: [UF-setup-choices] 8. Set 1 of 3 reached
+ok 531 - [UF-setup-choices] 8. Set 1 of 3 reached
+  ---
+  duration_ms: 0.4565
+  ...
+# Subtest: [UF-setup-choices] 9. Ended early → repeat the set
+ok 532 - [UF-setup-choices] 9. Ended early → repeat the set
+  ---
+  duration_ms: 0.2574
+  ...
+# Subtest: [UF-setup-choices] 10. Last set reached → all done
+ok 533 - [UF-setup-choices] 10. Last set reached → all done
+  ---
+  duration_ms: 0.2306
+  ...
+# Subtest: [UF-setup-choices] 11. 60 s challenge has no set card
+ok 534 - [UF-setup-choices] 11. 60 s challenge has no set card
+  ---
+  duration_ms: 0.2304
+  ...
+# Subtest: [UF-setup-choices] 12. Offline reached set moves the next set on
+ok 535 - [UF-setup-choices] 12. Offline reached set moves the next set on
+  ---
+  duration_ms: 0.4602
+  ...
+# Subtest: [UF-setup-choices] 13. Outbox record of another day is ignored
+ok 536 - [UF-setup-choices] 13. Outbox record of another day is ignored
+  ---
+  duration_ms: 0.2574
+  ...
+# Subtest: [UF-athlete-metrics] 1. Reps per minute over active time
+ok 537 - [UF-athlete-metrics] 1. Reps per minute over active time
+  ---
+  duration_ms: 0.2758
+  ...
+# Subtest: [UF-athlete-metrics] 2. Reps per minute rounds to 0.1
+ok 538 - [UF-athlete-metrics] 2. Reps per minute rounds to 0.1
+  ---
+  duration_ms: 0.1781
+  ...
+# Subtest: [UF-athlete-metrics] 3. Zero active time
+ok 539 - [UF-athlete-metrics] 3. Zero active time
+  ---
+  duration_ms: 0.1653
+  ...
+# Subtest: [UF-athlete-metrics] 4. Negative / NaN active time
+ok 540 - [UF-athlete-metrics] 4. Negative / NaN active time
+  ---
+  duration_ms: 0.2142
+  ...
+# Subtest: [UF-athlete-metrics] 5. Consistency ±10 % of the median
+ok 541 - [UF-athlete-metrics] 5. Consistency ±10 % of the median
+  ---
+  duration_ms: 0.4105
+  ...
+# Subtest: [UF-athlete-metrics] 6. Exactly on the ±10 % band edge counts
+ok 542 - [UF-athlete-metrics] 6. Exactly on the ±10 % band edge counts
+  ---
+  duration_ms: 0.2135
+  ...
+# Subtest: [UF-athlete-metrics] 7. Fewer than 3 reps
+ok 543 - [UF-athlete-metrics] 7. Fewer than 3 reps
+  ---
+  duration_ms: 0.3736
+  ...
+# Subtest: [UF-athlete-metrics] 8. Fatigue: clear drop
+ok 544 - [UF-athlete-metrics] 8. Fatigue: clear drop
+  ---
+  duration_ms: 0.5004
+  ...
+# Subtest: [UF-athlete-metrics] 9. Fatigue: drop exactly 10 shows the message
+ok 545 - [UF-athlete-metrics] 9. Fatigue: drop exactly 10 shows the message
+  ---
+  duration_ms: 0.2705
+  ...
+# Subtest: [UF-athlete-metrics] 10. Fatigue: steady form
+ok 546 - [UF-athlete-metrics] 10. Fatigue: steady form
+  ---
+  duration_ms: 0.2809
+  ...
+# Subtest: [UF-athlete-metrics] 11. Fatigue: fewer than 6 reps
+ok 547 - [UF-athlete-metrics] 11. Fatigue: fewer than 6 reps
+  ---
+  duration_ms: 0.23
+  ...
+# Subtest: [UF-athlete-metrics] 12. Only valid reps are used
+ok 548 - [UF-athlete-metrics] 12. Only valid reps are used
+  ---
+  duration_ms: 0.3786
+  ...
+# Subtest: [UF-athlete-metrics] 13. Gym sessions get no athlete metrics
+ok 549 - [UF-athlete-metrics] 13. Gym sessions get no athlete metrics
+  ---
+  duration_ms: 0.1897
+  ...
+# Subtest: [UF-athlete-metrics] 14. First challenge is a personal best
+ok 550 - [UF-athlete-metrics] 14. First challenge is a personal best
+  ---
+  duration_ms: 0.2561
+  ...
+# Subtest: [UF-athlete-metrics] 15. Equal to the best is not a new best
+ok 551 - [UF-athlete-metrics] 15. Equal to the best is not a new best
+  ---
+  duration_ms: 0.2467
+  ...
+# Subtest: [UF-athlete-metrics] 16. Countdown at 0 / 59 / 60 / 75 s
+ok 552 - [UF-athlete-metrics] 16. Countdown at 0 / 59 / 60 / 75 s
+  ---
+  duration_ms: 0.2501
+  ...
+# Subtest: [UF-is-completed] 1. Completed, 20 s, 1 valid
+ok 553 - [UF-is-completed] 1. Completed, 20 s, 1 valid
+  ---
+  duration_ms: 0.2325
+  ...
+# Subtest: [UF-is-completed] 2. 19 s active
+ok 554 - [UF-is-completed] 2. 19 s active
+  ---
+  duration_ms: 0.1911
+  ...
+# Subtest: [UF-is-completed] 3. 0 valid reps
+ok 555 - [UF-is-completed] 3. 0 valid reps
+  ---
+  duration_ms: 0.1313
+  ...
+# Subtest: [UF-is-completed] 4. Outcome needs_work
+ok 556 - [UF-is-completed] 4. Outcome needs_work
+  ---
+  duration_ms: 0.1114
+  ...
+# Subtest: [UF-is-completed] 5. Old record without an outcome
+ok 557 - [UF-is-completed] 5. Old record without an outcome
+  ---
+  duration_ms: 0.1227
+  ...
+# Subtest: [UF-is-completed] 6. Reached set of 8 reps in 12 s (backend: completed)
+ok 558 - [UF-is-completed] 6. Reached set of 8 reps in 12 s (backend: completed)
+  ---
+  duration_ms: 0.1288
+  ...
+# Subtest: [UF-stabilizer] 1. Visible landmark passes through
+ok 559 - [UF-stabilizer] 1. Visible landmark passes through
+  ---
+  duration_ms: 1.113
+  ...
+# Subtest: [UF-stabilizer] 2. Low visibility within 200 ms → last good position held
+ok 560 - [UF-stabilizer] 2. Low visibility within 200 ms → last good position held
+  ---
+  duration_ms: 0.4413
+  ...
+# Subtest: [UF-stabilizer] 3. Exactly 200 ms → still held
+ok 561 - [UF-stabilizer] 3. Exactly 200 ms → still held
+  ---
+  duration_ms: 0.3058
+  ...
+# Subtest: [UF-stabilizer] 4. After 200 ms → missing (visibility 0)
+ok 562 - [UF-stabilizer] 4. After 200 ms → missing (visibility 0)
+  ---
+  duration_ms: 0.3298
+  ...
+# Subtest: [UF-stabilizer] 5. Pose gap > 500 ms starts fresh
+ok 563 - [UF-stabilizer] 5. Pose gap > 500 ms starts fresh
+  ---
+  duration_ms: 0.3468
+  ...
+# Subtest: [UF-stabilizer] 6. No pose (null) is returned unchanged
+ok 564 - [UF-stabilizer] 6. No pose (null) is returned unchanged
+  ---
+  duration_ms: 0.2022
+  ...
+# Subtest: squat front: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 565 - squat front: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 1953.7941
+  ...
+# Subtest: squat diagonal: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 566 - squat diagonal: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 1999.4506
+  ...
+# Subtest: squat side: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 567 - squat side: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 1524.5488
+  ...
+# Subtest: dumbbell_bicep_curl front (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 568 - dumbbell_bicep_curl front (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 1630.9997
+  ...
+# Subtest: dumbbell_bicep_curl front (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 569 - dumbbell_bicep_curl front (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 1186.2637
+  ...
+# Subtest: dumbbell_bicep_curl diagonal (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 570 - dumbbell_bicep_curl diagonal (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 930.973
+  ...
+# Subtest: dumbbell_bicep_curl diagonal (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 571 - dumbbell_bicep_curl diagonal (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 1007.9313
+  ...
+# Subtest: dumbbell_bicep_curl side (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 572 - dumbbell_bicep_curl side (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 898.7846
+  ...
+# Subtest: dumbbell_bicep_curl side (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 573 - dumbbell_bicep_curl side (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 815.8742
+  ...
+# Subtest: pushup front: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 574 - pushup front: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 1277.9415
+  ...
+# Subtest: pushup diagonal: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 575 - pushup diagonal: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 1175.0679
+  ...
+# Subtest: pushup side: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 576 - pushup side: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 946.5107
+  ...
+# Subtest: dumbbell_bent_over_row front (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 577 - dumbbell_bent_over_row front (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 1060.6461
+  ...
+# Subtest: dumbbell_bent_over_row front (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 578 - dumbbell_bent_over_row front (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 1148.3932
+  ...
+# Subtest: dumbbell_bent_over_row diagonal (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 579 - dumbbell_bent_over_row diagonal (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 873.6529
+  ...
+# Subtest: dumbbell_bent_over_row diagonal (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 580 - dumbbell_bent_over_row diagonal (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 872.141
+  ...
+# Subtest: dumbbell_bent_over_row side (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 581 - dumbbell_bent_over_row side (both): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 834.3805
+  ...
+# Subtest: dumbbell_bent_over_row side (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 582 - dumbbell_bent_over_row side (alternate): 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 812.2534
+  ...
+# Subtest: dumbbell_side_bend front: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+ok 583 - dumbbell_side_bend front: 6 full + 3 partial → 6 valid, 3 partial range, no flags, errors clear at the start
+  ---
+  duration_ms: 788.4613
+  ...
+# Subtest: push-up held in the plank: never called a row, at any point
+ok 584 - push-up held in the plank: never called a row, at any point
+  ---
+  duration_ms: 2364.5052
+  ...
+# Subtest: posture gate: the row validator never counts push-ups (prone legs = a different movement)
+ok 585 - posture gate: the row validator never counts push-ups (prone legs = a different movement)
+  ---
+  duration_ms: 343.425
+  ...
+# Subtest: real wrong-exercise detection still works: curl selected, doing squats
+ok 586 - real wrong-exercise detection still works: curl selected, doing squats
+  ---
+  duration_ms: 1865.5027
+  ...
+# Subtest: a twitch (< 500 ms, short of the end band) stays a wobble — not a "Rep not counted"
+ok 587 - a twitch (< 500 ms, short of the end band) stays a wobble — not a "Rep not counted"
+  ---
+  duration_ms: 288.5051
+  ...
+# Subtest: 1: squat — setup + 5 good + 2 partial + getting out + reaching for End → exactly 7 attempts
+ok 588 - 1: squat — setup + 5 good + 2 partial + getting out + reaching for End → exactly 7 attempts
+  ---
+  duration_ms: 4540.4626
+  ...
+# Subtest: 1: dumbbell_bicep_curl — setup + 5 good + 2 partial + getting out + reaching for End → exactly 7 attempts
+ok 589 - 1: dumbbell_bicep_curl — setup + 5 good + 2 partial + getting out + reaching for End → exactly 7 attempts
+  ---
+  duration_ms: 3337.0196
+  ...
+# Subtest: 1: pushup — setup + 5 good + 2 partial + getting out + reaching for End → exactly 7 attempts
+ok 590 - 1: pushup — setup + 5 good + 2 partial + getting out + reaching for End → exactly 7 attempts
+  ---
+  duration_ms: 3023.3933
+  ...
+# Subtest: 1: dumbbell_bent_over_row — setup + 5 good + 2 partial + getting out + reaching for End → exactly 7 attempts
+ok 591 - 1: dumbbell_bent_over_row — setup + 5 good + 2 partial + getting out + reaching for End → exactly 7 attempts
+  ---
+  duration_ms: 2926.0094
+  ...
+# Subtest: 1: dumbbell_side_bend — setup + 5 good + 2 partial + getting out + reaching for End → exactly 7 attempts
+ok 592 - 1: dumbbell_side_bend — setup + 5 good + 2 partial + getting out + reaching for End → exactly 7 attempts
+  ---
+  duration_ms: 683.0933
+  ...
+# Subtest: 1: fidgeting (hand to face) before the first rep is no attempt and no mismatch
+ok 593 - 1: fidgeting (hand to face) before the first rep is no attempt and no mismatch
+  ---
+  duration_ms: 2162.5988
+  ...
+# Subtest: 1: a rejected attempt in the last 2 s before End is dropped; a valid one stays
+ok 594 - 1: a rejected attempt in the last 2 s before End is dropped; a valid one stays
+  ---
+  duration_ms: 803.8399
+  ...
+# Subtest: 1/2: real wrong-exercise switches are still caught within 4 s, for every exercise
+ok 595 - 1/2: real wrong-exercise switches are still caught within 4 s, for every exercise
+  ---
+  duration_ms: 2019.9541
+  ...
+# Subtest: 3: a failed first /gamification/me recovers on retry (logged, not swallowed)
+ok 596 - 3: a failed first /gamification/me recovers on retry (logged, not swallowed)
+  ---
+  duration_ms: 12.7121
+  ...
+# Subtest: 3: three failures → an error (the card shows Retry), never stuck loading
+ok 597 - 3: three failures → an error (the card shows Retry), never stuck loading
+  ---
+  duration_ms: 11.7578
+  ...
+# Subtest: 3: a slow response shows the skeleton (loading) first, then the data
+ok 598 - 3: a slow response shows the skeleton (loading) first, then the data
+  ---
+  duration_ms: 0.5848
+  ...
+# Subtest: 4: sessions only on Tue / Wed / Thu → only those days have progress
+ok 599 - 4: sessions only on Tue / Wed / Thu → only those days have progress
+  ---
+  duration_ms: 31.6925
+  ...
+# Subtest: 4: every selectable exercise counts on a day that plans it; others and incomplete sessions don't
+ok 600 - 4: every selectable exercise counts on a day that plans it; others and incomplete sessions don't
+  ---
+  duration_ms: 3.3884
+  ...
+# Subtest: 4: sessions before the plan week was unlocked do not count
+ok 601 - 4: sessions before the plan week was unlocked do not count
+  ---
+  duration_ms: 0.5771
+  ...
+# Subtest: 6: flags off → no Injury / Chatbot nav items; the summary has no Injury Risk card
+ok 602 - 6: flags off → no Injury / Chatbot nav items; the summary has no Injury Risk card
+  ---
+  duration_ms: 41.4699
+  ...
+# Subtest: 6: the injury tracker keeps running in the session (data saved for later)
+ok 603 - 6: the injury tracker keeps running in the session (data saved for later)
+  ---
+  duration_ms: 356.7622
+  ...
+# Subtest: dumbbell_bicep_curl yaw 0: 6 full + 3 half → 6 valid, 3 partial range
+ok 604 - dumbbell_bicep_curl yaw 0: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 1551.718
+  ...
+# Subtest: dumbbell_bicep_curl yaw 45: 6 full + 3 half → 6 valid, 3 partial range
+ok 605 - dumbbell_bicep_curl yaw 45: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 1517.4811
+  ...
+# Subtest: dumbbell_bicep_curl yaw 90: 6 full + 3 half → 6 valid, 3 partial range
+ok 606 - dumbbell_bicep_curl yaw 90: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 1629.597
+  ...
+# Subtest: dumbbell_side_bend yaw 0: 6 full + 3 half → 6 valid, 3 partial range
+ok 607 - dumbbell_side_bend yaw 0: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 1479.4268
+  ...
+# Subtest: dumbbell_bent_over_row yaw 0: 6 full + 3 half → 6 valid, 3 partial range
+ok 608 - dumbbell_bent_over_row yaw 0: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 1461.3309
+  ...
+# Subtest: dumbbell_bent_over_row yaw 45: 6 full + 3 half → 6 valid, 3 partial range
+ok 609 - dumbbell_bent_over_row yaw 45: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 1096.498
+  ...
+# Subtest: dumbbell_bent_over_row yaw 90: 6 full + 3 half → 6 valid, 3 partial range
+ok 610 - dumbbell_bent_over_row yaw 90: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 943.115
+  ...
+# Subtest: squat yaw 0: 6 full + 3 half → 6 valid, 3 partial range
+ok 611 - squat yaw 0: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 1158.711
+  ...
+# Subtest: squat yaw 45: 6 full + 3 half → 6 valid, 3 partial range
+ok 612 - squat yaw 45: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 981.8365
+  ...
+# Subtest: squat yaw 90: 6 full + 3 half → 6 valid, 3 partial range
+ok 613 - squat yaw 90: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 741.5209
+  ...
+# Subtest: pushup yaw 0: 6 full + 3 half → 6 valid, 3 partial range
+ok 614 - pushup yaw 0: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 1197.3767
+  ...
+# Subtest: pushup yaw 45: 6 full + 3 half → 6 valid, 3 partial range
+ok 615 - pushup yaw 45: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 900.5913
+  ...
+# Subtest: pushup yaw 90: 6 full + 3 half → 6 valid, 3 partial range
+ok 616 - pushup yaw 90: 6 full + 3 half → 6 valid, 3 partial range
+  ---
+  duration_ms: 809.3611
+  ...
+# Subtest: personal range only for curl, side bend and row (squat / push-up counting unchanged)
+ok 617 - personal range only for curl, side bend and row (squat / push-up counting unchanged)
+  ---
+  duration_ms: 2.0705
+  ...
+# Subtest: push-up: hip sag held 1 s → hip_sag; hips piked in the plank → hip_pike (side, diagonal; 30 and 15 fps)
+ok 618 - push-up: hip sag held 1 s → hip_sag; hips piked in the plank → hip_pike (side, diagonal; 30 and 15 fps)
+  ---
+  duration_ms: 1749.7287
+  ...
+# Subtest: stabilizer: a one-frame jump is replaced by the last good position, held ≤ 200 ms, then unreliable
+ok 619 - stabilizer: a one-frame jump is replaced by the last good position, held ≤ 200 ms, then unreliable
+  ---
+  duration_ms: 1.5638
+  ...
+# Subtest: stabilizer: low visibility → hold, then unreliable; key joints unreliable > 1 s reported
+ok 620 - stabilizer: low visibility → hold, then unreliable; key joints unreliable > 1 s reported
+  ---
+  duration_ms: 1.4948
+  ...
+# Subtest: stabilizer: below 20 fps landmarks are smoothed more (smaller frame-to-frame jitter)
+ok 621 - stabilizer: below 20 fps landmarks are smoothed more (smaller frame-to-frame jitter)
+  ---
+  duration_ms: 18.136
+  ...
+# Subtest: no attempts → no score (null), never 100 or 0
+ok 622 - no attempts → no score (null), never 100 or 0
+  ---
+  duration_ms: 2.0613
+  ...
+# Subtest: 0 attempts: outcome depends on what happened
+ok 623 - 0 attempts: outcome depends on what happened
+  ---
+  duration_ms: 1.5949
+  ...
+# Subtest: 5 rejected reps at 40% → 40, needs_work, 0 valid
+ok 624 - 5 rejected reps at 40% → 40, needs_work, 0 valid
+  ---
+  duration_ms: 0.4875
+  ...
+# Subtest: 8 valid at 90% + 2 rejected at 30% → 78 (every attempt counts)
+ok 625 - 8 valid at 90% + 2 rejected at 30% → 78 (every attempt counts)
+  ---
+  duration_ms: 0.3241
+  ...
+# Subtest: 3 valid reps, score 55 → completed and counted in analytics (low scores shown, not hidden)
+ok 626 - 3 valid reps, score 55 → completed and counted in analytics (low scores shown, not hidden)
+  ---
+  duration_ms: 2.0415
+  ...
+# Subtest: different movement for 60% of active time caps the score at ≤ 40
+ok 627 - different movement for 60% of active time caps the score at ≤ 40
+  ---
+  duration_ms: 0.2645
+  ...
+# Subtest: a rep rejected as a different movement scores 0
+ok 628 - a rep rejected as a different movement scores 0
+  ---
+  duration_ms: 0.2284
+  ...
+# Subtest: XP eligibility: completed sessions only — the amounts come from the backend
+ok 629 - XP eligibility: completed sessions only — the amounts come from the backend
+  ---
+  duration_ms: 0.3913
+  ...
+# Subtest: summary component: the headline and visuals follow the outcome
+ok 630 - summary component: the headline and visuals follow the outcome
+  ---
+  duration_ms: 134.1722
+  ...
+# Subtest: (a) squat selected, only curls → wrong_exercise, no score, 0 valid
+ok 631 - (a) squat selected, only curls → wrong_exercise, no score, 0 valid
+  ---
+  duration_ms: 2006.9435
+  ...
+# Subtest: (b) all shallow squats → needs_work, low score, "partial range", live == summary
+ok 632 - (b) all shallow squats → needs_work, low score, "partial range", live == summary
+  ---
+  duration_ms: 1302.6319
+  ...
+# Subtest: (c) 8 good + 2 shallow squats → completed, score = mean of the 10 rep scores, live == summary
+ok 633 - (c) 8 good + 2 shallow squats → completed, score = mean of the 10 rep scores, live == summary
+  ---
+  duration_ms: 1301.7085
+  ...
+# Subtest: (d) standing still for 30 s → no_movement, no score
+ok 634 - (d) standing still for 30 s → no_movement, no score
+  ---
+  duration_ms: 1121.0087
+  ...
+# Subtest: (e) a 10 s session → too_short
+ok 635 - (e) a 10 s session → too_short
+  ---
+  duration_ms: 222.4991
+  ...
+# Subtest: offline save is kept, shows as pending, and syncs exactly once when back online
+ok 636 - offline save is kept, shows as pending, and syncs exactly once when back online
+  ---
+  duration_ms: 11.0279
+  ...
+# Subtest: a retry of an already-saved record never creates a second session
+ok 637 - a retry of an already-saved record never creates a second session
+  ---
+  duration_ms: 0.6878
+  ...
+# Subtest: a refused record (422) is kept as failed and not retried; network errors stay pending
+ok 638 - a refused record (422) is kept as failed and not retried; network errors stay pending
+  ---
+  duration_ms: 0.7266
+  ...
+# Subtest: outboxes are per user
+ok 639 - outboxes are per user
+  ---
+  duration_ms: 0.4299
+  ...
+# Subtest: the analytics cache is cleared after a session is saved
+ok 640 - the analytics cache is cleared after a session is saved
+  ---
+  duration_ms: 1.0376
+  ...
+# Subtest: the session record from a real workout: summaries only, accuracy over every attempt
+ok 641 - the session record from a real workout: summaries only, accuracy over every attempt
+  ---
+  duration_ms: 648.5856
+  ...
+# Subtest: Set 1 ends at 10 valid reps: "set complete" then finish exactly once, after ~2 s
+ok 642 - Set 1 ends at 10 valid reps: "set complete" then finish exactly once, after ~2 s
+  ---
+  duration_ms: 3.3452
+  ...
+# Subtest: rejected reps do not count (they never raise the valid count); revoked reps follow it down
+ok 643 - rejected reps do not count (they never raise the valid count); revoked reps follow it down
+  ---
+  duration_ms: 0.2745
+  ...
+# Subtest: manual End + set reached at the same moment = one session (the page ends once)
+ok 644 - manual End + set reached at the same moment = one session (the page ends once)
+  ---
+  duration_ms: 0.3698
+  ...
+# Subtest: no set (60-s challenge) never auto-ends
+ok 645 - no set (60-s challenge) never auto-ends
+  ---
+  duration_ms: 0.4685
+  ...
+# Subtest: next start = Set 2; early End repeats the set; after Set 3 "done for today"; new day resets
+ok 646 - next start = Set 2; early End repeats the set; after Set 3 "done for today"; new day resets
+  ---
+  duration_ms: 0.6378
+  ...
+# Subtest: the session spec survives a refresh (localStorage) and is validated
+ok 647 - the session spec survives a refresh (localStorage) and is validated
+  ---
+  duration_ms: 0.5647
+  ...
+# Subtest: custom: sets 1–5, reps 5–50, rest = the mode default
+ok 648 - custom: sets 1–5, reps 5–50, rest = the mode default
+  ---
+  duration_ms: 0.5058
+  ...
+# Subtest: an 8-rep set reached in under 15 s is completed; not reached and short stays too_short
+ok 649 - an 8-rep set reached in under 15 s is completed; not reached and short stays too_short
+  ---
+  duration_ms: 38.2612
+  ...
+# Subtest: History label and summary card
+ok 650 - History label and summary card
+  ---
+  duration_ms: 0.5785
+  ...
+# Subtest: My Plan: done when the LAST plan set is reached ("2 / 3 sets" before); custom never counts
+ok 651 - My Plan: done when the LAST plan set is reached ("2 / 3 sets" before); custom never counts
+  ---
+  duration_ms: 4.4341
+  ...
+# Subtest: Gym never offers the 60-s option (a stored choice is ignored); Athlete: 60-s card directly above custom
+ok 652 - Gym never offers the 60-s option (a stored choice is ignored); Athlete: 60-s card directly above custom
+  ---
+  duration_ms: 0.5127
+  ...
+# Subtest: new Athlete volumes (Gym unchanged)
+ok 653 - new Athlete volumes (Gym unchanged)
+  ---
+  duration_ms: 0.3646
+  ...
+1..653
+# tests 653
+# suites 0
+# pass 649
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30463.7443
+# start of coverage report
+# -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# file                         | line % | branch % | funcs % | uncovered lines
+# -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# src                          |        |          |         | 
+#  components                  |        |          |         | 
+#   gamification               |        |          |         | 
+#    GamificationParts.jsx     |  88.55 |    75.00 |   70.00 | 4 71 99-109 112-114 157-159
+#   layout                     |        |          |         | 
+#    navConfig.js              | 100.00 |   100.00 |  100.00 | 
+#   ui                         |        |          |         | 
+#    Badge.jsx                 |  96.15 |    66.67 |  100.00 | 20
+#    Button.jsx                |  95.24 |    54.55 |  100.00 | 46 51-52
+#    Card.jsx                  |  96.00 |    85.71 |  100.00 | 19
+#    Confetti.jsx              | 100.00 |   100.00 |  100.00 | 
+#    DataStates.jsx            |  37.50 |   100.00 |   20.00 | 14-27 30-39 43-51 55-56
+#    NextGoalCard.jsx          |  96.30 |    75.00 |   50.00 | 17-18
+#    ProgressBar.jsx           |  79.31 |    50.00 |  100.00 | 24-29
+#   workout                    |        |          |         | 
+#    AthleteStatsCard.jsx      |  90.16 |    72.73 |   85.71 | 55-60
+#    SessionSummaryContent.jsx |  84.16 |    90.36 |   86.11 | 61-73 164-181 197-198 271-288
+#    SetResultCard.jsx         |  86.79 |    83.33 |   80.00 | 33-39
+#  hooks                       |        |          |         | 
+#   poseInit.js                |  98.55 |    79.69 |   94.44 | 134 136
+#  services                    |        |          |         | 
+#   sessionOutbox.js           | 100.00 |    92.00 |   88.46 | 
+#  store                       |        |          |         | 
+#   analyticsStore.js          |  94.74 |    81.25 |   87.50 | 26-27
+#   gamificationStore.js       | 100.00 |    77.78 |   93.75 | 
+#  theme                       |        |          |         | 
+#   tone.js                    | 100.00 |   100.00 |  100.00 | 
+#  utils                       |        |          |         | 
+#   accuracyScorer.js          |  25.00 |    93.33 |   50.00 | 66-312 317 321-327
+#   angleCalculator3D.js       | 100.00 |    37.68 |  100.00 | 
+#   apiError.js                | 100.00 |    87.50 |  100.00 | 
+#   athleteMetrics.js          | 100.00 |    83.33 |  100.00 | 
+#   bodyKinematics.js          | 100.00 |    35.48 |  100.00 | 
+#   constants.js               | 100.00 |   100.00 |  100.00 | 
+#   exerciseCatalog.js         |  98.89 |    91.67 |   85.71 | 179-180
+#   exerciseClassifier.js      |  78.43 |    73.91 |   66.67 | 31-44 49-50 54-55 68-71
+#   features.js                | 100.00 |   100.00 |  100.00 | 
+#   gamificationDisplay.js     | 100.00 |    84.52 |  100.00 | 
+#   injuryRisk.js              | 100.00 |    87.80 |  100.00 | 
+#   landmarkStabilizer.js      | 100.00 |    85.00 |  100.00 | 
+#   movementMismatch.js        |  96.72 |    88.40 |   88.06 | 132-134 136-138 180-185
+#   movementSession.js         |  95.30 |    79.41 |   88.57 | 106-110 189-194
+#   movementSpecs.js           | 100.00 |    88.89 |  100.00 | 
+#   movementValidator.js       |  99.38 |    88.12 |   96.15 | 731-733 772-773
+#   onboardingManager.js       |  90.32 |   100.00 |   40.00 | 6 9 12
+#   oneEuroFilter.js           | 100.00 |   100.00 |  100.00 | 
+#   passwordRules.js           | 100.00 |   100.00 |  100.00 | 
+#   planCompletion.js          |  96.88 |    74.36 |  100.00 | 22-23
+#   sessionDisplay.js          |  85.98 |    65.52 |   61.54 | 12-20 57-58 62-65
+#   sessionRecord.js           |  90.76 |    52.17 |   66.67 | 20-23 97-99 157-163 180-182
+#   sessionScoring.js          |  98.36 |    82.17 |   79.41 | 200-203
+#   setTracker.js              | 100.00 |    92.08 |  100.00 | 
+#   workoutPlanGenerator.js    |  73.77 |    76.47 |   61.22 | 163-174 182-183 187-188 192-196 202-206 210-213 222-229 233-238 242-260 268-269 334-342 350-361 368-374 479-489 492-514 517-521 524-530
+# -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# all files                    |  91.05 |    80.61 |   86.79 | 
+# -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# end of coverage report

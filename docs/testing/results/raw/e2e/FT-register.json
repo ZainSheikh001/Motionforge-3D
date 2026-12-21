@@ -1,0 +1,81 @@
+{
+ "file": "FT-register",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:53:46.368Z",
+ "tables": [
+  {
+   "key": "FT-register",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 2,
+   "title": "Functional Testing 2: Registration and onboarding",
+   "objective": "To verify the registration form validates every field, refuses an existing email, and a new account is taken through onboarding (profile → mode → preferences → plan) to the Dashboard.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Empty form",
+     "attr": "submit with nothing filled",
+     "expected": "errors: full name, email, password required; terms",
+     "actual": "{\"name\":true,\"email\":true,\"pw\":true,\"terms\":true}",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Invalid email",
+     "attr": "email 'abc@'",
+     "expected": "not submitted: stays on /register with an email validation message (app or browser)",
+     "actual": "/register; app message none; browser message \"Please enter a part following '@'. 'abc@' is incomplete.\"",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Weak password",
+     "attr": "'abc12' (5 characters)",
+     "expected": "'Password must be at least 6 characters'",
+     "actual": "message shown",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Passwords differ",
+     "attr": "'Secret#2026' / 'Secret#2027'",
+     "expected": "'Passwords do not match'",
+     "actual": "message shown",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Terms not accepted",
+     "attr": "checkbox unticked",
+     "expected": "'You must accept the terms'",
+     "actual": "message shown",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Existing email",
+     "attr": "e2e.mvc5tazk4@example.com",
+     "expected": "stays on /register with 'Email already registered'",
+     "actual": "/register, message shown",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Valid registration",
+     "attr": "name, new.mvc5tctk5@example.com, 'Secret#2026', terms",
+     "expected": "account created → /onboarding/profile",
+     "actual": "/onboarding/profile",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Onboarding to the Dashboard",
+     "attr": "age 24, 178 cm, 72 kg, Intermediate → Gym → Build Strength, 4 days → plan",
+     "expected": "every step saves; ends on /dashboard; profile stored",
+     "actual": "/onboarding/mode → /onboarding/preferences → /onboarding/workout-plan → /dashboard; profile 24 y, 178 cm, 72 kg, beginner, gym, strength, 4 d",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

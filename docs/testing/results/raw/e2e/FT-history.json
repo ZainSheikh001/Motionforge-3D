@@ -1,0 +1,57 @@
+{
+ "file": "FT-history",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:58:33.992Z",
+ "tables": [
+  {
+   "key": "FT-history",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 15,
+   "title": "Functional Testing 15: Session History",
+   "objective": "To verify History lists every saved session with its mode and local time, and deleting a session (with confirmation) removes it and takes back its XP.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "All sessions listed",
+     "attr": "3 saved (1 incomplete)",
+     "expected": "3 rows; incomplete one labelled",
+     "actual": "3 rows",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Mode shown",
+     "attr": "Gym and Athlete sessions",
+     "expected": "rows show '· Gym' and '· Athlete'",
+     "actual": "Gym 2, Athlete 1",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Local time (Asia/Karachi)",
+     "attr": "started 2026-10-15T19:30:00.000Z (UTC)",
+     "expected": "shown as 12:30 AM local",
+     "actual": "\"12:30 AM\" shown",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Delete with confirmation",
+     "attr": "2nd row (pushup, earned 70 XP) → \"Delete this session?\" → Delete",
+     "expected": "row removed; XP reduced by 70",
+     "actual": "rows 2, API sessions 2, XP 380 → 310",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Cancel keeps the session",
+     "attr": "trash icon → Cancel",
+     "expected": "still 2 rows",
+     "actual": "2 rows",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

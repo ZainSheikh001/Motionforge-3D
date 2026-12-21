@@ -1,0 +1,4 @@
+run,selected,done,view,outcome,counted_reps,rejected,detected,detect_s,named_as,mismatch_total_s,auto_ended,target
+subject_003_bicep_good_side__target5,dumbbell_bicep_curl,dumbbell_bicep_curl,side,completed,5,3,False,,,0.0,True,5
+subject_003_push_up_good_side__target5,pushup,pushup,side,completed,5,0,False,,,0.0,True,5
+subject_003_squat_good_side__target5,squat,squat,side,completed,5,1,False,,,0.0,True,5

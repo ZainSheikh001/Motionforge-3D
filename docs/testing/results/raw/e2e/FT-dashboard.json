@@ -1,0 +1,81 @@
+{
+ "file": "FT-dashboard",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:54:21.701Z",
+ "tables": [
+  {
+   "key": "FT-dashboard",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 5,
+   "title": "Functional Testing 5: Dashboard",
+   "objective": "To verify the Dashboard's empty state for a new user, that its KPIs equal the backend numbers after sessions, and its links (KPIs, recent sessions, Today's Workout) work.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "New user: empty state",
+     "attr": "account with no sessions",
+     "expected": "'Start your first workout', 'No sessions yet', 0 sessions",
+     "actual": "first-workout card true, Total Sessions \"0\"",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "KPIs after 3 sessions = backend",
+     "attr": "3 saved sessions; GET /analytics/overview + /gamification/me",
+     "expected": "Total 3, accuracy 84.6%, streak 1 day, Level 2",
+     "actual": "{\"total\":\"3\",\"acc\":\"84.6%\",\"streak\":\"1 DAY\",\"level\":\"LEVEL 2\"}",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "KPI cards are clickable",
+     "attr": "click the 'Avg Accuracy' card",
+     "expected": "opens the matching detail page (e.g. Analytics)",
+     "actual": "/analytics",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Recent session opens its summary",
+     "attr": "click the newest Recent Sessions row",
+     "expected": "/workout/summary?id=<that session>",
+     "actual": "\"Dumbbell Bicep Curl 6 reps · 30 min ago 95%\" → /workout/summary?id=fa166f0c-1a77-457e-9466-e3a10e866143",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "View all → History",
+     "attr": "'View all' link",
+     "expected": "/analytics/history",
+     "actual": "/analytics/history",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Today's Workout (real date)",
+     "attr": "Gym, strength, 4 days/week; today is weekday 6 in Karachi",
+     "expected": "'Rest Day'",
+     "actual": "'Rest Day' shown",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Today's Workout on a Monday (?debug=1&day=1)",
+     "attr": "Gym strength rotation, Monday = Upper body",
+     "expected": "Bicep Curl, Row and Push-up listed",
+     "actual": "Bicep Curl, Row, Push-up",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "KPI card by keyboard (added at retest, D-8)",
+     "attr": "Tab to the 'Total Sessions' card, press Enter",
+     "expected": "/analytics/history",
+     "actual": "focusable true; Enter → /analytics/history",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

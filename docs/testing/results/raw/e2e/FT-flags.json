@@ -1,0 +1,89 @@
+{
+ "file": "FT-flags",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:55:12.720Z",
+ "tables": [
+  {
+   "key": "FT-flags",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 7,
+   "title": "Functional Testing 7: Feature flags (Injury, Chatbot) and hidden exercises",
+   "objective": "To verify the out-of-scope modules are not reachable (navigation, Dashboard, direct URL) and Deadlift / Hip Thrust cannot be selected.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Sidebar",
+     "attr": "all navigation links on /dashboard",
+     "expected": "no Injury or Chatbot link",
+     "actual": "20 links, none to injury / chatbot",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Dashboard Quick Access",
+     "attr": "Quick Access cards",
+     "expected": "'Analytics' and 'Leaderboard' only (no 'Injury Risk', 'AI Chatbot')",
+     "actual": "Injury Risk 0, AI Chatbot 0",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Direct URL /injury/analysis",
+     "attr": "open /injury/analysis",
+     "expected": "redirected to /dashboard",
+     "actual": "/dashboard",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Direct URL /injury/recommendations",
+     "attr": "open /injury/recommendations",
+     "expected": "redirected to /dashboard",
+     "actual": "/dashboard",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Direct URL /injury/anything",
+     "attr": "open /injury/anything",
+     "expected": "redirected to /dashboard",
+     "actual": "/dashboard",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Direct URL /chatbot",
+     "attr": "open /chatbot",
+     "expected": "redirected to /dashboard",
+     "actual": "/dashboard",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Exercise picker",
+     "attr": "Workout Setup exercise list (Gym)",
+     "expected": "no Deadlift or Hip Thrust",
+     "actual": "Deadlift 0, Hip Thrust 0",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Hidden exercise by URL",
+     "attr": "/workout/setup?exercise=deadlift",
+     "expected": "deadlift not selected / not startable",
+     "actual": "\"SELECTED EXERCISE SQUAT Custom sets & reps (not in today's plan) SETS REPS PER S\"",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "History exercise filter",
+     "attr": "History page filter options",
+     "expected": "no Deadlift or Hip Thrust",
+     "actual": "options [All exercises, Squat, Dumbbell Bicep Curl, Push-up, Dumbbell Side Bend, Bent-over Dumbbell Row, Completed + incomplete, ]; Deadlift / Hip Thrust on page false",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

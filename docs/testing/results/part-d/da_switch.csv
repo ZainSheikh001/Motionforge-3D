@@ -1,0 +1,11 @@
+run,selected,done,view,outcome,counted_reps,rejected,detected,detect_s,named_as,mismatch_total_s,auto_ended,target
+subject_003_bicep_good_side__as_dumbbell_bent_over_row,dumbbell_bent_over_row,dumbbell_bicep_curl,side,needs_work,0,5,True,12.6,dumbbell_bicep_curl,13.7,,
+subject_003_bicep_good_side__as_squat,squat,dumbbell_bicep_curl,side,needs_work,0,3,True,15.3,dumbbell_bicep_curl,4.3,,
+subject_003_squat_good_front__as_dumbbell_side_bend,dumbbell_side_bend,squat,front,wrong_exercise,0,0,True,8.1,squat,27.6,,
+subject_003_squat_good_side__as_dumbbell_bicep_curl,dumbbell_bicep_curl,squat,side,wrong_exercise,0,9,True,9.0,squat,25.9,,
+subject_003_squat_good_side__as_pushup,pushup,squat,side,wrong_exercise,0,0,False,,,0.0,,
+subject_020_bicep_curl_good_side__as_dumbbell_bent_over_row,dumbbell_bent_over_row,dumbbell_bicep_curl,side,needs_work,0,8,True,10.8,dumbbell_bicep_curl,15.7,,
+subject_020_bicep_curl_good_side__as_squat,squat,dumbbell_bicep_curl,side,wrong_exercise,0,0,True,12.5,dumbbell_bicep_curl,22.3,,
+subject_020_squat_good_front__as_dumbbell_side_bend,dumbbell_side_bend,squat,front,wrong_exercise,0,0,True,8.7,squat,27.0,,
+subject_020_squat_good_side__as_dumbbell_bicep_curl,dumbbell_bicep_curl,squat,side,wrong_exercise,0,0,False,,,0.0,,
+subject_020_squat_good_side__as_pushup,pushup,squat,side,wrong_exercise,0,0,False,,,0.0,,

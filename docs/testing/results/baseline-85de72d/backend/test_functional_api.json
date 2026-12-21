@@ -1,0 +1,467 @@
+{
+ "file": "test_functional_api",
+ "layer": "backend",
+ "generated": "2026-10-17T04:12:50.122280+00:00",
+ "tables": [
+  {
+   "key": "FA-register",
+   "layer": "backend",
+   "level": "functional",
+   "number": 101,
+   "title": "Functional Testing 101: Registration (API)",
+   "objective": "To verify that an account is created only for a valid, new email and an acceptable password, with a clear message otherwise.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Valid registration",
+     "attr": "email qa.ea9416d2@example.com, password 'Secret#2026', name",
+     "expected": "201, token + user, onboarding not_started",
+     "actual": "201, token True, step not_started",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Existing email",
+     "attr": "same email again",
+     "expected": "400 'Email already registered'",
+     "actual": "400 Email already registered",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Existing email in different letter case",
+     "attr": "QA.EA9416D2@example.com",
+     "expected": "400 (email addresses are case-insensitive)",
+     "actual": "201 ",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "Invalid email",
+     "attr": "{'email': 'not-an-email', 'password': \"'Secret#2026'\"}",
+     "expected": "422",
+     "actual": "422 [{'type': 'value_error', 'loc': ['body', 'email'], 'msg': 'value is not a valid ",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Empty email",
+     "attr": "{'email': '', 'password': \"'Secret#2026'\"}",
+     "expected": "422",
+     "actual": "422 [{'type': 'value_error', 'loc': ['body', 'email'], 'msg': 'value is not a valid ",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Missing password",
+     "attr": "{'email': 'qa.6ccd1b8a@example.com'}",
+     "expected": "422",
+     "actual": "422 [{'type': 'missing', 'loc': ['body', 'password'], 'msg': 'Field required', 'inpu",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Weak password (5 characters)",
+     "attr": "{'email': 'qa.58fd2abd@example.com', 'password': \"'abc12'\"}",
+     "expected": "400",
+     "actual": "400 Password must be at least 6 characters",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Password of exactly 6 characters",
+     "attr": "'abc123'",
+     "expected": "201",
+     "actual": "201",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "73-byte passphrase",
+     "attr": "16 + 57 characters",
+     "expected": "201, or 400 with a clear message",
+     "actual": "500 Internal Server Error",
+     "result": "Fail"
+    },
+    {
+     "no": 10,
+     "name": "Reserved .local domain",
+     "attr": "demo2@motionforge.local",
+     "expected": "422 (only seeded demo accounts use it)",
+     "actual": "422",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "FA-login",
+   "layer": "backend",
+   "level": "functional",
+   "number": 102,
+   "title": "Functional Testing 102: Login and logout (API)",
+   "objective": "To verify that only correct credentials log in, that wrong email and wrong password give the same message, and that disabled accounts cannot log in.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Valid login",
+     "attr": "registered email + password",
+     "expected": "200 + token",
+     "actual": "200, token True",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Wrong password",
+     "attr": "registered email, wrong password",
+     "expected": "401 'Invalid email or password'",
+     "actual": "401 Invalid email or password",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Unknown user: same message (no enumeration)",
+     "attr": "unregistered email",
+     "expected": "401, same message as wrong password",
+     "actual": "401 Invalid email or password",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Empty fields",
+     "attr": "email '', password ''",
+     "expected": "422",
+     "actual": "422",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Email typed in capitals",
+     "attr": "QA.210FC8A3@EXAMPLE.COM",
+     "expected": "200 (email addresses are case-insensitive)",
+     "actual": "401",
+     "result": "Fail"
+    },
+    {
+     "no": 6,
+     "name": "Email with surrounding spaces",
+     "attr": "'  qa.210fc8a3@example.com '",
+     "expected": "200 (trimmed)",
+     "actual": "200",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Seeded demo account (.local)",
+     "attr": "demobbcf16@motionforge.local",
+     "expected": "200",
+     "actual": "200",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Disabled account",
+     "attr": "is_active false, right password",
+     "expected": "403 'Account is disabled'",
+     "actual": "403 Account is disabled",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Logout",
+     "attr": "POST /auth/logout with token",
+     "expected": "200 'Logged out successfully'",
+     "actual": "200 Logged out successfully",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Token after logout (stateless JWT)",
+     "attr": "GET /auth/me with the old token",
+     "expected": "200 until it expires (60 min); the app deletes it on logout",
+     "actual": "200",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "FA-password",
+   "layer": "backend",
+   "level": "functional",
+   "number": 103,
+   "title": "Functional Testing 103: Forgot, reset and change password (API)",
+   "objective": "To verify the password reset link flow and password change, including invalid tokens and weak passwords.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Forgot password, known and unknown email",
+     "attr": "registered / unregistered",
+     "expected": "200 with the same message (no enumeration)",
+     "actual": "200 / 200, same True",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Reset with a valid link",
+     "attr": "reset token, new password 'NewPass#1'",
+     "expected": "200; new password logs in, old one doesn't",
+     "actual": "200; new 200, old 401",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Access token used as a reset link",
+     "attr": "login token",
+     "expected": "400 'Invalid or expired reset token'",
+     "actual": "400 Invalid or expired reset token",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Expired reset link",
+     "attr": "exp 1 min ago",
+     "expected": "400",
+     "actual": "400",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Reset to a weak password",
+     "attr": "'abc'",
+     "expected": "400",
+     "actual": "400",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Change password, wrong current password",
+     "attr": "current 'wrong'",
+     "expected": "400 'Current password is incorrect'",
+     "actual": "400 Current password is incorrect",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Change to a weak password",
+     "attr": "new 'abc'",
+     "expected": "400",
+     "actual": "400",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Change password",
+     "attr": "current 'NewPass#1' → 'Changed#1'",
+     "expected": "200; logs in with the new password",
+     "actual": "200; login 200",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Change to an 80-character passphrase",
+     "attr": "'P' × 80",
+     "expected": "200, or 400 with a clear message",
+     "actual": "500 Internal Server Error",
+     "result": "Fail"
+    }
+   ]
+  },
+  {
+   "key": "FA-profile",
+   "layer": "backend",
+   "level": "functional",
+   "number": 104,
+   "title": "Functional Testing 104: Profile and onboarding data (API)",
+   "objective": "To verify a new user's profile, onboarding saves and edits persist and invalid values are refused with 422.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "New user's profile",
+     "attr": "GET /profile/me after register",
+     "expected": "200, name from registration, defaults beginner / null mode",
+     "actual": "200 Sara Malik beginner",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Onboarding step 1 (profile)",
+     "attr": "age 24, 165 cm, 58 kg, intermediate",
+     "expected": "200/201",
+     "actual": "201",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Onboarding steps 2–3 (mode, preferences) + completed",
+     "attr": "gym; muscle, 4 days",
+     "expected": "200 / 200 / 200",
+     "actual": "200 / 200 / 200",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Edit profile, reload persists",
+     "attr": "PUT weight 60.5, name; GET again",
+     "expected": "60.5, 'Sara M. Malik', goal muscle, 4 days",
+     "actual": "200: 60.5, Sara M. Malik, muscle, 4",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Onboarding state on the account",
+     "attr": "GET /auth/me",
+     "expected": "onboarding_step completed",
+     "actual": "completed",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Age 9",
+     "attr": "POST /profile/me {'age': 9}",
+     "expected": "422",
+     "actual": "422",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Height 300 cm",
+     "attr": "POST /profile/me {'height_cm': 300}",
+     "expected": "422",
+     "actual": "422",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "6 days per week",
+     "attr": "PATCH /profile/me/preferences {'workout_goal': 'muscle', 'days_per_week': 6}",
+     "expected": "422",
+     "actual": "422",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Mode 'trainer'",
+     "attr": "PUT /profile/me {'preferred_mode': 'trainer'}",
+     "expected": "422",
+     "actual": "422",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Unknown onboarding step",
+     "attr": "PUT /auth/onboarding-step {'step': 'hacked'}",
+     "expected": "400",
+     "actual": "400",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "FA-account",
+   "layer": "backend",
+   "level": "functional",
+   "number": 105,
+   "title": "Functional Testing 105: Account settings, data export and account deletion (API)",
+   "objective": "To verify notification and leaderboard settings persist, the Privacy page's data export works, and deleting the account removes all the user's data.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Notification settings persist",
+     "attr": "PUT {level_up:false, badge_unlocked:true}",
+     "expected": "200; GET /auth/me returns them",
+     "actual": "200; {'level_up': False, 'badge_unlocked': True}",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Hide from leaderboard",
+     "attr": "PUT {show:false}",
+     "expected": "200, show_on_leaderboard false",
+     "actual": "200 {'show_on_leaderboard': False}",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Export my data (Privacy page button)",
+     "attr": "GET /users/me/export (called by services/api.js)",
+     "expected": "200 with the user's profile and sessions as JSON",
+     "actual": "404 {\"detail\":\"Not Found\"}",
+     "result": "Fail"
+    },
+    {
+     "no": 4,
+     "name": "Delete account cascades",
+     "attr": "DELETE /users/me (1 session saved)",
+     "expected": "200; 0 rows left in every user table",
+     "actual": "200; {'workout_sessions': 0, 'exercise_sets': 0, 'xp_events': 0, 'user_badges': 0, 'profiles': 0, 'gamification_profiles': 0}",
+     "result": "Pass"
+    }
+   ]
+  },
+  {
+   "key": "FA-perf",
+   "layer": "backend",
+   "level": "functional",
+   "number": 106,
+   "title": "Functional Testing 106: Dashboard API response time (non-functional)",
+   "objective": "To verify each API call the Dashboard makes answers in under 300 ms (local database; median of 5 calls after a warm-up).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "GET /analytics/overview",
+     "attr": "12 saved sessions, local PostgreSQL",
+     "expected": "200 in < 300 ms (median)",
+     "actual": "200, median 15 ms (max 18)",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "GET /gamification/me",
+     "attr": "12 saved sessions, local PostgreSQL",
+     "expected": "200 in < 300 ms (median)",
+     "actual": "200, median 26 ms (max 32)",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "GET /sessions",
+     "attr": "12 saved sessions, local PostgreSQL",
+     "expected": "200 in < 300 ms (median)",
+     "actual": "200, median 6 ms (max 8)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "GET /sessions/set-progress",
+     "attr": "12 saved sessions, local PostgreSQL",
+     "expected": "200 in < 300 ms (median)",
+     "actual": "200, median 5 ms (max 6)",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "GET /analytics/progress",
+     "attr": "12 saved sessions, local PostgreSQL",
+     "expected": "200 in < 300 ms (median)",
+     "actual": "200, median 8 ms (max 9)",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "GET /gamification/leaderboard",
+     "attr": "12 saved sessions, local PostgreSQL",
+     "expected": "200 in < 300 ms (median)",
+     "actual": "200, median 8 ms (max 9)",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "GET /gamification/challenges",
+     "attr": "12 saved sessions, local PostgreSQL",
+     "expected": "200 in < 300 ms (median)",
+     "actual": "200, median 19 ms (max 23)",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "supported": [
+  {
+   "exercise": "squat",
+   "setup": "supported",
+   "views": "front",
+   "clips": 5,
+   "ref_reps": 77,
+   "counted": 79,
+   "rep_accuracy_pct": 97.4,
+   "rep_error_per_10": 0.26,
+   "good_rejected_pct": 0.0,
+   "meets_rep_error": true,
+   "meets_good_rejected": true
+  },
+  {
+   "exercise": "squat",
+   "setup": "outside supported setup",
+   "views": "other",
+   "clips": 10,
+   "ref_reps": 157,
+   "counted": 155,
+   "rep_accuracy_pct": 96.2,
+   "rep_error_per_10": 0.38,
+   "good_rejected_pct": 1.9,
+   "meets_rep_error": true,
+   "meets_good_rejected": true
+  },
+  {
+   "exercise": "dumbbell_bicep_curl",
+   "setup": "supported",
+   "views": "front",
+   "clips": 5,
+   "ref_reps": 70,
+   "counted": 59,
+   "rep_accuracy_pct": 84.3,
+   "rep_error_per_10": 1.57,
+   "good_rejected_pct": 16.9,
+   "meets_rep_error": false,
+   "meets_good_rejected": false
+  },
+  {
+   "exercise": "dumbbell_bicep_curl",
+   "setup": "outside supported setup",
+   "views": "other",
+   "clips": 10,
+   "ref_reps": 78,
+   "counted": 81,
+   "rep_accuracy_pct": 93.6,
+   "rep_error_per_10": 0.64,
+   "good_rejected_pct": 2.4,
+   "meets_rep_error": true,
+   "meets_good_rejected": true
+  },
+  {
+   "exercise": "dumbbell_side_bend",
+   "setup": "supported",
+   "views": "front",
+   "clips": 5,
+   "ref_reps": 70,
+   "counted": 46,
+   "rep_accuracy_pct": 65.7,
+   "rep_error_per_10": 3.43,
+   "good_rejected_pct": 24.6,
+   "meets_rep_error": false,
+   "meets_good_rejected": false
+  },
+  {
+   "exercise": "dumbbell_side_bend",
+   "setup": "outside supported setup",
+   "views": "other",
+   "clips": 10,
+   "ref_reps": 138,
+   "counted": 12,
+   "rep_accuracy_pct": 8.7,
+   "rep_error_per_10": 9.13,
+   "good_rejected_pct": 29.4,
+   "meets_rep_error": false,
+   "meets_good_rejected": false
+  },
+  {
+   "exercise": "pushup",
+   "setup": "supported",
+   "views": "side/diagonal",
+   "clips": 10,
+   "ref_reps": 138,
+   "counted": 100,
+   "rep_accuracy_pct": 72.5,
+   "rep_error_per_10": 2.75,
+   "good_rejected_pct": 5.7,
+   "meets_rep_error": false,
+   "meets_good_rejected": false
+  },
+  {
+   "exercise": "pushup",
+   "setup": "outside supported setup",
+   "views": "other",
+   "clips": 5,
+   "ref_reps": 72,
+   "counted": 48,
+   "rep_accuracy_pct": 66.7,
+   "rep_error_per_10": 3.33,
+   "good_rejected_pct": 20.0,
+   "meets_rep_error": false,
+   "meets_good_rejected": false
+  },
+  {
+   "exercise": "dumbbell_bent_over_row",
+   "setup": "supported",
+   "views": "side/diagonal",
+   "clips": 10,
+   "ref_reps": 129,
+   "counted": 116,
+   "rep_accuracy_pct": 88.4,
+   "rep_error_per_10": 1.16,
+   "good_rejected_pct": 28.4,
+   "meets_rep_error": false,
+   "meets_good_rejected": false
+  },
+  {
+   "exercise": "dumbbell_bent_over_row",
+   "setup": "outside supported setup",
+   "views": "other",
+   "clips": 5,
+   "ref_reps": 78,
+   "counted": 43,
+   "rep_accuracy_pct": 55.1,
+   "rep_error_per_10": 4.49,
+   "good_rejected_pct": 55.7,
+   "meets_rep_error": false,
+   "meets_good_rejected": false
+  }
+ ],
+ "bad_form": [
+  {
+   "exercise": "squat",
+   "bad_attempts": 247,
+   "advisory_checks": "forward_lean, heel_lift_left, heel_lift_right, knee_asymmetry, knee_valgus",
+   "rejecting_form_checks": "none (range / severe tier only)",
+   "flagged_any_pct": 35.6,
+   "rejected_range_pct": 29.6,
+   "rejected_form_pct": 1.2,
+   "form_error_recorded_pct": 6.5,
+   "flagged_by_rejecting_check_pct": 2.0
+  },
+  {
+   "exercise": "dumbbell_bicep_curl",
+   "bad_attempts": 246,
+   "advisory_checks": "body_swing, elbow_drift, elbow_flare, hips_moving, knees_moving, shrug, upper_arm_swing",
+   "rejecting_form_checks": "none (range / severe tier only)",
+   "flagged_any_pct": 34.6,
+   "rejected_range_pct": 24.8,
+   "rejected_form_pct": 6.5,
+   "form_error_recorded_pct": 8.9,
+   "flagged_by_rejecting_check_pct": 6.9
+  },
+  {
+   "exercise": "dumbbell_side_bend",
+   "bad_attempts": 87,
+   "advisory_checks": "none",
+   "rejecting_form_checks": "all form checks",
+   "flagged_any_pct": 33.3,
+   "rejected_range_pct": 23.0,
+   "rejected_form_pct": 10.3,
+   "form_error_recorded_pct": 25.3,
+   "flagged_by_rejecting_check_pct": 25.3
+  },
+  {
+   "exercise": "pushup",
+   "bad_attempts": 138,
+   "advisory_checks": "none",
+   "rejecting_form_checks": "all form checks",
+   "flagged_any_pct": 18.1,
+   "rejected_range_pct": 2.2,
+   "rejected_form_pct": 15.9,
+   "form_error_recorded_pct": 5.8,
+   "flagged_by_rejecting_check_pct": 15.9
+  },
+  {
+   "exercise": "dumbbell_bent_over_row",
+   "bad_attempts": 280,
+   "advisory_checks": "none",
+   "rejecting_form_checks": "all form checks",
+   "flagged_any_pct": 51.1,
+   "rejected_range_pct": 23.2,
+   "rejected_form_pct": 27.1,
+   "form_error_recorded_pct": 8.6,
+   "flagged_by_rejecting_check_pct": 29.3
+  }
+ ],
+ "live_runs_over_300": 7,
+ "live_runs_over_300_cue_with_joint": 5,
+ "harness": [
+  {
+   "fps": 15,
+   "kind": "event",
+   "joint_ms": 460.0,
+   "shown_ms": 523.0,
+   "cue_ms": 523.0
+  },
+  {
+   "fps": 15,
+   "kind": "movement",
+   "joint_ms": 110.0,
+   "shown_ms": 200.0,
+   "cue_ms": 200.0
+  },
+  {
+   "fps": 30,
+   "kind": "event",
+   "joint_ms": 459.0,
+   "shown_ms": 585.0,
+   "cue_ms": 585.0
+  },
+  {
+   "fps": 30,
+   "kind": "movement",
+   "joint_ms": 77.0,
+   "shown_ms": 200.0,
+   "cue_ms": 200.0
+  }
+ ]
+}

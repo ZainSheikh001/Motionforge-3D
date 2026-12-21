@@ -1,0 +1,97 @@
+{
+ "file": "FT-login",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:53:59.956Z",
+ "tables": [
+  {
+   "key": "FT-login",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 3,
+   "title": "Functional Testing 3: Login, logout, protected routes and password reset",
+   "objective": "To verify login with valid and invalid credentials, logout, redirection of protected pages, an expired session, and the forgot / reset password flow.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Valid login",
+     "attr": "e2e.mvc5temw6@example.com",
+     "expected": "/dashboard",
+     "actual": "/dashboard",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Wrong password",
+     "attr": "registered email, wrong password",
+     "expected": "stays on /login, 'Invalid email or password.'",
+     "actual": "/login, message shown",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Unknown user",
+     "attr": "unregistered email",
+     "expected": "same message as a wrong password",
+     "actual": "/login, message shown",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Empty fields",
+     "attr": "nothing typed",
+     "expected": "'Email is required', 'Password is required'",
+     "actual": "{\"email\":true,\"password\":true}",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Logout",
+     "attr": "Log out in the sidebar",
+     "expected": "/login, token removed",
+     "actual": "/login, token removed",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Protected page when logged out",
+     "attr": "open /analytics without a token",
+     "expected": "redirected to /login",
+     "actual": "/login",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Expired session",
+     "attr": "expired JWT in localStorage, open /dashboard",
+     "expected": "API 401 → back to /login",
+     "actual": "/login",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Forgot password",
+     "attr": "email e2e.mvc5temw6@example.com",
+     "expected": "'Check your inbox'",
+     "actual": "'Check your inbox' shown",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Reset password with a valid link",
+     "attr": "/reset-password?token=<reset token>, new password",
+     "expected": "'Password updated!' and the new password logs in",
+     "actual": "'Password updated!' shown; login with new password 200",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Reset password with an expired link",
+     "attr": "token expired 1 min ago",
+     "expected": "an \"expired\" message; password unchanged",
+     "actual": "\"Invalid or expired reset token\"; login with the rejected password 401",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

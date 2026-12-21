@@ -1,0 +1,41 @@
+{
+ "file": "FT-profile",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:54:09.971Z",
+ "tables": [
+  {
+   "key": "FT-profile",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 4,
+   "title": "Functional Testing 4: Edit profile and training mode",
+   "objective": "To verify profile edits persist after a reload and that switching Gym ↔ Athlete changes the mode badge and the exercise list (5 vs 4).",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Edit profile, reload persists",
+     "attr": "Settings → Edit Profile: weight 72.5, Save, reload",
+     "expected": "weight 72.5 after reload (and in the API)",
+     "actual": "field 72.5, API 72.5",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Gym mode",
+     "attr": "profile mode gym → Workout Setup",
+     "expected": "badge Gym, 5 exercises incl. Bicep Curl",
+     "actual": "badge gym, 5: Squat, Bicep Curl, Push-up, Side Bend, Bent-over Row",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Switch to Athlete",
+     "attr": "Settings → edit preferences → mode Athletic Performance → preferences → plan → Dashboard",
+     "expected": "badge Athlete, 4 exercises, no Bicep Curl",
+     "actual": "badge athlete, 4: Squat, Push-up, Side Bend, Bent-over Row",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

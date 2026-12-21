@@ -1,0 +1,153 @@
+{
+ "file": "FT-live",
+ "layer": "e2e",
+ "generated": "2026-10-17T04:01:28.031Z",
+ "tables": [
+  {
+   "key": "FT-live",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 8,
+   "title": "Functional Testing 8: Live Workout (without a person on camera)",
+   "objective": "To verify the live page loads with the set target, starts the webcam and pose model, ends once, survives a refresh without saving anything, plays a video file, and sends nothing but the session summary.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Page loads with the set target",
+     "attr": "Setup: Custom 2 × 5 → Start Session",
+     "expected": "'Set 1 of 2 · 0 / 5', idle camera, 'Start Workout'",
+     "actual": "\"SET 1 OF 2 · 0 / 5 REPS · CUSTOM\", idle true",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Camera allowed (fake webcam)",
+     "attr": "Start Workout, camera permission granted",
+     "expected": "camera + pose model start, 'Recording reps', LIVE badge",
+     "actual": "camera streaming after 1253 ms, 'Recording reps' after 5363 ms, LIVE badge true",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Camera start-up time (PER-3: within 3 s)",
+     "attr": "click Start Workout → camera streaming",
+     "expected": "≤ 3,000 ms",
+     "actual": "camera 1253 ms (pose model ready + tracking at 5363 ms)",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "No person in view",
+     "attr": "fake webcam shows a test pattern",
+     "expected": "'No Body Detected' status",
+     "actual": "'No Body Detected' shown",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Input switch locked while running",
+     "attr": "Webcam / Video file buttons during a run",
+     "expected": "both disabled",
+     "actual": "Webcam disabled true, Video file disabled true",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Manual End",
+     "attr": "End Workout after ~8 s",
+     "expected": "/workout/summary; one session saved (incomplete: no reps)",
+     "actual": "/workout/summary; sessions 0 → 1; saved incomplete / too_short",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Privacy: nothing sent during the workout",
+     "attr": "all requests between Start Workout and End",
+     "expected": "0 requests to the API or any other host (MediaPipe files are local)",
+     "actual": "14 requests (0 API, 0 external): local files mediapipe/pose_solution_simd_wasm_bin.wasm, mediapipe/pose_solution_packed_assets.data, mediapipe/pose_web.binarypb, mediapipe/pose_landmark_full.tflite, mediapipe/pose_solution_packed_assets_loader.js",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Privacy: the saved payload",
+     "attr": "POST /sessions/complete body at End",
+     "expected": "one request, a summary only: no landmark / frame / video / image keys, < 10 KB",
+     "actual": "1 POST(s), 712 bytes, 34 keys, suspicious keys none, data-URL false",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Double End = one session",
+     "attr": "start a run, double-click End Workout",
+     "expected": "exactly one new session",
+     "actual": "sessions 1 → 2",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Refresh mid-session",
+     "attr": "start a run, reload the page after 4 s",
+     "expected": "back to the idle live page, nothing saved, nothing queued",
+     "actual": "/workout/live; Start Workout visible true; sessions 2 → 2; outbox 0",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Video-file mode",
+     "attr": "Video file → upload a 4 s synthetic clip (no person) → Start Workout",
+     "expected": "clip plays; after 5 s 'No person detected in this video…'",
+     "actual": "clip playing; 'No person detected in this video. Use a clip of a real person…' shown",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Rep counting accuracy (good reps counted)",
+     "attr": "needs a person on camera (real recordings)",
+     "expected": "as specified in the engine test plan",
+     "actual": "Deferred – engine accuracy testing in a later phase",
+     "result": "Deferred"
+    },
+    {
+     "no": 13,
+     "name": "Valid vs not counted (partial / bad-form reps)",
+     "attr": "needs a person on camera (real recordings)",
+     "expected": "as specified in the engine test plan",
+     "actual": "Deferred – engine accuracy testing in a later phase",
+     "result": "Deferred"
+    },
+    {
+     "no": 14,
+     "name": "Form-error detection and cues per exercise",
+     "attr": "needs a person on camera (real recordings)",
+     "expected": "as specified in the engine test plan",
+     "actual": "Deferred – engine accuracy testing in a later phase",
+     "result": "Deferred"
+    },
+    {
+     "no": 15,
+     "name": "Auto-end when the set target is reached",
+     "attr": "needs a person on camera (real recordings)",
+     "expected": "as specified in the engine test plan",
+     "actual": "Deferred – engine accuracy testing in a later phase",
+     "result": "Deferred"
+    },
+    {
+     "no": 16,
+     "name": "Feedback latency (≤ 300 ms p95) on a person",
+     "attr": "needs a person on camera (real recordings)",
+     "expected": "as specified in the engine test plan",
+     "actual": "Deferred – engine accuracy testing in a later phase",
+     "result": "Deferred"
+    },
+    {
+     "no": 17,
+     "name": "Camera angles / distance / lighting",
+     "attr": "needs a person on camera (real recordings)",
+     "expected": "as specified in the engine test plan",
+     "actual": "Deferred – engine accuracy testing in a later phase",
+     "result": "Deferred"
+    }
+   ]
+  }
+ ]
+}

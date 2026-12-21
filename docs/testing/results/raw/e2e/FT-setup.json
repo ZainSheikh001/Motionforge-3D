@@ -1,0 +1,113 @@
+{
+ "file": "FT-setup",
+ "layer": "e2e",
+ "generated": "2026-10-17T08:55:03.601Z",
+ "tables": [
+  {
+   "key": "FT-setup",
+   "layer": "e2e",
+   "level": "functional",
+   "number": 6,
+   "title": "Functional Testing 6: Workout Setup",
+   "objective": "To verify the setup options: Today's plan, Custom sets (1–5) and reps (5–50) with invalid values refused, the Athlete-only 60 s challenge, the 'Today's sets are done' state and starting a session.",
+   "rows": [
+    {
+     "no": 1,
+     "name": "Exercise not in today's plan → Custom 3 × 10",
+     "attr": "Gym; squat on a day it is not planned (?debug=1&day=1, Upper body)",
+     "expected": "Custom selected, 'Next: Set 1 of 3 · 10 reps'",
+     "actual": "custom active true; \"Next: SET 1 OF 3 · 10 reps The session ends by itself when the set is done\"",
+     "result": "Pass"
+    },
+    {
+     "no": 2,
+     "name": "Custom: Sets 6 (max 5)",
+     "attr": "type 6 in 'Sets'",
+     "expected": "error message shown, Start Session disabled",
+     "actual": "error \"Sets must be 1–5\", start disabled true",
+     "result": "Pass"
+    },
+    {
+     "no": 3,
+     "name": "Custom: Sets 0",
+     "attr": "type 0 in 'Sets'",
+     "expected": "error message shown, Start Session disabled",
+     "actual": "error \"Sets must be 1–5\", start disabled true",
+     "result": "Pass"
+    },
+    {
+     "no": 4,
+     "name": "Custom: Reps 4 (min 5)",
+     "attr": "type 4 in 'Reps per set'",
+     "expected": "error message shown, Start Session disabled",
+     "actual": "error \"Reps per set must be 5–50\", start disabled true",
+     "result": "Pass"
+    },
+    {
+     "no": 5,
+     "name": "Custom: Reps 51 (max 50)",
+     "attr": "type 51 in 'Reps per set'",
+     "expected": "error message shown, Start Session disabled",
+     "actual": "error \"Reps per set must be 5–50\", start disabled true",
+     "result": "Pass"
+    },
+    {
+     "no": 6,
+     "name": "Custom: 1 × 5 (lowest valid)",
+     "attr": "Sets 1, Reps 5",
+     "expected": "no error, Start Session enabled, Set 1 of 1",
+     "actual": "error \"\", start enabled true, \"Next: SET 1 OF 1 · 5 reps The session ends by itself when the set is done\"",
+     "result": "Pass"
+    },
+    {
+     "no": 7,
+     "name": "Stepper buttons stop at the limits",
+     "attr": "Sets 5, then press 'More sets'",
+     "expected": "'More sets' disabled at 5",
+     "actual": "More sets disabled true",
+     "result": "Pass"
+    },
+    {
+     "no": 8,
+     "name": "Gym: no 60 s challenge",
+     "attr": "Gym account",
+     "expected": "no 'Max reps in 60 s' option",
+     "actual": "0 challenge option(s)",
+     "result": "Pass"
+    },
+    {
+     "no": 9,
+     "name": "Today's plan option (planned exercise)",
+     "attr": "Gym strength 4 days, Monday (?debug=1&day=1), Bicep Curl",
+     "expected": "'Today's plan' selected: 'Upper body: 3 × 8 · rest 90 s'",
+     "actual": "active true; \"Today's plan Upper body: 3 × 8 · rest 90 s\"",
+     "result": "Pass"
+    },
+    {
+     "no": 10,
+     "name": "Today's sets are done",
+     "attr": "3 custom 3 × 10 squat sets saved today (API)",
+     "expected": "'Today's sets are done'",
+     "actual": "\"TODAY'S SETS ARE DONE All 3 sets of this target are saved for today.\"",
+     "result": "Pass"
+    },
+    {
+     "no": 11,
+     "name": "Start a session",
+     "attr": "Custom 2 × 5, Start Session",
+     "expected": "/workout/live, set spec stored (Set 1 of 2)",
+     "actual": "/workout/live; spec {\"source\":\"custom\",\"target\":{\"sets\":2,\"reps\":5,\"rest_s\":90},\"set\":1}",
+     "result": "Pass"
+    },
+    {
+     "no": 12,
+     "name": "Athlete: 60 s challenge offered",
+     "attr": "Athlete account, push-up",
+     "expected": "'Max reps in 60 s' option with 'No best yet for this exercise'",
+     "actual": "\"Max reps in 60 s A countdown runs once tracking starts; the session ends at 60 s and your valid reps are the score. No best yet fo\"",
+     "result": "Pass"
+    }
+   ]
+  }
+ ]
+}

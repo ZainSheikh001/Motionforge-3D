@@ -1,0 +1,52 @@
+[2m[WebServer] [22mINFO:     Started server process [26900]
+[2m[WebServer] [22mINFO:     Waiting for application startup.
+[2m[WebServer] [22mINFO:     Application startup complete.
+[2m[WebServer] [22mINFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+
+Running 17 tests using 1 worker
+
+  ok 1 01_landing_auth.spec.mjs:16:1 › Landing page (4.8s)
+  ok 2 01_landing_auth.spec.mjs:46:1 › Registration and onboarding (11.9s)
+  ok 3 01_landing_auth.spec.mjs:125:1 › Login, logout and password (13.5s)
+  ok 4 01_landing_auth.spec.mjs:210:1 › Profile and training mode (9.9s)
+  ok 5 02_dashboard_setup_flags.spec.mjs:8:1 › Dashboard (11.7s)
+  ok 6 02_dashboard_setup_flags.spec.mjs:86:1 › Workout Setup (41.9s)
+  ok 7 02_dashboard_setup_flags.spec.mjs:164:1 › Feature flags and hidden exercises (9.1s)
+[2m[WebServer] [22m[2m1:55:23 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227323.126000       1 gl_context_webgl.cc:151] Successfully created a WebGL context with major version 3 and handle 3
+[2m[WebServer] [22m[2m1:55:23 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227323.134000       1 gl_context.cc:359] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)))
+[2m[WebServer] [22m[2m1:55:23 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mW0000 00:00:1792227323.135000       1 gl_context.cc:1000] OpenGL error checking is disabled
+[2m[WebServer] [22m[2m1:55:33 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227333.670000       1 gl_context_webgl.cc:169] Successfully destroyed WebGL context with handle 3
+[2m[WebServer] [22m[2m1:55:44 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227344.150000       1 gl_context_webgl.cc:151] Successfully created a WebGL context with major version 3 and handle 3
+[2m[WebServer] [22m[2m1:55:44 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227344.155000       1 gl_context.cc:359] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)))
+[2m[WebServer] [22m[2m1:55:44 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mW0000 00:00:1792227344.156000       1 gl_context.cc:1000] OpenGL error checking is disabled
+[2m[WebServer] [22m[2m1:55:51 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227351.414000       1 gl_context_webgl.cc:169] Successfully destroyed WebGL context with handle 3
+[2m[WebServer] [22m[2m1:56:01 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227361.124000       1 gl_context_webgl.cc:151] Successfully created a WebGL context with major version 3 and handle 3
+[2m[WebServer] [22m[2m1:56:01 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227361.131000       1 gl_context.cc:359] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)))
+[2m[WebServer] [22m[2m1:56:01 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mW0000 00:00:1792227361.132000       1 gl_context.cc:1000] OpenGL error checking is disabled
+[2m[WebServer] [22m[2m1:56:15 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227375.702000       1 gl_context_webgl.cc:151] Successfully created a WebGL context with major version 3 and handle 3
+[2m[WebServer] [22m[2m1:56:15 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227375.707000       1 gl_context.cc:359] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)))
+[2m[WebServer] [22m[2m1:56:15 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mW0000 00:00:1792227375.709000       1 gl_context.cc:1000] OpenGL error checking is disabled
+  ok 8 03_live_workout.spec.mjs:49:1 › Live Workout (1.2m)
+[2m[WebServer] [22m[2m1:56:31 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227391.061000       1 gl_context_webgl.cc:151] Successfully created a WebGL context with major version 3 and handle 3
+[2m[WebServer] [22m[2m1:56:31 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227391.066000       1 gl_context.cc:359] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)))
+[2m[WebServer] [22m[2m1:56:31 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mW0000 00:00:1792227391.067000       1 gl_context.cc:1000] OpenGL error checking is disabled
+[2m[WebServer] [22m[2m1:57:30 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mI0000 00:00:1792227450.922000       1 gl_context_webgl.cc:169] Successfully destroyed WebGL context with handle 3
+  ok 9 03_live_workout.spec.mjs:164:1 › 60 s challenge timer (1.1m)
+  ok 10 04_results_pages.spec.mjs:10:1 › Session Summary (13.4s)
+  ok 11 04_results_pages.spec.mjs:82:1 › My Plan (13.6s)
+  ok 12 04_results_pages.spec.mjs:148:1 › Analytics (13.8s)
+  ok 13 04_results_pages.spec.mjs:201:1 › Gamification and leaderboard (11.8s)
+  ok 14 04_results_pages.spec.mjs:263:1 › History (7.3s)
+  ok 15 04_results_pages.spec.mjs:313:1 › Privacy page (3.8s)
+[2m[WebServer] [22m[2m1:59:06 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mYou have Reduced Motion enabled on your device. Animations may not appear as expected.
+[2m[WebServer] [22m[2m1:59:08 pm[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mYou have Reduced Motion enabled on your device. Animations may not appear as expected.
+  ok 16 04_results_pages.spec.mjs:336:1 › Non-functional (39.7s)
+[2m[WebServer] [22m[2m1:59:21 pm[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mFailed to acquire camera feed: NotAllowedError: Permission denied
+  ok 17 03b_camera_denied.spec.mjs:8:1 › Camera denied (3.5s)
+
+  Slow test file: 03_live_workout.spec.mjs (2.4m)
+  Slow test file: 04_results_pages.spec.mjs (1.7m)
+  Slow test file: 02_dashboard_setup_flags.spec.mjs (1.0m)
+  Slow test file: 01_landing_auth.spec.mjs (40.1s)
+  Consider splitting slow test files to speed up parallel execution
+  17 passed (6.2m)

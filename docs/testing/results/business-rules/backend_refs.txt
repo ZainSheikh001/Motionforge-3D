@@ -1,0 +1,12 @@
+PASSED tests/test_sessions.py::test_complete_is_idempotent_on_client_session_id
+PASSED tests/test_gamification.py::test_same_session_twice_and_backfill_twice_award_once
+PASSED tests/test_sessions.py::test_landmark_like_fields_are_rejected
+PASSED tests/test_gamification.py::test_leaderboard_privacy_ties_and_opt_out
+PASSED tests/test_e2e_oct14.py::test_hidden_user_has_no_rank_in_any_period_and_is_excluded_for_others
+PASSED tests/test_gamification.py::test_delete_revokes_xp_badges_and_challenge
+PASSED tests/test_gamification.py::test_week_boundary_is_local_karachi
+PASSED tests/test_gamification.py::test_daily_cap_through_the_save_path
+PASSED tests/test_gamification.py::test_non_completed_sessions_earn_nothing
+PASSED tests/test_gamification.py::test_badge_awarded_once_with_its_xp
+PASSED tests/test_gamification.py::test_challenge_completion_awards_once_and_expires_after_the_week
+11 passed, 44 warnings in 2.17s

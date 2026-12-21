@@ -1,0 +1,66 @@
+exercise,yaw,verdict,why,virtual_rep_acc_pct,virtual_good_rejected_pct,real_rep_err_per_10,real_good_rejected_pct
+squat,0,Recommended,real clips: rep error ≤ 1/10 and good-form rejection ≤ 5 %,89.0,7.9,0.26,0.0
+squat,15,Recommended,virtual camera vs 0°: 89 % vs 89 % (within 5 points),89.0,7.5,,
+squat,30,Recommended,virtual camera vs 45°: 94.1 % vs 92 % (within 5 points),94.1,3.9,,
+squat,45,Recommended,real clips: rep error ≤ 1/10 and good-form rejection ≤ 5 %,92.0,6.0,0.76,3.8
+squat,60,Supported,virtual camera vs 45°: 84.4 % vs 92 % (more than 5 points),84.4,8.3,,
+squat,75,Recommended,virtual camera vs 90°: 86.5 % vs 86.1 % (within 5 points),86.5,6.8,,
+squat,90,Recommended,real clips: rep error ≤ 1/10 and good-form rejection ≤ 5 %,86.1,6.8,0.0,0.0
+squat,105,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (86.9 %),86.9,7.2,,
+squat,120,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (82.3 %),82.3,10.6,,
+squat,135,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (88.2 %),88.2,10.3,,
+squat,150,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (87.3 %),87.3,10.0,,
+squat,165,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (90.3 %),90.3,6.6,,
+squat,180,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (89 %),89.0,7.5,,
+dumbbell_bicep_curl,0,Supported,"real clips: rep error 1.57/10, good-form rejection 16.9 %",89.2,9.6,1.57,16.9
+dumbbell_bicep_curl,15,Supported,virtual camera vs 0°: 89.2 % vs 89.2 % (within 5 points),89.2,8.4,,
+dumbbell_bicep_curl,30,Recommended,virtual camera vs 45°: 86 % vs 87.3 % (within 5 points),86.0,12.7,,
+dumbbell_bicep_curl,45,Recommended,real clips: rep error ≤ 1/10 and good-form rejection ≤ 5 %,87.3,12.7,0.71,2.2
+dumbbell_bicep_curl,60,Supported,virtual camera vs 45°: 54.8 % vs 87.3 % (more than 5 points),54.8,13.1,,
+dumbbell_bicep_curl,75,Recommended,virtual camera vs 90°: 56.7 % vs 57.3 % (within 5 points),56.7,10.1,,
+dumbbell_bicep_curl,90,Recommended,real clips: rep error ≤ 1/10 and good-form rejection ≤ 5 %,57.3,9.1,0.56,2.7
+dumbbell_bicep_curl,105,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (59.9 %),59.9,5.1,,
+dumbbell_bicep_curl,120,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (56.1 %),56.1,11.1,,
+dumbbell_bicep_curl,135,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (54.8 %),54.8,13.1,,
+dumbbell_bicep_curl,150,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (54.1 %),54.1,13.0,,
+dumbbell_bicep_curl,165,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (48.4 %),48.4,23.5,,
+dumbbell_bicep_curl,180,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (55.4 %),55.4,17.1,,
+pushup,0,Not supported,real clips: rep error 3.33/10,69.0,6.5,3.33,20.0
+pushup,15,Not supported,virtual camera vs 0°: 69 % vs 69 % (within 5 points),69.0,9.4,,
+pushup,30,Not supported,virtual camera vs 45°: 71 % vs 73.3 % (within 5 points),71.0,4.5,,
+pushup,45,Not supported,real clips: rep error 2.39/10,73.3,4.9,2.39,3.8
+pushup,60,Not supported,virtual camera vs 45°: 61.4 % vs 73.3 % (more than 5 points),61.4,11.6,,
+pushup,75,Not supported,virtual camera vs 90°: 61 % vs 58.6 % (within 5 points),61.0,12.9,,
+pushup,90,Not supported,real clips: rep error 3.1/10,58.6,16.3,3.1,7.5
+pushup,105,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (59 %),59.0,15.6,,
+pushup,120,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (59.5 %),59.5,13.8,,
+pushup,135,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (72.9 %),72.9,5.6,,
+pushup,150,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (73.8 %),73.8,4.3,,
+pushup,165,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (72.4 %),72.4,5.6,,
+pushup,180,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (71.9 %),71.9,4.4,,
+dumbbell_bent_over_row,0,Not supported,real clips: rep error 4.49/10,74.4,17.7,4.49,55.7
+dumbbell_bent_over_row,15,Not supported,virtual camera vs 0°: 74.9 % vs 74.4 % (within 5 points),74.9,21.3,,
+dumbbell_bent_over_row,30,Supported,virtual camera vs 45°: 78.7 % vs 58.9 % (within 5 points),78.7,22.4,,
+dumbbell_bent_over_row,45,Supported,"real clips: rep error 1.09/10, good-form rejection 28.9 %",58.9,41.3,1.09,28.9
+dumbbell_bent_over_row,60,Supported,virtual camera vs 45°: 54.1 % vs 58.9 % (within 5 points),54.1,35.6,,
+dumbbell_bent_over_row,75,Supported,virtual camera vs 90°: 57 % vs 55.6 % (within 5 points),57.0,34.4,,
+dumbbell_bent_over_row,90,Supported,"real clips: rep error 1.23/10, good-form rejection 27.8 %",55.6,33.5,1.23,27.8
+dumbbell_bent_over_row,105,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (53.6 %),53.6,35.1,,
+dumbbell_bent_over_row,120,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (54.1 %),54.1,35.3,,
+dumbbell_bent_over_row,135,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (71 %),71.0,29.3,,
+dumbbell_bent_over_row,150,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (79.2 %),79.2,23.6,,
+dumbbell_bent_over_row,165,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (81.2 %),81.2,16.7,,
+dumbbell_bent_over_row,180,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (73.4 %),73.4,18.1,,
+dumbbell_side_bend,0,Not supported,real clips: rep error 3.43/10,46.6,29.2,3.43,24.6
+dumbbell_side_bend,15,Not supported,virtual camera vs 0°: 44.2 % vs 46.6 % (within 5 points),44.2,29.8,,
+dumbbell_side_bend,30,Not supported,outside the exercise's camera views by design (front only),33.7,30.0,,
+dumbbell_side_bend,45,Not supported,outside the exercise's camera views by design (front only),6.2,7.1,8.26,29.4
+dumbbell_side_bend,60,Not supported,outside the exercise's camera views by design (front only),0.0,100.0,,
+dumbbell_side_bend,75,Not supported,outside the exercise's camera views by design (front only),0.0,,,
+dumbbell_side_bend,90,Not supported,outside the exercise's camera views by design (front only),0.0,,10.0,
+dumbbell_side_bend,105,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (0 %),0.0,,,
+dumbbell_side_bend,120,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (0 %),0.0,,,
+dumbbell_side_bend,135,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (3.4 %),3.4,30.0,,
+dumbbell_side_bend,150,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (24 %),24.0,39.0,,
+dumbbell_side_bend,165,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (39.4 %),39.4,31.1,,
+dumbbell_side_bend,180,Not supported,behind the person: no real footage and MediaPipe detection untested there — the virtual camera only shows the engine's geometry would still count (44.2 %),44.2,33.8,,
